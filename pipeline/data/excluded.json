@@ -119,6 +119,16 @@
     "name": "2026 Florida JV State Invitational",
     "reason": "invitational"
   },
+  "flowrestling:2026-fzs-girls-invitational:2027-01-22": {
+    "at": "2026-11-30T11:23:00+00:00",
+    "name": "2026 FZS Girls Invitational",
+    "reason": "invitational"
+  },
+  "flowrestling:2026-fzs-invitational:2027-01-23": {
+    "at": "2026-11-30T11:22:58+00:00",
+    "name": "2026 FZS Invitational",
+    "reason": "invitational"
+  },
   "flowrestling:2026-gte-cougars-classic:2026-11-08": {
     "at": "2026-10-05T16:38:38+00:00",
     "name": "2026 GTE Cougars Classic",
@@ -1164,6 +1174,11 @@
     "name": "Hanford  @ El Diamante",
     "reason": "same-date duplicate of flowrestling:hanford-el-diamante:2026-12-16"
   },
+  "flowrestling:harold-beal-novice-open-rr:2026-12-19": {
+    "at": "2026-11-30T11:23:05+00:00",
+    "name": "Harold Beal Novice/Open RR",
+    "reason": "same-date duplicate of pywrestling:harold-beal-memorial-tournament:2026-12-19"
+  },
   "flowrestling:hawkeye-community-college-iowa-western-community-college:2027-01-21": {
     "at": "2026-09-22T11:19:57+00:00",
     "name": "Hawkeye Community College @ Iowa Western Community College",
@@ -1488,6 +1503,11 @@
     "at": "2026-09-22T13:56:30+00:00",
     "name": "Marietta @ Etowah",
     "reason": "same-date duplicate of flowrestling:marietta-etowah:2026-11-11"
+  },
+  "flowrestling:mascoma-holiday-invitational:2026-12-27": {
+    "at": "2026-11-30T11:23:02+00:00",
+    "name": "Mascoma Holiday Invitational",
+    "reason": "invitational"
   },
   "flowrestling:mcintosh-county-academy-brunswick:2027-01-06:2KJHJcX9mk36gdhZ": {
     "at": "2026-10-05T19:42:35+00:00",
@@ -2574,6 +2594,11 @@
     "name": "2026 C.H. Necessary Invitational",
     "reason": "invitational"
   },
+  "trackwrestling:2026-c-h-necessary-jv-invitational:2026-12-05": {
+    "at": "2026-11-30T11:23:04+00:00",
+    "name": "2026 C.H. Necessary JV Invitational",
+    "reason": "invitational"
+  },
   "trackwrestling:2026-c-h-necessary-women-s-invitational:2026-12-05": {
     "at": "2026-11-25T13:42:48+00:00",
     "name": "2026 C.H. Necessary Women`s Invitational",
@@ -2588,6 +2613,11 @@
     "at": "2026-10-05T16:03:52+00:00",
     "name": "2026 East Brunswick Bear Invitational",
     "reason": "invitational"
+  },
+  "trackwrestling:2026-girls-dan-gable-donnybrook:2026-12-03": {
+    "at": "2026-11-30T11:23:07+00:00",
+    "name": "2026 Girls Dan Gable Donnybrook",
+    "reason": "same-date duplicate of flowrestling:dan-gable-donnybrook:2026-12-03"
   },
   "trackwrestling:2026-girls-garden-state-duals:2026-12-23": {
     "at": "2026-10-05T16:04:04+00:00",
@@ -2638,6 +2668,16 @@
     "at": "2026-10-05T16:04:04+00:00",
     "name": "2026 KC Stampede (Girls)",
     "reason": "same-date duplicate of flowrestling:kc-stampede:2026-12-17"
+  },
+  "trackwrestling:2026-l-i-t-jv-by-utah-army-national-guard:2026-12-04": {
+    "at": "2026-11-30T11:23:08+00:00",
+    "name": "2026 L.I.T. JV by Utah Army National Guard",
+    "reason": "same-date duplicate of flowrestling:2026-l-i-t-jv-by-utah-army-national-guard:2026-12-04"
+  },
+  "trackwrestling:2026-l-i-t-varsity-by-utah-army-national-guard:2026-12-04": {
+    "at": "2026-11-30T11:23:09+00:00",
+    "name": "2026 L.I.T. Varsity by Utah Army National Guard",
+    "reason": "same-date duplicate of flowrestling:2026-l-i-t-varsity-by-utah-army-national-guard:2026-12-04"
   },
   "trackwrestling:2026-michigan-state-open:2026-11-07": {
     "at": "2026-09-22T11:11:28+00:00",
