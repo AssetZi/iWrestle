@@ -269,3 +269,17 @@ def test_a_listing_that_cannot_be_read_is_reported(tmp_path, capsys):
         "presented by Mountain Cat <span>Wrestling</span>", ""))
     assert pywrestling.collect(None, fixture=page) == []
     assert "1 pywrestling listings could not be read" in capsys.readouterr().out
+
+
+def test_a_two_day_date_split_across_elements_is_rejoined():
+    lines = ["TOMMY DELL MEMORIAL", "Saturday-Sunday", "January 9-10", ", 2027"]
+    assert pywrestling._rejoin_date(lines) == [
+        "TOMMY DELL MEMORIAL", "Saturday-Sunday January 9-10, 2027",
+    ]
+    assert pywrestling.DATE_LINE.search("Saturday-Sunday January 9-10, 2027")
+
+
+def test_a_date_already_on_one_line_is_left_alone():
+    lines = ["BEARCAT BRAWL", "Sunday December 6, 2026", "Sunday best", "December pricing"]
+    assert pywrestling._rejoin_date(lines[:2]) == lines[:2]
+    assert pywrestling._rejoin_date(["Sunday", "best dressed"]) == ["Sunday", "best dressed"]

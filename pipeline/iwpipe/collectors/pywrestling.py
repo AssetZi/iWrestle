@@ -231,8 +231,10 @@ def _event_blocks(soup):
     return list(smallest.values())
 
 
+_WEEKDAY = r"(?:sun|mon|tues?|wed(?:nes)?|thur?s?|fri|sat(?:ur)?)[a-z]*"
+# "Sunday", or the "Saturday-Sunday" of a two-day event.
 WEEKDAY_ONLY = re.compile(
-    r"^(?:sun|mon|tues?|wed(?:nes)?|thur?s?|fri|sat(?:ur)?)[a-z]*,?$", re.IGNORECASE
+    rf"^{_WEEKDAY}(?:\s*[-\u2013&]\s*{_WEEKDAY})?,?$", re.IGNORECASE
 )
 MONTH_START = re.compile(
     r"^(?:january|february|march|april|may|june|july|august|september|october|"
