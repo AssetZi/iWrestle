@@ -343,7 +343,7 @@ SPLIT_STREET_BLOCK = """
   <div>Sunday December 20, 2026</div>
 </div>
 <div class="event"><a href="rhino-open-12-6.html">RHINO OPEN</a>
-  <div>700 Bennett Street Herndon, VA 2017</div><div>Sunday December 6, 2026</div></div>
+  <div>Herndon High School, Herndon</div><div>Sunday December 6, 2026</div></div>
 </div>
 """
 
@@ -357,7 +357,7 @@ def test_a_split_street_and_a_comma_before_the_zip_are_still_an_event(tmp_path, 
 
 
 def test_an_event_page_no_listing_claims_is_named_and_reaches_the_summary(tmp_path, capsys):
-    """The Rhino Open's ZIP is a typo on the site; it must not vanish quietly."""
+    """A listing with no address the parser can find must not vanish quietly."""
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bin"))
     import summary
@@ -370,3 +370,139 @@ def test_an_event_page_no_listing_claims_is_named_and_reaches_the_summary(tmp_pa
     assert summary.summarize("== pywrestling\n" + out + "\n")[1] == [f"pywrestling: {out}"]
     unread = "3 pywrestling listings could not be read, skipped"
     assert summary.summarize("== pywrestling\n" + unread + "\n")[1] == [f"pywrestling: {unread}"]
+
+
+# --- The site's markup, as saved on 2026-11-30 ---------------------------------
+# One line of text is several spans; a <br> or a new paragraph ends a line.
+
+def block(*paragraphs, href="some-event-1-17-or.html"):
+    body = "".join(f'<p><a href="{href}">{p}</a></p>' for p in paragraphs)
+    return f"<div><div>{body}</div></div>"
+
+
+def collected(tmp_path, html):
+    page = tmp_path / "index.html"
+    page.write_text(html)
+    return pywrestling.collect(None, fixture=page)
+
+
+KENNETT = block(
+    "<span>BLUE DEMON ROUND ROBIN<br/></span><span>presented by Kennett </span><span>Wrestling</span>",
+    "Kennett High School",
+    "100 East South Street Kennett Square, PA 19348",
+    "<span>Sunday </span><span>January 17</span><span>, 2027</span>",
+)
+
+
+def test_an_organizer_set_in_two_spans_does_not_spill_into_the_venue(tmp_path):
+    """It was "Wrestling Kennett High School" on a third of the listings."""
+    (event,) = collected(tmp_path, KENNETT)
+    assert event["name"] == "Blue Demon Round Robin"
+    assert event["organizer"] == "Kennett Wrestling"
+    assert event["venue"] == "Kennett High School"
+    assert event["address"].startswith("Kennett High School, 100 East South Street")
+    assert event["dateText"] == "Sunday January 17, 2027"
+
+
+def test_a_name_set_in_several_spans_is_one_name(tmp_path):
+    """It was "Little"."""
+    (event,) = collected(tmp_path, block(
+        "<span>LITTLE </span><span>GOLDEN TIGER ROUND </span><span>ROBIN</span>",
+        "<span>presented by Hollidaysburg Little </span><span>Golden</span><span> Tigers </span><span>Wrestling</span>",
+        "Hollidaysburg Senior High School",
+        "1510 North Montgomery Street Hollidaysburg, PA 16648",
+        "Sunday December 20, 2026",
+    ))
+    assert event["name"] == "Little Golden Tiger Round Robin"
+    assert event["organizer"] == "Hollidaysburg Little Golden Tigers Wrestling"
+    assert event["venue"] == "Hollidaysburg Senior High School"
+
+
+def test_presented_by_on_the_name_line_starts_a_new_line(tmp_path):
+    (event,) = collected(tmp_path, block(
+        "MAPLEWOOD TIGERS NOVICE TOURNAMENT presented by Maplewood Wrestling",
+        "Maplewood High School", "30333 Guys Mills Road Guys Mills, PA 16327",
+        "Saturday January 16, 2027",
+    ))
+    assert event["name"] == "Maplewood Tigers Novice Tournament"
+    assert event["organizer"] == "Maplewood Wrestling"
+
+
+def test_a_block_that_opens_with_the_venue_takes_its_name_from_above_presented_by(tmp_path):
+    """It was "Vineland High School"."""
+    (event,) = collected(tmp_path, block(
+        "Vineland High School", "2880 E Chestnut Ave, Vineland, NJ 08361",
+        "VINELAND WRESTLING HOLIDAY TOURNAMENT",
+        "<span>presented by Vineland </span><span>Wrestling</span>",
+        "Sunday December 20, 2026",
+    ))
+    assert event["name"] == "Vineland Wrestling Holiday Tournament"
+    assert event["venue"] == "Vineland High School"
+
+
+def test_a_block_with_no_name_is_named_after_its_page(tmp_path):
+    """It was "Northwestern School – Dr. Lyn K Corder Gym"."""
+    (event,) = collected(tmp_path, block(
+        "Northwestern School – Dr. Lyn K Corder Gym", "100 Harthan Way Albion, PA 16401",
+        "Novice Wrestling Tournament - 1st & 2nd Year Wrestlers Only",
+        "Sunday January 10, 2027",
+        href="northwestern-novice-1-10-or.html",
+    ))
+    assert event["name"] == "Northwestern Novice"
+    assert event["venue"] == "Northwestern School – Dr. Lyn K Corder Gym"
+
+
+@pytest.mark.parametrize("typed, address", [
+    ("545 W Butler St, Mercer, PA", "Mercer Area Jr. High School, 545 W Butler St, Mercer, PA"),
+    ("18079 Mook Rd, Saegertown, Pennsylvania, 16433",
+     "Mercer Area Jr. High School, 18079 Mook Rd, Saegertown, PA 16433"),
+    ("645 S. Columbia Ave, Somerset, Pa, 15501",
+     "Mercer Area Jr. High School, 645 S. Columbia Ave, Somerset, PA 15501"),
+    ("700 Bennett Street Herndon, VA 2017",
+     "Mercer Area Jr. High School, 700 Bennett Street, Herndon, VA 2017"),
+    ("3580 W 38th Street, Erie, P\u0410", "Mercer Area Jr. High School, 3580 W 38th Street, Erie, PA"),
+    ("Greenville Avenue Clarion, PA 16214",
+     "Mercer Area Jr. High School, Greenville Avenue, Clarion, PA 16214"),
+])
+def test_an_address_typed_loosely_is_still_an_address(tmp_path, typed, address):
+    """Six listings were dropped on 2026-11-30 for the way their address was typed."""
+    (event,) = collected(tmp_path, block(
+        "MERCER KJK CLASSIC", "presented by Mercer Wrestling", "Mercer Area Jr. High School",
+        typed, "Saturday December 26, 2026",
+    ))
+    assert event["name"] == "Mercer Kjk Classic"
+    assert event["address"] == address
+
+
+def test_a_line_of_prizes_is_not_an_address(tmp_path):
+    lines = ["1st Place wins Ring, 2nd-4th Places win Medals", "A PYW Top 100 Tournament", "Erie, PA"]
+    assert not any(pywrestling.ADDRESS_LINE.search(line) for line in lines)
+
+
+def south_fayette(name, href):
+    return block(
+        name, "presented by South Fayette Takedown Club", "South Fayette High School",
+        "3640 Old Oakdale Road McDonald, PA 15057", "Sunday January 24, 2027", href=href,
+    )
+
+
+def test_two_events_on_one_day_in_one_gym_are_both_read(tmp_path):
+    """Queen of the Ring lost to King of the Ring; only one of them reached the app."""
+    html = "<div>" + south_fayette("KING OF THE RING ODD AGE TOURNAMENT", "king-1-24-or.html") \
+        + south_fayette("QUEEN OF THE RING GIRLS TOURNAMENT", "queen-1-24-or.html") + "</div>"
+    assert sorted(e["name"] for e in collected(tmp_path, html)) == [
+        "King Of The Ring Odd Age Tournament", "Queen Of The Ring Girls Tournament",
+    ]
+
+
+def test_two_events_with_no_page_of_their_own_are_told_apart_by_name(tmp_path):
+    html = "<div>" + south_fayette("FIRST YEAR FINALE", "https://example.org/a") \
+        + south_fayette("SUPER NOVICE SLAM", "https://example.org/a") + "</div>"
+    assert sorted(e["name"] for e in collected(tmp_path, html)) == ["First Year Finale", "Super Novice Slam"]
+
+
+def test_a_listing_the_site_prints_twice_is_one_event(tmp_path):
+    once = south_fayette("COMMODORE PERRY NOVICE TOURNAMENT", "perry-12-27-or.html")
+    twice = once.replace("<div><div>", '<div><div><p><a href="perry-12-27-or.html"> </a></p>', 1)
+    events = collected(tmp_path, "<div>" + once + "<section>" + twice + "</section></div>")
+    assert [e["name"] for e in events] == ["Commodore Perry Novice Tournament"]

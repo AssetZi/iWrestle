@@ -15,7 +15,7 @@ from typing import Any
 from urllib.parse import unquote
 
 import requests
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Comment, Doctype, NavigableString
 
 from ..config import FIXTURE_DIR
 from ..http import get
@@ -50,8 +50,39 @@ DATE_LINE = re.compile(
     r"november|december)\s+\d{1,2}",
     re.IGNORECASE,
 )
+# "mountain-cat-classic-12-20-or.html" -> "mountain-cat-classic".
+EVENT_SLUG = re.compile(r"-\d{1,2}-\d{1,2}(-or)?\.html$")
 # "275 Swamp Road Newtown, PA 18940"; the site also writes "PA, 18940".
-ADDRESS_LINE = re.compile(r"\d.*\b[A-Z]{2},?\s+\d{5}\b")
+# Organizers type their own addresses, so three looser shapes count too:
+# no ZIP ("545 W Butler St, Mercer, PA"), a ZIP missing a digit
+# ("700 Bennett Street Herndon, VA 2017"), and no street number
+# ("Greenville Avenue Clarion, PA 16214").
+ADDRESS_STRICT = re.compile(r"\d.*\b[A-Z]{2},?\s+\d{5}\b")
+ADDRESS_LINE = re.compile(
+    ADDRESS_STRICT.pattern
+    + r"|^\d.*,\s*[A-Z]{2}(?:\s+\d{4})?$"
+    r"|^\D*\b(?:Street|Avenue|Road|Drive|Boulevard|Lane|Pike|Highway)\b.*,\s*[A-Z]{2}\s+\d{5}$",
+    re.MULTILINE,
+)
+# What organizers type for a state: its name, "Pa", or a look-alike letter
+# from another alphabet ("PА" with a Cyrillic А).
+STATE_NAMES = {
+    "pennsylvania": "PA", "new york": "NY", "new jersey": "NJ", "ohio": "OH",
+    "maryland": "MD", "delaware": "DE", "virginia": "VA", "west virginia": "WV",
+}
+STATE_NAME = re.compile(
+    r",\s*(" + "|".join(sorted(STATE_NAMES, key=len, reverse=True)) + r")\b(?=,?\s*(?:\d{4,5})?$)",
+    re.IGNORECASE,
+)
+STATE_MIXED_CASE = re.compile(r",\s*([A-Z][a-z])(?=,?\s*(?:\d{4,5})?$)")
+LOOKALIKES = str.maketrans("АВЕКМНОРСТХ", "ABEKMHOPCTX")
+
+
+def _tidy_state(line: str) -> str:
+    """"..., Saegertown, Pennsylvania, 16433" and "..., Somerset, Pa, 15501" as "ST"."""
+    line = line.translate(LOOKALIKES)
+    line = STATE_NAME.sub(lambda m: ", " + STATE_NAMES[m.group(1).lower()], line)
+    return STATE_MIXED_CASE.sub(lambda m: ", " + m.group(1).upper(), line)
 STATE_COMMA_ZIP = re.compile(r"\b([A-Z]{2}),\s+(\d{5})\b")
 # The end of an address whose street number is on an earlier line.
 ADDRESS_END = re.compile(r"^\D.*\b[A-Z]{2},?\s+\d{5}$")
@@ -229,11 +260,29 @@ def _event_blocks(soup):
             continue
         candidates.append((len(text), element, text, address.group(0)))
 
-    smallest: dict[tuple[str, str], Any] = {}
+    # Smallest first. An element that wraps a block already kept is that
+    # event again, and so is a second copy of a listing the site prints
+    # twice. Two events on one day in one gym ("King of the Ring" and "Queen
+    # of the Ring") are told apart by the pages they link to, or by name.
+    kept: list[Any] = []
+    wrappers: set[int] = set()
+    seen: set[tuple] = set()
     for _, element, text, address in sorted(candidates, key=lambda c: c[0]):
-        key = (DATE_LINE.search(text).group(0), address)
-        smallest.setdefault(key, element)
-    return list(smallest.values())
+        if id(element) in wrappers:
+            continue
+        pages = frozenset(
+            link["href"].lstrip("/")
+            for link in element.find_all("a", href=True)
+            if EVENT_HREF.match(link["href"].lstrip("/"))
+        )
+        day = DATE_LINE.search(text).group(0)
+        key = (day, pages) if pages else (day, address, _name_line(text.split("\n"), None))
+        wrappers.update(id(parent) for parent in element.parents)
+        if key in seen:
+            continue
+        seen.add(key)
+        kept.append(element)
+    return kept
 
 
 _WEEKDAY = r"(?:sun|mon|tues?|wed(?:nes)?|thur?s?|fri|sat(?:ur)?)(?:day)?"
@@ -299,9 +348,9 @@ def _rejoin_address(lines: list[str]) -> list[str]:
     joined: list[str] = []
     for line in lines:
         # A line that is already a whole address has nothing to take back.
-        if ADDRESS_END.match(line) and not ADDRESS_LINE.search(line):
+        if ADDRESS_END.match(line) and not ADDRESS_STRICT.search(line):
             for back in (1, 2):
-                if len(joined) >= back and joined[-back][:1].isdigit() and not ADDRESS_LINE.search(joined[-back]):
+                if len(joined) >= back and joined[-back][:1].isdigit() and not ADDRESS_STRICT.search(joined[-back]):
                     line = " ".join(joined[-back:] + [line])
                     del joined[-back:]
                     break
@@ -309,15 +358,87 @@ def _rejoin_address(lines: list[str]) -> list[str]:
     return joined
 
 
+# Tags that sit inside a line of text. Anything else starts a new line.
+INLINE_TAGS = frozenset(
+    {"a", "span", "strong", "b", "em", "i", "u", "font", "small", "sup", "sub", "mark", "abbr"}
+)
+MID_LINE_PRESENTED_BY = re.compile(r"(?<=\S)\s+(?=presented by\s)", re.IGNORECASE)
+
+
+def _shown_lines(element) -> list[str]:
+    """The element's text as the lines a reader sees.
+
+    The site sets one line in several spans ("LITTLE " / "GOLDEN TIGER ROUND "
+    / "ROBIN", or "presented by Kennett " / "Wrestling"), so text taken span
+    by span breaks names, organizers and venues apart. A line ends at a
+    <br> or at the edge of a block element, never at a span.
+    """
+    pieces: list[str] = [""]
+
+    def walk(node) -> None:
+        for child in node.children:
+            if isinstance(child, NavigableString):
+                if not isinstance(child, (Comment, Doctype)):
+                    pieces[-1] += str(child)
+            elif child.name in ("script", "style", "noscript", "template"):
+                continue
+            elif child.name == "br":
+                pieces.append("")
+            elif child.name in INLINE_TAGS:
+                walk(child)
+            else:
+                pieces.append("")
+                walk(child)
+                pieces.append("")
+
+    walk(element)
+    lines: list[str] = []
+    for piece in pieces:
+        line = re.sub(r"\s+", " ", piece.replace("\xa0", " ")).strip()
+        line = re.sub(r"\s+,", ",", line)
+        # "TIGERS NOVICE TOURNAMENT presented by Maplewood Wrestling" is two lines.
+        lines.extend(part for part in MID_LINE_PRESENTED_BY.split(line) if part)
+    return lines
+
+
 def _lines(element) -> list[str]:
-    """An element's text, one line per piece, with split dates and streets rejoined."""
-    lines = _rejoin_address(_rejoin_date([
-        line.replace("\xa0", " ").strip()
-        for line in element.get_text("\n", strip=True).split("\n")
-        if line.strip()
-    ]))
+    """An element's lines, with split dates and streets rejoined."""
+    lines = _rejoin_address(_rejoin_date([_tidy_state(line) for line in _shown_lines(element)]))
     # "PA, 15522" would reach the app's comma-split AddressParts as two parts.
     return [STATE_COMMA_ZIP.sub(r"\1 \2", line) for line in lines]
+
+
+def _name_line(lines: list[str], own_page: str | None) -> str:
+    """The event's name among a block's lines.
+
+    Usually the first line. Some blocks open with the venue and address and
+    name the event further down, above "presented by"; a few never name it,
+    and then the event page's own file name is the best there is.
+    """
+    def plain(line: str) -> bool:
+        return (
+            len(line) > 3
+            and not DATE_LINE.search(line)
+            and not PRESENTED_BY.match(line)
+            and not ADDRESS_LINE.search(line)
+        )
+
+    def is_venue(index: int) -> bool:
+        return index + 1 < len(lines) and bool(ADDRESS_LINE.search(lines[index + 1]))
+
+    first = next((i for i, line in enumerate(lines) if plain(line)), None)
+    if first is None:
+        return ""
+    if not is_venue(first):
+        return lines[first]
+    for index, line in enumerate(lines):
+        if PRESENTED_BY.match(line) and index and plain(lines[index - 1]) and not is_venue(index - 1):
+            return lines[index - 1]
+    if own_page:
+        slug = EVENT_SLUG.sub("", own_page.rsplit("/", 1)[-1])
+        if slug:
+            return slug.replace("-", " ").upper()
+    return lines[first]
 
 
 def _parse_block(block) -> dict[str, Any] | None:
@@ -338,17 +459,7 @@ def _parse_block(block) -> dict[str, Any] | None:
     date_line = next((line for line in lines if DATE_LINE.search(line)), "")
     event["dateText"] = date_line
 
-    name = next(
-        (
-            line
-            for line in lines
-            if not DATE_LINE.search(line)
-            and not PRESENTED_BY.match(line)
-            and not ADDRESS_LINE.search(line)
-            and len(line) > 3
-        ),
-        "",
-    )
+    name = _name_line(lines, pages["info"] or pages["signup"])
     event["name"] = _title_case(name) if name.isupper() else name
 
     organizer = next(
@@ -520,12 +631,18 @@ def collect(
 
     events: list[dict[str, Any]] = []
     unparsed: list[str] = []
+    printed_once: set[tuple[str, str, str]] = set()
 
     for block in _event_blocks(soup):
         event = _parse_block(block)
         if event is None:
             unparsed.append(block.get_text(" ", strip=True)[:200])
             continue
+        # The site prints a few listings twice. One event, one record.
+        printed = (event["name"], event["dateText"], event["address"])
+        if printed in printed_once:
+            continue
+        printed_once.add(printed)
         events.append(event)
         if limit and len(events) >= limit:
             break
