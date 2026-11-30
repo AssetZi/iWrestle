@@ -180,8 +180,9 @@ def ledger_landed(data_dir: Path) -> bool:
 
 def _ledger_landed(data_dir: Path, repo_root: Path, open_branches) -> bool:
     """The ledger files in data_dir (pushed.json, excluded.json,
-    renamed.json, distinct.json) all match one ref on origin: main, or a data/ledger-*
-    branch with an open pull request (open_branches() lists those). A
+    renamed.json, distinct.json) all match one ref on origin: main, or a
+    data/ledger-* branch with an open pull request (open_branches() lists
+    those). A
     pushed branch with no open pull request does not count: nothing would
     merge it, and the next run, finding no open one, would start from
     main's older ledger. A run that changed nothing matches main."""

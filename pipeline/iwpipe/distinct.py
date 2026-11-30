@@ -28,7 +28,8 @@ def load() -> set[frozenset[str]]:
     except json.JSONDecodeError as error:
         raise ValueError(f"{DISTINCT_PATH} is not valid JSON ({error}); fix it before running triage") from error
     if not isinstance(pairs, list) or not all(
-        isinstance(pair, list) and len(pair) == 2 and all(isinstance(key, str) for key in pair)
+        isinstance(pair, list) and len(pair) == 2 and pair[0] != pair[1]
+        and all(isinstance(key, str) for key in pair)
         for pair in pairs
     ):
         raise ValueError(f"{DISTINCT_PATH} must be a list of [key, key] pairs; fix it before running triage")

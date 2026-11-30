@@ -146,14 +146,6 @@ def salute_listings():
     ]
 
 
-def test_a_listing_is_not_dropped_for_a_rival_that_is_dropped_too(monkeypatch, tmp_path):
-    """Both copies of the Salute To Service Showdown went, and the event with them."""
-    plan = plan_of(monkeypatch, tmp_path, salute_listings())
-    assert SALUTE_FLO in plan            # still (wrongly) paired with the Ram Slam
-    assert SALUTE_PYW not in plan        # so its other copy has to stay
-    assert RAM_SLAM not in plan
-
-
 def test_a_pair_ruled_distinct_is_left_alone(monkeypatch, tmp_path):
     plan = plan_of(monkeypatch, tmp_path, salute_listings(), apart=[(SALUTE_FLO, RAM_SLAM)])
     assert plan == {SALUTE_PYW: f"same-date duplicate of {SALUTE_FLO}"}
@@ -169,31 +161,40 @@ def test_distinct_pairs_are_stored_once_whatever_the_order(monkeypatch, tmp_path
 
 def test_the_committed_distinct_file_reads():
     from iwpipe import distinct
-    pairs = distinct.load()
-    assert frozenset((SALUTE_FLO, RAM_SLAM)) in pairs
-    assert all(len(pair) == 2 for pair in pairs)
+    assert all(len(pair) == 2 for pair in distinct.load())
 
 
-def test_one_event_on_three_sites_keeps_one_copy(monkeypatch, tmp_path):
-    """Track loses to pywrestling, which loses to Flo: all three are the Winter Brawl."""
-    track, pyw, flo = (
-        "trackwrestling:winter-brawl:2027-01-23", "pywrestling:winter-brawl:2027-01-23",
-        "flowrestling:13th-annual-winter-brawl:2027-01-23",
-    )
-    plan = plan_of(monkeypatch, tmp_path, [
-        listing(track, "Winter Brawl", near=[pyw]),
-        listing(pyw, "Winter Brawl", near=[flo], email="a@example.org"),
-        listing(flo, "13th Annual Winter Brawl", email="b@example.org", status="approved"),
-    ])
-    assert set(plan) == {track, pyw} or set(plan) == {track, flo}
-    survivor = ({track, pyw, flo} - set(plan)).pop()
-    assert plan[track] == f"same-date duplicate of {survivor}"
+def form_listing(key, name, email=""):
+    k, event = listing(key, name, near=["flowrestling:other:2027-01-30"], email=email)
+    event["registration"] = "https://example.org/form/1"
+    return k, event
+
+
+def test_a_pair_ruled_distinct_survives_a_shared_registration_form(monkeypatch, tmp_path):
+    """Two tournaments one club runs on one day, signed up for on one form."""
+    a, b = "pywrestling:boys-open:2027-01-30", "pywrestling:girls-open:2027-01-30"
+    listings = [form_listing(a, "Boys Open", email="a@example.org"), form_listing(b, "Girls Open")]
+    assert plan_of(monkeypatch, tmp_path, listings) == {
+        b: f"same-date duplicate of {a} (shared registration form)",
+    }
+    assert plan_of(monkeypatch, tmp_path, listings, apart=[(a, b)]) == {}
+
+
+def test_a_ruling_that_names_a_listing_not_collected_is_called_out(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(triage, "warn_stale", lambda: None)
+    monkeypatch.setattr(triage.ledger, "get", lambda key, env: None)
+    monkeypatch.setattr(triage.distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    triage.distinct.add(RAM_SLAM, "flowrestling:renamed-since:2027-01-30")
+    events = dict([listing(RAM_SLAM, "Pine Richland Ram Slam")])
+    triage.print_plan(events, {}, {}, {})
+    out = capsys.readouterr().out
+    assert "!! distinct.json: flowrestling:renamed-since:2027-01-30 was not collected today" in out
 
 
 def test_a_damaged_distinct_file_stops_triage(monkeypatch, tmp_path):
     """Read as "no rulings", it would let triage delete what a person ruled to keep."""
     monkeypatch.setattr(triage.distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
-    for text in ('[["a", "b"],]', '{"a": "b"}', '[["a", "b", "c"]]', '["ab"]'):
+    for text in ('[["a", "b"],]', '{"a": "b"}', '[["a", "b", "c"]]', '["ab"]', '[["a", "a"]]'):
         (tmp_path / "distinct.json").write_text(text)
         with pytest.raises(ValueError, match="distinct.json"):
             triage.distinct.load()

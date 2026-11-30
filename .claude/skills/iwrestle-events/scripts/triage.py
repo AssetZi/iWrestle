@@ -24,8 +24,7 @@ events the collect step flagged for a decision:
      other. A tie goes to the approved one, then the one already pushed,
      then pywrestling for its flyer.
      A pair a person has ruled to be two events (data/distinct.json) is
-     left alone, and a listing is not dropped for a rival that is itself
-     dropped unless the survivor is the same event by name;
+     left alone;
   4. two listings on different dates: keep both;
   5. a listing whose name says it is cancelled is removed;
   6. two listings on the same date sharing one registration form: keep one,
@@ -366,7 +365,6 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
             drop(key, "cancelled listing")
 
     apart = distinct.load()
-    kept_over: dict[str, str] = {}
     seen: set[tuple[str, str]] = set()
     for key, event in candidates.items():
         if key in plan:
@@ -387,25 +385,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                 if frozenset(pair) in apart:
                     continue  # a person ruled these are two events (data/distinct.json)
                 keep, lose = (key, other_key) if keep_score(key, event) >= keep_score(other_key, other) else (other_key, key)
-                if lose not in plan:
-                    kept_over[lose] = keep
                 drop(lose, f"same-date duplicate of {keep}")
-
-    # A listing can lose to a rival that then loses to a third. If the third
-    # is the same event again (one tournament on three sites), the first is
-    # its duplicate too. If it is not ("Salute To Service Showdown" lost to
-    # its Flo copy, which lost to the unrelated "Pine Richland Ram Slam"),
-    # dropping the first would leave the event in neither source: it stays.
-    for lose, keep in list(kept_over.items()):
-        survivor, hops = keep, 0
-        while survivor in kept_over and survivor in plan and hops < len(kept_over):
-            survivor, hops = kept_over[survivor], hops + 1
-        if survivor == keep:
-            continue
-        if survivor not in plan and same_event(events[lose], events[survivor]):
-            plan[lose] = f"same-date duplicate of {survivor}"
-        else:
-            plan.pop(lose, None)
 
     # One registration form on two listings of one day is one event listed twice.
     by_form: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
@@ -506,6 +486,12 @@ def print_plan(events, plan, renamed, remains) -> None:
     print(f"== would rename {len(renamed)}")
     for key, name in renamed.items():
         print(f"  {events[key].get('date', '')[:10]}  {events[key].get('name', '')[:50]}  ->  {name[:50]}")
+    # A ruling names listings by key, and a key is built from the source's
+    # name for the event. One the source renamed no longer protects anything.
+    for pair in sorted(sorted(pair) for pair in distinct.load()):
+        missing = [key for key in pair if key not in events]
+        if len(missing) == 1:
+            print(f"!! distinct.json: {missing[0]} was not collected today; its ruling with {[k for k in pair if k != missing[0]][0]} does nothing")
     print(f"== remains for Brock {len(remains)}")
     for key, lines in remains.items():
         e = events[key]
