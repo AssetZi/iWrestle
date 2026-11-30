@@ -13196,6 +13196,19 @@
     "recordName": "33DA6F99-5118-46D2-A374-48BBBAB58EB0",
     "sourceKey": "flowrestling:2027-btc-psychedelic-summer-slam-open-duals-black-light:2027-06-26"
   },
+  "development:flowrestling:2027-btc-salute-to-service-showdown-open-and-duals:2027-01-30": {
+    "contentHash": "69fe03ef67a1b549",
+    "date": "2027-01-30",
+    "environment": "development",
+    "location": {
+      "latitude": 40.5938702,
+      "longitude": -79.9788567
+    },
+    "name": "2027 BTC Salute To Service Showdown Open and Duals",
+    "pushedAt": "2026-11-30T14:21:26+00:00",
+    "recordName": "27A7F7B3-9D68-46D2-81D0-465B5E7651E9",
+    "sourceKey": "flowrestling:2027-btc-salute-to-service-showdown-open-and-duals:2027-01-30"
+  },
   "development:flowrestling:2027-btc-schoolyard-brawl:2027-01-23": {
     "contentHash": "4db21cc4516a6f4f",
     "date": "2027-01-23",
@@ -63382,6 +63395,19 @@
     "recordName": "9918AECF-0BA3-40AB-8A2A-B50880995805",
     "sourceKey": "pywrestling:pjw-area-8-futures-championships:2027-02-07"
   },
+  "development:pywrestling:pjw-area-vii-qualifier:2027-02-20": {
+    "contentHash": "6d0b3fb4f5bd4b0d",
+    "date": "2027-02-20",
+    "environment": "development",
+    "location": {
+      "latitude": 40.3561805,
+      "longitude": -80.1100556
+    },
+    "name": "PJW Area Vii Qualifier",
+    "pushedAt": "2026-11-30T14:09:32+00:00",
+    "recordName": "452C3FB5-0130-44D3-AEEB-F2EB9ECBEAE5",
+    "sourceKey": "pywrestling:pjw-area-vii-qualifier:2027-02-20"
+  },
   "development:pywrestling:pjw-area-youth-qualifier:2027-02-13": {
     "contentHash": "111932c927556658",
     "date": "2027-02-13",
@@ -77555,6 +77581,19 @@
     "pushedAt": "2026-09-07T09:43:56+00:00",
     "recordName": "E7B7CDB4-DB26-493B-9BA9-70F7282EC250",
     "sourceKey": "flowrestling:2027-btc-psychedelic-summer-slam-open-duals-black-light:2027-06-26"
+  },
+  "production:flowrestling:2027-btc-salute-to-service-showdown-open-and-duals:2027-01-30": {
+    "contentHash": "69fe03ef67a1b549",
+    "date": "2027-01-30",
+    "environment": "production",
+    "location": {
+      "latitude": 40.5938702,
+      "longitude": -79.9788567
+    },
+    "name": "2027 BTC Salute To Service Showdown Open and Duals",
+    "pushedAt": "2026-11-30T14:26:07+00:00",
+    "recordName": "8C471492-9BE2-4419-A82D-6930359644C2",
+    "sourceKey": "flowrestling:2027-btc-salute-to-service-showdown-open-and-duals:2027-01-30"
   },
   "production:flowrestling:2027-btc-schoolyard-brawl:2027-01-23": {
     "contentHash": "4db21cc4516a6f4f",
@@ -127355,6 +127394,19 @@
     "pushedAt": "2026-11-30T13:32:33+00:00",
     "recordName": "307352EF-C0B3-4F1B-9BD2-B800F4254D9E",
     "sourceKey": "pywrestling:pjw-area-8-futures-championships:2027-02-07"
+  },
+  "production:pywrestling:pjw-area-vii-qualifier:2027-02-20": {
+    "contentHash": "6d0b3fb4f5bd4b0d",
+    "date": "2027-02-20",
+    "environment": "production",
+    "location": {
+      "latitude": 40.3561805,
+      "longitude": -80.1100556
+    },
+    "name": "PJW Area Vii Qualifier",
+    "pushedAt": "2026-11-30T14:23:56+00:00",
+    "recordName": "52F88C36-37D7-4BC2-ABF1-788AAB266FD6",
+    "sourceKey": "pywrestling:pjw-area-vii-qualifier:2027-02-20"
   },
   "production:pywrestling:pjw-area-youth-qualifier:2027-02-13": {
     "contentHash": "111932c927556658",
