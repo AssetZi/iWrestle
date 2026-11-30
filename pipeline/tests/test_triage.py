@@ -107,3 +107,68 @@ def test_a_youth_tournament_in_a_college_gym_is_not_a_college_event():
     }
     assert triage.is_college(cat)
     assert not triage.is_college({**cat, "divisionsText": "Youth, Jr High"})
+
+
+# --- Same-day listings that are, and are not, one event ----------------------
+
+def listing(key, name, *, near=(), email="", status="approved"):
+    notes = [f"same day a few km from {other}, check for duplicate" for other in near]
+    contact = {"email": email} if email else {}
+    return key, {
+        "name": name, "date": key.rsplit(":", 1)[-1], "source": key.split(":")[0],
+        "sourceKey": key, "contact": contact, "review": {"status": status, "notes": notes},
+    }
+
+
+SALUTE_PYW = "pywrestling:salute-to-service-showdown:2027-01-30"
+SALUTE_FLO = "flowrestling:2027-btc-salute-to-service-showdown-open-and-duals:2027-01-30"
+RAM_SLAM = "pywrestling:pine-richland-ram-slam:2027-01-30"
+
+
+def plan_of(monkeypatch, tmp_path, listings, apart=()):
+    monkeypatch.setattr(triage.exclusions, "load", lambda: {})
+    monkeypatch.setattr(triage.renames, "load", lambda: {})
+    monkeypatch.setattr(triage.ledger, "get", lambda key, env: None)
+    monkeypatch.setattr(triage.distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    for a, b in apart:
+        triage.distinct.add(a, b)
+    plan, _, _ = triage.build_plan(dict(listings))
+    return plan
+
+
+def salute_listings():
+    """2026-11-30: one event on two sites, and an unrelated one up the road."""
+    return [
+        listing(SALUTE_PYW, "Salute To Service Showdown", near=[SALUTE_FLO]),
+        listing(SALUTE_FLO, "2027 BTC Salute To Service Showdown Open and Duals",
+                near=[RAM_SLAM], email="coach@example.org"),
+        listing(RAM_SLAM, "Pine Richland Ram Slam", email="a@example.org"),
+    ]
+
+
+def test_a_listing_is_not_dropped_for_a_rival_that_is_dropped_too(monkeypatch, tmp_path):
+    """Both copies of the Salute To Service Showdown went, and the event with them."""
+    plan = plan_of(monkeypatch, tmp_path, salute_listings())
+    assert SALUTE_FLO in plan            # still (wrongly) paired with the Ram Slam
+    assert SALUTE_PYW not in plan        # so its other copy has to stay
+    assert RAM_SLAM not in plan
+
+
+def test_a_pair_ruled_distinct_is_left_alone(monkeypatch, tmp_path):
+    plan = plan_of(monkeypatch, tmp_path, salute_listings(), apart=[(SALUTE_FLO, RAM_SLAM)])
+    assert plan == {SALUTE_PYW: f"same-date duplicate of {SALUTE_FLO}"}
+
+
+def test_distinct_pairs_are_stored_once_whatever_the_order(monkeypatch, tmp_path):
+    monkeypatch.setattr(triage.distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    assert triage.distinct.load() == set()
+    assert triage.distinct.add("b:x:2027-01-30", "a:y:2027-01-30") is True
+    assert triage.distinct.add("a:y:2027-01-30", "b:x:2027-01-30") is False
+    assert (tmp_path / "distinct.json").read_text() == '[\n  [\n    "a:y:2027-01-30",\n    "b:x:2027-01-30"\n  ]\n]\n'
+
+
+def test_the_committed_distinct_file_reads():
+    from iwpipe import distinct
+    pairs = distinct.load()
+    assert frozenset((SALUTE_FLO, RAM_SLAM)) in pairs
+    assert all(len(pair) == 2 for pair in pairs)

@@ -53,7 +53,7 @@ DATA_FILES = ("flo-details.json", "enrich-cache.json")
 ASSET_FILES = ("logo.png", "flyer.pdf", "source-flyer.pdf", "banner.jpg")
 LEDGER_FILE = "pushed.json"
 # What a run's step 7 commits; all of it has to reach GitHub.
-LEDGER_FILES = ("pushed.json", "excluded.json", "renamed.json")
+LEDGER_FILES = ("pushed.json", "excluded.json", "renamed.json", "distinct.json")
 EVENTS_FILE = re.compile(r"events\.([a-z]+)\.(\d{8})\.json")
 RUNNING = "RUNNING"
 

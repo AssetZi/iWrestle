@@ -57,7 +57,7 @@ sys.path.insert(0, PIPELINE)
 sys.path.insert(0, os.path.join(PIPELINE, "bin"))
 import _bootstrap  # noqa: E402,F401  (loads .env)
 
-from iwpipe import exclusions, ledger, level, renames, schema  # noqa: E402
+from iwpipe import distinct, exclusions, ledger, level, renames, schema  # noqa: E402
 
 SOURCES = ("pywrestling", "flowrestling", "trackwrestling")
 
@@ -362,6 +362,8 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
         elif CANCELLED.search(event.get("name", "")):
             drop(key, "cancelled listing")
 
+    apart = distinct.load()
+    kept_over: dict[str, str] = {}
     seen: set[tuple[str, str]] = set()
     for key, event in candidates.items():
         if key in plan:
@@ -379,8 +381,19 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                 seen.add(pair)
                 if event.get("date", "")[:10] != other.get("date", "")[:10]:
                     continue  # different dates: both stay
+                if frozenset(pair) in apart:
+                    continue  # a person ruled these are two events (data/distinct.json)
                 keep, lose = (key, other_key) if keep_score(key, event) >= keep_score(other_key, other) else (other_key, key)
+                if lose not in excluded and lose not in plan:
+                    kept_over[lose] = keep
                 drop(lose, f"same-date duplicate of {keep}")
+
+    # A listing dropped in favour of one that was then dropped itself would
+    # leave the event in neither source. Let it stand; the next pass sees its
+    # rival excluded and keeps it.
+    for lose, keep in kept_over.items():
+        if keep in plan:
+            plan.pop(lose, None)
 
     # One registration form on two listings of one day is one event listed twice.
     by_form: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
@@ -392,7 +405,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
             continue
         keep = max(keys, key=lambda k: keep_score(k, events[k]))
         for key in keys:
-            if key != keep:
+            if key != keep and frozenset((key, keep)) not in apart:
                 drop(key, f"same-date duplicate of {keep} (shared registration form)")
 
     known = renames.load()
