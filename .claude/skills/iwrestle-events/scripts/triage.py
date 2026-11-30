@@ -291,21 +291,41 @@ def keep_score(key: str, event: dict) -> int:
 
 
 YEAR = re.compile(r"\b20\d\d\b")
-# "2026-27", "2026/27", "2026-'27": a season. The second number must be the next year.
-SEASON = re.compile(r"\b(20\d\d)\s*[-/.\u2013\u2014]\s*'?(\d\d)\b")
+# "2026-27", "2026/27", "2026-'27", "2026-2027": a season. The second number
+# must be the next year. Hyphens, dashes and apostrophes come in several
+# Unicode forms on the source sites.
+SEASON = re.compile(
+    r"\b(20\d\d)\s*[-/.\u2010\u2011\u2012\u2013\u2014\u2212]\s*['\u2019]?(20\d\d|\d\d)\b"
+)
 
 
 def seasons(name: str) -> list[int]:
     """The first year of each season a name holds: "2026-27 Duals" gives [2026]."""
-    return [int(a) for a, b in SEASON.findall(name) if int(b) == (int(a) + 1) % 100]
+    return [
+        int(a) for a, b in SEASON.findall(name)
+        if int(b) in (int(a) + 1, (int(a) + 1) % 100)
+    ]
 
 
 def season_covers(name: str, date: str) -> bool:
     """A season runs from July of its first year through June of its second."""
+    date = date or ""
     if len(date) < 7 or not date[:4].isdigit() or not date[5:7].isdigit():
         return False
     starts = int(date[:4]) if int(date[5:7]) >= 7 else int(date[:4]) - 1
     return starts in seasons(name)
+
+
+def fits_the_date(event: dict) -> bool:
+    """A name collect flagged for its year, that is right after all.
+
+    "2026-27 Duals" in January 2027 is that season. Without a season in the
+    name, naming the date's year anywhere is enough ("Winter 2026 & 2027").
+    """
+    name, date = event.get("name", ""), event.get("date") or ""
+    if seasons(name):
+        return season_covers(name, date)
+    return date[:4] in YEAR.findall(name)
 
 
 def corrected_name(event: dict) -> str | None:
@@ -383,12 +403,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                 name = corrected_name(event)
                 if name and key not in known:
                     renamed[key] = name
-                elif not name and not (
-                    event.get("date", "")[:4] in YEAR.findall(event.get("name", ""))
-                    or season_covers(event.get("name", ""), event.get("date", ""))
-                ):
-                    # "2026-2027 Team Duals" dated 2027 and "2026-27 Duals" in
-                    # January 2027 are fine. Last season's name is not.
+                elif not name and not fits_the_date(event):
                     remains[key].append(note)
                 continue
             remains[key].append(note)

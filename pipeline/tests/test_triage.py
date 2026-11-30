@@ -40,6 +40,9 @@ def test_a_lone_year_that_disagrees_with_the_date_is_corrected(name, date, corre
     ("2026\u201427 Badger Duals", "2027-01-02"),
     ("2026-'27 Badger Duals", "2027-01-02"),
     ("2026.27 Badger Duals", "2027-01-02"),
+    ("2026-\u201927 Badger Duals", "2027-01-02"),   # curly apostrophe
+    ("2026\u201127 Badger Duals", "2027-01-02"),    # non-breaking hyphen
+    ("2026\u221227 Badger Duals", "2027-01-02"),    # minus sign
     ("2024-25 Badger Duals", "2027-01-02"),    # the wrong season: left for Brock, not rewritten
 ])
 def test_a_season_range_is_not_a_wrong_year(name, date):
@@ -70,6 +73,7 @@ def test_a_season_that_covers_the_date_is_not_left_for_brock(monkeypatch):
     ("2024-25 Badger Duals", "2027-01-02", "2024"),
     ("2025-26 Holiday Duals", "2026-12-19", "2025"),   # last season's name, relisted
     ("2026-27 Badger Duals", "2027-12-04", "2026"),
+    ("2025-2026 Kickoff", "2026-12-05", "2025"),       # the four-digit spelling too
 ])
 def test_a_season_that_misses_the_date_is_left_for_brock(monkeypatch, name, date, year):
     note = f"name says {year} but date is {date[:4]}, verify"
@@ -77,9 +81,19 @@ def test_a_season_that_misses_the_date_is_left_for_brock(monkeypatch, name, date
     assert (plan, renamed, dict(remains)) == ({}, {}, {key: [note]})
 
 
-def test_a_fall_date_in_the_seasons_first_year_is_covered(monkeypatch):
-    (plan, renamed, remains), _ = plan_for(
-        monkeypatch, "2026-27 Kickoff Classic", "2026-11-28", "unrelated flag",
-    )
+@pytest.mark.parametrize("name, date, year", [
+    ("2026-27 Kickoff Classic", "2027-01-09", "2026"),
+    ("2026-2027 Team Duals", "2027-01-09", "2026"),
+    ("Winter 2026 & 2027", "2027-01-09", "2026"),      # no season, but the year is named
+])
+def test_a_name_that_fits_the_date_is_not_left_for_brock(monkeypatch, name, date, year):
+    note = f"name says {year} but date is {date[:4]}, verify"
+    (plan, renamed, remains), _ = plan_for(monkeypatch, name, date, note)
+    assert (plan, renamed, dict(remains)) == ({}, {}, {})
+
+
+def test_a_season_runs_july_through_june():
     assert triage.season_covers("2026-27 Kickoff Classic", "2026-11-28")
-    assert renamed == {}
+    assert triage.season_covers("2026-27 Kickoff Classic", "2027-06-30")
+    assert not triage.season_covers("2026-27 Kickoff Classic", "2027-07-01")
+    assert not triage.season_covers("2026-27 Kickoff Classic", None)
