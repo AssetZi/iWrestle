@@ -97,3 +97,13 @@ def test_a_season_runs_july_through_june():
     assert triage.season_covers("2026-27 Kickoff Classic", "2027-06-30")
     assert not triage.season_covers("2026-27 Kickoff Classic", "2027-07-01")
     assert not triage.season_covers("2026-27 Kickoff Classic", None)
+
+
+def test_a_youth_tournament_in_a_college_gym_is_not_a_college_event():
+    """Rule 2 must agree with collect about the Cat Classic at Pitt-Johnstown."""
+    cat = {
+        "name": "The Cat Classic", "date": "2026-12-20",
+        "venue": "Wrestling University of Pittsburgh at Johnstown Sports Center",
+    }
+    assert triage.is_college(cat)
+    assert not triage.is_college({**cat, "divisionsText": "Youth, Jr High"})
