@@ -16,13 +16,23 @@ DISTINCT_PATH = DATA_DIR / "distinct.json"
 
 
 def load() -> set[frozenset[str]]:
+    """The recorded pairs. A file that cannot be read stops the run.
+
+    The file is edited by hand, and reading a damaged one as "no rulings"
+    would let triage delete the very events a person ruled to keep.
+    """
     if not DISTINCT_PATH.exists():
         return set()
     try:
         pairs = json.loads(DISTINCT_PATH.read_text())
-    except json.JSONDecodeError:
-        return set()
-    return {frozenset(pair) for pair in pairs if len(pair) == 2}
+    except json.JSONDecodeError as error:
+        raise ValueError(f"{DISTINCT_PATH} is not valid JSON ({error}); fix it before running triage") from error
+    if not isinstance(pairs, list) or not all(
+        isinstance(pair, list) and len(pair) == 2 and all(isinstance(key, str) for key in pair)
+        for pair in pairs
+    ):
+        raise ValueError(f"{DISTINCT_PATH} must be a list of [key, key] pairs; fix it before running triage")
+    return {frozenset(pair) for pair in pairs}
 
 
 def add(a: str, b: str) -> bool:

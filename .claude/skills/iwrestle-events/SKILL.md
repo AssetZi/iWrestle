@@ -82,7 +82,7 @@ Applied by triage.py, to flagged events only (rules given 2026-09-22 and 2026-10
 
 1. An invitational is removed.
 2. A college event is removed. A college open is college even when its name does not say so (Brock removed the Appalachian State Open by hand on 2026-10-12).
-3. Two look-alike listings on the same date: keep the one with the most information (real contact email, phone, flyer, registration link, map location, divisions), remove the other. A tie goes to the approved one, then the one already pushed, then pywrestling for its flyer.
+3. Two look-alike listings on the same date: keep the one with the most information (real contact email, phone, flyer, registration link, map location, divisions), remove the other. A tie goes to the approved one, then the one already pushed, then pywrestling for its flyer. A pair listed in `data/distinct.json` is two events and both stay.
 4. Two listings on different dates: keep both.
 5. A listing whose name says it is cancelled is removed.
 6. Two listings on the same date sharing one registration form: keep one, by the measure in rule 3.
@@ -101,7 +101,7 @@ Anything the rules cannot settle (a flyer for another event, a low-confidence AI
 ## Doing one thing by hand (with Brock)
 
 - **Exclude an event:** `make exclude KEY="<part of its name, or its exact key>" REASON="<why>"`. It deletes the record from every environment and keeps it out of future collects. Then `make recheck`, and commit as in step 7. If it lists several keys instead of excluding, pick the one whose name and date match and pass that exact key. Check the output names the event you meant: two listings can share a name and a day, and their keys differ only by a suffix.
-- **Keep two same-day listings apart:** when triage dropped one of two real events as a duplicate of the other, undo the exclusion (below) and add the pair of keys to `data/distinct.json`. Triage then leaves both alone on every run. After a run that brought in many listings, check the new exclusions for this: a `same-date duplicate of` pair whose names and venues do not match.
+- **Keep two same-day listings apart:** when triage dropped one of two real events as a duplicate of the other, undo the exclusion (below) and add the pair of keys to `data/distinct.json`. Use the two keys from the exclusion's reason (`same-date duplicate of <key>`): the ruling is for that pair only. Triage then leaves both alone on every run, and stops with an error if the file is not valid JSON. After a run that brought in many listings, check the new exclusions for this: a `same-date duplicate of` pair whose names and venues do not match.
 - **Let one back in:** `.venv/bin/python bin/exclude.py --undo <key>`; it returns on the next collect.
 - **"Why is this not in the app?"** Check, in order: `data/excluded.json`, the event's `review.notes` in the newest file, then `data/pushed.json` for a `production:` entry. A stale CloudKit record is more common than a pipeline bug: compare the ledger's `contentHash` before hunting for one.
 - In unattended mode, exclusions happen only through `triage.py apply`. Whatever it leaves under "remains" is Brock's call.

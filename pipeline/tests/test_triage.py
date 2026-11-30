@@ -172,3 +172,28 @@ def test_the_committed_distinct_file_reads():
     pairs = distinct.load()
     assert frozenset((SALUTE_FLO, RAM_SLAM)) in pairs
     assert all(len(pair) == 2 for pair in pairs)
+
+
+def test_one_event_on_three_sites_keeps_one_copy(monkeypatch, tmp_path):
+    """Track loses to pywrestling, which loses to Flo: all three are the Winter Brawl."""
+    track, pyw, flo = (
+        "trackwrestling:winter-brawl:2027-01-23", "pywrestling:winter-brawl:2027-01-23",
+        "flowrestling:13th-annual-winter-brawl:2027-01-23",
+    )
+    plan = plan_of(monkeypatch, tmp_path, [
+        listing(track, "Winter Brawl", near=[pyw]),
+        listing(pyw, "Winter Brawl", near=[flo], email="a@example.org"),
+        listing(flo, "13th Annual Winter Brawl", email="b@example.org", status="approved"),
+    ])
+    assert set(plan) == {track, pyw} or set(plan) == {track, flo}
+    survivor = ({track, pyw, flo} - set(plan)).pop()
+    assert plan[track] == f"same-date duplicate of {survivor}"
+
+
+def test_a_damaged_distinct_file_stops_triage(monkeypatch, tmp_path):
+    """Read as "no rulings", it would let triage delete what a person ruled to keep."""
+    monkeypatch.setattr(triage.distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    for text in ('[["a", "b"],]', '{"a": "b"}', '[["a", "b", "c"]]', '["ab"]'):
+        (tmp_path / "distinct.json").write_text(text)
+        with pytest.raises(ValueError, match="distinct.json"):
+            triage.distinct.load()

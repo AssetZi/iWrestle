@@ -22,7 +22,10 @@ events the collect step flagged for a decision:
      match: keep the one with the most information (real contact email,
      phone, flyer, registration link, map location, divisions), remove the
      other. A tie goes to the approved one, then the one already pushed,
-     then pywrestling for its flyer;
+     then pywrestling for its flyer.
+     A pair a person has ruled to be two events (data/distinct.json) is
+     left alone, and a listing is not dropped for a rival that is itself
+     dropped unless the survivor is the same event by name;
   4. two listings on different dates: keep both;
   5. a listing whose name says it is cancelled is removed;
   6. two listings on the same date sharing one registration form: keep one,
@@ -384,15 +387,24 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                 if frozenset(pair) in apart:
                     continue  # a person ruled these are two events (data/distinct.json)
                 keep, lose = (key, other_key) if keep_score(key, event) >= keep_score(other_key, other) else (other_key, key)
-                if lose not in excluded and lose not in plan:
+                if lose not in plan:
                     kept_over[lose] = keep
                 drop(lose, f"same-date duplicate of {keep}")
 
-    # A listing dropped in favour of one that was then dropped itself would
-    # leave the event in neither source. Let it stand; the next pass sees its
-    # rival excluded and keeps it.
-    for lose, keep in kept_over.items():
-        if keep in plan:
+    # A listing can lose to a rival that then loses to a third. If the third
+    # is the same event again (one tournament on three sites), the first is
+    # its duplicate too. If it is not ("Salute To Service Showdown" lost to
+    # its Flo copy, which lost to the unrelated "Pine Richland Ram Slam"),
+    # dropping the first would leave the event in neither source: it stays.
+    for lose, keep in list(kept_over.items()):
+        survivor, hops = keep, 0
+        while survivor in kept_over and survivor in plan and hops < len(kept_over):
+            survivor, hops = kept_over[survivor], hops + 1
+        if survivor == keep:
+            continue
+        if survivor not in plan and same_event(events[lose], events[survivor]):
+            plan[lose] = f"same-date duplicate of {survivor}"
+        else:
             plan.pop(lose, None)
 
     # One registration form on two listings of one day is one event listed twice.
