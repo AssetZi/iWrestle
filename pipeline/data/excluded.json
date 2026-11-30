@@ -1204,6 +1204,11 @@
     "name": "Hoffman Estates (H.S.) @ Buffalo Grove",
     "reason": "same-date duplicate of flowrestling:hoffman-estates-h-s-buffalo-grove:2027-01-15"
   },
+  "flowrestling:hold-tp9-2026-27:2027-03-06": {
+    "at": "2026-11-30T08:45:53+00:00",
+    "name": "HOLD TP9 2027-27",
+    "reason": "placeholder listing (HOLD)"
+  },
   "flowrestling:holtville-elmore-county-school:2026-11-19:2pzekjT5Micmvy4H": {
     "at": "2026-10-05T19:42:43+00:00",
     "name": "Holtville @ Elmore County School",
