@@ -233,9 +233,12 @@ def is_college(event: dict) -> bool:
     name = event.get("name", "") or ""
     venue = event.get("venue") or ""
     address = event.get("address") or ""
-    if level.YOUTH_MARKER.search(f"{name} {venue}"):
+    # The divisions a source publishes count, as they do at collect: a youth
+    # tournament in a college gym says so there and nowhere else.
+    divisions = event.get("divisionsText") or ""
+    if level.YOUTH_MARKER.search(f"{name} {venue} {divisions}"):
         return False
-    if level.classify_level(name, venue) == "college":
+    if level.classify_level(name, venue, divisions) == "college":
         return True
     if DUAL.match(name):
         if any(is_college_side(side) for side in name.split(" @ ")):

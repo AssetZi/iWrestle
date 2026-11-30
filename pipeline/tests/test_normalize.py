@@ -139,12 +139,13 @@ def test_a_corrected_name_survives_collect_and_clears_the_year_flag(monkeypatch,
     assert not any(n.startswith("name says") for n in event["review"]["notes"])
 
 
-def test_a_youth_tournament_in_a_college_gym_is_listed_when_its_divisions_say_youth():
+def test_a_youth_tournament_in_a_college_gym_is_listed_when_its_divisions_say_youth(monkeypatch):
     """The Cat Classic at Pitt-Johnstown: pywrestling's icons say Youth and Jr High."""
+    monkeypatch.setattr(collect_cli, "INCLUDE_COLLEGE", False)
     cat = dict(
         name="The Cat Classic", dateText="Sunday December 20, 2026",
-        venue="University of Pittsburgh at Johnstown Sports Center",
-        address="University of Pittsburgh at Johnstown Sports Center, 450 Schoolhouse Road, Johnstown, PA 15904",
+        venue="Wrestling University of Pittsburgh at Johnstown Sports Center",
+        address="Wrestling University of Pittsburgh at Johnstown Sports Center, 450 Schoolhouse Road, Johnstown, PA 15904",
     )
     event = collect_cli.normalize(
         raw(**cat, divisionsText="Youth, Jr High"),
