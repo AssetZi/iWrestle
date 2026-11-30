@@ -50,7 +50,11 @@ DATE_LINE = re.compile(
     r"november|december)\s+\d{1,2}",
     re.IGNORECASE,
 )
-ADDRESS_LINE = re.compile(r"\d.*\b[A-Z]{2}\s+\d{5}\b")
+# "275 Swamp Road Newtown, PA 18940"; the site also writes "PA, 18940".
+ADDRESS_LINE = re.compile(r"\d.*\b[A-Z]{2},?\s+\d{5}\b")
+STATE_COMMA_ZIP = re.compile(r"\b([A-Z]{2}),\s+(\d{5})\b")
+# The end of an address whose street number is on an earlier line.
+ADDRESS_END = re.compile(r"^\D.*\b[A-Z]{2},?\s+\d{5}$")
 PRESENTED_BY = re.compile(r"^presented by\s+", re.IGNORECASE)
 
 # Each block carries one real event graphic at 640 or 1280 wide (2:1). The
@@ -219,6 +223,7 @@ def _event_blocks(soup):
         text = element.get_text("\n", strip=True)
         if not text or len(DATE_LINE.findall(text)) != 1:
             continue
+        text = "\n".join(_lines(element))
         address = ADDRESS_LINE.search(text)
         if not address:
             continue
@@ -231,7 +236,7 @@ def _event_blocks(soup):
     return list(smallest.values())
 
 
-_WEEKDAY = r"(?:sun|mon|tues?|wed(?:nes)?|thur?s?|fri|sat(?:ur)?)[a-z]*"
+_WEEKDAY = r"(?:sun|mon|tues?|wed(?:nes)?|thur?s?|fri|sat(?:ur)?)(?:day)?\.?"
 # "Sunday", or the "Saturday-Sunday" of a two-day event.
 WEEKDAY_ONLY = re.compile(
     rf"^{_WEEKDAY}(?:\s*[-\u2013&]\s*{_WEEKDAY})?,?$", re.IGNORECASE
@@ -241,7 +246,7 @@ MONTH_START = re.compile(
     r"november|december)\b",
     re.IGNORECASE,
 )
-DATE_TAIL = re.compile(r"^(?:\d{1,2}\s*)?,?\s*\d{4}$|^\d{1,2},?$")
+DATE_TAIL = re.compile(r"^(?:\d{1,2}\s*)?,?\s*20\d{2}$|^\d{1,2},?$")
 
 
 def _rejoin_date(lines: list[str]) -> list[str]:
@@ -267,12 +272,37 @@ def _rejoin_date(lines: list[str]) -> list[str]:
     return joined
 
 
-def _parse_block(block) -> dict[str, Any] | None:
-    lines = _rejoin_date([
+def _rejoin_address(lines: list[str]) -> list[str]:
+    """Put a street the site set in several elements back on one line.
+
+    "330 East John" / "Street" / "Bedford, PA 15522" becomes one address
+    line. Only the two lines above the city are looked at.
+    """
+    joined: list[str] = []
+    for line in lines:
+        if ADDRESS_END.match(line):
+            for back in (1, 2):
+                if len(joined) >= back and joined[-back][:1].isdigit() and not ADDRESS_LINE.search(joined[-back]):
+                    line = " ".join(joined[-back:] + [line])
+                    del joined[-back:]
+                    break
+        joined.append(line)
+    return joined
+
+
+def _lines(element) -> list[str]:
+    """An element's text, one line per piece, with split dates and streets rejoined."""
+    lines = _rejoin_address(_rejoin_date([
         line.replace("\xa0", " ").strip()
-        for line in block.get_text("\n", strip=True).split("\n")
+        for line in element.get_text("\n", strip=True).split("\n")
         if line.strip()
-    ])
+    ]))
+    # "PA, 15522" would reach the app's comma-split AddressParts as two parts.
+    return [STATE_COMMA_ZIP.sub(r"\1 \2", line) for line in lines]
+
+
+def _parse_block(block) -> dict[str, Any] | None:
+    lines = _lines(block)
     if not lines:
         return None
 
@@ -435,6 +465,26 @@ def _enrich_from_detail(session, event, site_emails: set[str] = frozenset()) -> 
 
 # --- Entry point -------------------------------------------------------------
 
+def _unread_pages(soup, events: list[dict[str, Any]]) -> list[str]:
+    """Event pages the index links to that no parsed listing claims.
+
+    A listing whose date or address the parser cannot find never becomes a
+    block, so it is missing from `unparsed` too. Its link is still on the page.
+    """
+    read = {
+        url.rsplit("/", 1)[-1]
+        for event in events
+        for url in (event.get("pages") or {}).values()
+        if url
+    }
+    linked = {
+        link["href"].lstrip("/")
+        for link in soup.find_all("a", href=True)
+        if EVENT_HREF.match(link["href"].lstrip("/"))
+    }
+    return sorted(linked - read)
+
+
 def collect(
     session: requests.Session,
     *,
@@ -468,9 +518,15 @@ def collect(
         for event in events:
             _enrich_from_detail(session, event, site_emails)
 
+    # Events on the site that will not reach the app: say so in the log.
     if unparsed:
-        # Never silent: these are events on the site that will not reach the app.
         print(f"{len(unparsed)} pywrestling listings could not be read, skipped")
+    unread = _unread_pages(soup, events) if not limit else []
+    if unread:
+        print(
+            f"{len(unread)} pywrestling event pages are linked but were not read: "
+            + ", ".join(unread)
+        )
     if dump_unparsed and unparsed:
         target = FIXTURE_DIR / "pywrestling-unparsed.txt"
         target.write_text("\n".join(unparsed) + "\n")
