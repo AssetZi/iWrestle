@@ -235,3 +235,37 @@ def test_form_owner_emails_are_ignored():
     assert event["flyer"]["url"].endswith("/uploads/o/form_files/f.pdf?serveInlineWithCache=1")
     assert "owner@yahoo.com" in event["ignoreEmails"]
     assert event["contact"]["email"] == ""
+
+
+# The site sets some dates in three elements ("Sunday" / "December 20" / ", 2026").
+SPLIT_DATE_BLOCK = """
+<div><div class="event">
+  <a href="mountain-cat-classic-12-20-or.html"><strong>THE CAT CLASSIC</strong></a>
+  <div>presented by Mountain Cat <span>Wrestling</span></div>
+  <div>University of Pittsburgh at Johnstown <span>Sports Center</span></div>
+  <div>450 Schoolhouse Road Johnstown, PA 15904</div>
+  <div>3rd Annual Pat Pecora Memorial Tournament</div>
+  <div><span>Sunday </span><span>December 20</span><span>, 2026</span></div>
+</div></div>
+"""
+
+
+def test_a_date_split_across_elements_is_still_an_event(tmp_path, capsys):
+    """The Cat Classic and 89 others were dropped without a word on 2026-11-30."""
+    page = tmp_path / "index.html"
+    page.write_text(SPLIT_DATE_BLOCK)
+    events = pywrestling.collect(None, fixture=page)
+    assert [e["name"] for e in events] == ["The Cat Classic"]
+    assert events[0]["dateText"] == "Sunday December 20, 2026"
+    assert events[0]["address"].endswith("450 Schoolhouse Road, Johnstown, PA 15904")
+    assert "could not be read" not in capsys.readouterr().out
+
+
+def test_a_listing_that_cannot_be_read_is_reported(tmp_path, capsys):
+    page = tmp_path / "index.html"
+    page.write_text(SPLIT_DATE_BLOCK.replace("<strong>THE CAT CLASSIC</strong>", "").replace(
+        "3rd Annual Pat Pecora Memorial Tournament", "").replace(
+        "University of Pittsburgh at Johnstown <span>Sports Center</span>", "").replace(
+        "presented by Mountain Cat <span>Wrestling</span>", ""))
+    assert pywrestling.collect(None, fixture=page) == []
+    assert "1 pywrestling listings could not be read" in capsys.readouterr().out

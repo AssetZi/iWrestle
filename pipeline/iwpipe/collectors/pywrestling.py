@@ -231,12 +231,46 @@ def _event_blocks(soup):
     return list(smallest.values())
 
 
+WEEKDAY_ONLY = re.compile(
+    r"^(?:sun|mon|tues?|wed(?:nes)?|thur?s?|fri|sat(?:ur)?)[a-z]*,?$", re.IGNORECASE
+)
+MONTH_START = re.compile(
+    r"^(?:january|february|march|april|may|june|july|august|september|october|"
+    r"november|december)\b",
+    re.IGNORECASE,
+)
+DATE_TAIL = re.compile(r"^(?:\d{1,2}\s*)?,?\s*\d{4}$|^\d{1,2},?$")
+
+
+def _rejoin_date(lines: list[str]) -> list[str]:
+    """Put a date the site set in several elements back on one line.
+
+    "Sunday" / "December 20" / ", 2026" becomes "Sunday December 20, 2026".
+    A block whose date stays in pieces has no date line and is dropped.
+    """
+    joined: list[str] = []
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if WEEKDAY_ONLY.match(line) and index + 1 < len(lines) and MONTH_START.match(lines[index + 1]):
+            parts = [line, lines[index + 1]]
+            index += 2
+            while index < len(lines) and DATE_TAIL.match(lines[index]) and len(parts) < 4:
+                parts.append(lines[index])
+                index += 1
+            line = re.sub(r"\s+,", ",", re.sub(r"\s+", " ", " ".join(parts)))
+        else:
+            index += 1
+        joined.append(line)
+    return joined
+
+
 def _parse_block(block) -> dict[str, Any] | None:
-    lines = [
+    lines = _rejoin_date([
         line.replace("\xa0", " ").strip()
         for line in block.get_text("\n", strip=True).split("\n")
         if line.strip()
-    ]
+    ])
     if not lines:
         return None
 
@@ -432,6 +466,9 @@ def collect(
         for event in events:
             _enrich_from_detail(session, event, site_emails)
 
+    if unparsed:
+        # Never silent: these are events on the site that will not reach the app.
+        print(f"{len(unparsed)} pywrestling listings could not be read, skipped")
     if dump_unparsed and unparsed:
         target = FIXTURE_DIR / "pywrestling-unparsed.txt"
         target.write_text("\n".join(unparsed) + "\n")
