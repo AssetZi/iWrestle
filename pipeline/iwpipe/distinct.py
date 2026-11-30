@@ -19,7 +19,7 @@ def load() -> set[frozenset[str]]:
     """The recorded pairs. A file that cannot be read stops the run.
 
     The file is edited by hand, and reading a damaged one as "no rulings"
-    would let triage delete the very events a person ruled to keep.
+    would let triage delete the events a person ruled to keep.
     """
     if not DISTINCT_PATH.exists():
         return set()
