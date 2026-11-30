@@ -235,3 +235,138 @@ def test_form_owner_emails_are_ignored():
     assert event["flyer"]["url"].endswith("/uploads/o/form_files/f.pdf?serveInlineWithCache=1")
     assert "owner@yahoo.com" in event["ignoreEmails"]
     assert event["contact"]["email"] == ""
+
+
+# The site sets some dates in three elements ("Sunday" / "December 20" / ", 2026").
+SPLIT_DATE_BLOCK = """
+<div><div class="event">
+  <a href="mountain-cat-classic-12-20-or.html"><strong>THE CAT CLASSIC</strong></a>
+  <div>presented by Mountain Cat <span>Wrestling</span></div>
+  <div>University of Pittsburgh at Johnstown <span>Sports Center</span></div>
+  <div>450 Schoolhouse Road Johnstown, PA 15904</div>
+  <div>3rd Annual Pat Pecora Memorial Tournament</div>
+  <div><span>Sunday </span><span>December 20</span><span>, 2026</span></div>
+</div></div>
+"""
+
+
+def test_a_date_split_across_elements_is_still_an_event(tmp_path, capsys):
+    """The Cat Classic and 89 others were dropped without a word on 2026-11-30."""
+    page = tmp_path / "index.html"
+    page.write_text(SPLIT_DATE_BLOCK)
+    events = pywrestling.collect(None, fixture=page)
+    assert [e["name"] for e in events] == ["The Cat Classic"]
+    assert events[0]["dateText"] == "Sunday December 20, 2026"
+    assert events[0]["address"].endswith("450 Schoolhouse Road, Johnstown, PA 15904")
+    assert "could not be read" not in capsys.readouterr().out
+
+
+def test_a_listing_that_cannot_be_read_is_reported(tmp_path, capsys):
+    page = tmp_path / "index.html"
+    page.write_text(SPLIT_DATE_BLOCK.replace("<strong>THE CAT CLASSIC</strong>", "").replace(
+        "3rd Annual Pat Pecora Memorial Tournament", "").replace(
+        "University of Pittsburgh at Johnstown <span>Sports Center</span>", "").replace(
+        "presented by Mountain Cat <span>Wrestling</span>", ""))
+    assert pywrestling.collect(None, fixture=page) == []
+    assert "1 pywrestling listings could not be read" in capsys.readouterr().out
+
+
+def test_a_two_day_date_split_across_elements_is_rejoined():
+    lines = ["TOMMY DELL MEMORIAL", "Saturday-Sunday", "January 9-10", ", 2027"]
+    assert pywrestling._rejoin_date(lines) == [
+        "TOMMY DELL MEMORIAL", "Saturday-Sunday January 9-10, 2027",
+    ]
+    assert pywrestling.DATE_LINE.search("Saturday-Sunday January 9-10, 2027")
+
+
+def test_a_date_already_on_one_line_is_left_alone():
+    lines = ["BEARCAT BRAWL", "Sunday December 6, 2026", "Sunday best", "December pricing"]
+    assert pywrestling._rejoin_date(lines) == lines
+    # A town or a ZIP is not a weekday or a year.
+    for lines in (
+        ["Sunbury", "March Madness Duals"], ["Sunday", "best dressed"],
+        ["Sunday", "March Madness Duals"], ["Sunbury", "March 6"],
+        ["Saturday", "May 1", "2", "0th Annual Novice"][2:],
+    ):
+        assert pywrestling._rejoin_date(lines) == lines
+    assert pywrestling._rejoin_date(["Sunday", "December 20", ", 2026", "15904"]) == [
+        "Sunday December 20, 2026", "15904",
+    ]
+
+
+@pytest.mark.parametrize("lines, address", [
+    (["330 East John", "Street", "Bedford, PA 15522"], "330 East John Street Bedford, PA 15522"),
+    (["301 Napoleon", "Street Johnstown, PA 15901"], "301 Napoleon Street Johnstown, PA 15901"),
+])
+def test_a_street_split_across_elements_is_rejoined(lines, address):
+    assert pywrestling._rejoin_address(["Bedford Mat Club"] + lines) == ["Bedford Mat Club", address]
+
+
+def test_a_month_on_its_own_line_is_rejoined_with_its_day():
+    lines = ["RALLY IN THE VALLEY", "Saturday", "February", "27, 2027", "Split Start"]
+    assert pywrestling._rejoin_date(lines) == [
+        "RALLY IN THE VALLEY", "Saturday February 27, 2027", "Split Start",
+    ]
+    # A month with no day under it is a word, not a date.
+    lines = ["Saturday", "March", "Madness Duals"]
+    assert pywrestling._rejoin_date(lines) == lines
+
+
+def test_a_day_number_after_the_date_is_not_part_of_it():
+    """The site splits "20th Annual" as "2" / "0th Annual"."""
+    lines = ["Saturday", "May 1", ", 2027", "2", "0th Annual Novice"]
+    assert pywrestling._rejoin_date(lines) == ["Saturday May 1, 2027", "2", "0th Annual Novice"]
+
+
+def test_a_name_that_starts_with_a_number_is_not_taken_for_a_street():
+    lines = [
+        "1ST YEAR SHOWDOWN", "presented by Bedford Mat Club",
+        "Bedford High School, 330 East John Street Bedford, PA 15522",
+    ]
+    assert pywrestling._rejoin_address(lines) == lines
+
+
+def test_an_address_on_one_line_is_left_alone():
+    lines = ["Hopewell Senior High School", "1215 Longvue Avenue Aliquippa, PA, 15001", "Sunday"]
+    assert pywrestling._rejoin_address(lines) == lines
+    # A complete address above the city line is someone else's.
+    lines = ["1 Main Street Erie, PA 16501", "Second Gym, Erie, PA 16501"]
+    assert pywrestling._rejoin_address(lines) == lines
+
+
+SPLIT_STREET_BLOCK = """
+<div><div class="event">
+  <a href="bedford-joel-easter-memorial-novice-tournament-12-20-or.html">JOEL EASTER NOVICE TOURNAMENT</a>
+  <div>presented by Bedford Mat Club</div>
+  <div>Bedford High School</div>
+  <div><span>330 East John </span><span>Street </span><span>Bedford, PA, 15522</span></div>
+  <div>Sunday December 20, 2026</div>
+</div>
+<div class="event"><a href="rhino-open-12-6.html">RHINO OPEN</a>
+  <div>700 Bennett Street Herndon, VA 2017</div><div>Sunday December 6, 2026</div></div>
+</div>
+"""
+
+
+def test_a_split_street_and_a_comma_before_the_zip_are_still_an_event(tmp_path, capsys):
+    page = tmp_path / "index.html"
+    page.write_text(SPLIT_STREET_BLOCK)
+    events = pywrestling.collect(None, fixture=page)
+    assert [e["name"] for e in events] == ["Joel Easter Novice Tournament"]
+    assert events[0]["address"] == "Bedford High School, 330 East John Street, Bedford, PA 15522"
+
+
+def test_an_event_page_no_listing_claims_is_named_and_reaches_the_summary(tmp_path, capsys):
+    """The Rhino Open's ZIP is a typo on the site; it must not vanish quietly."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bin"))
+    import summary
+
+    page = tmp_path / "index.html"
+    page.write_text(SPLIT_STREET_BLOCK)
+    pywrestling.collect(None, fixture=page)
+    out = capsys.readouterr().out.strip()
+    assert out == "1 pywrestling event pages are linked but were not read: rhino-open-12-6.html"
+    assert summary.summarize("== pywrestling\n" + out + "\n")[1] == [f"pywrestling: {out}"]
+    unread = "3 pywrestling listings could not be read, skipped"
+    assert summary.summarize("== pywrestling\n" + unread + "\n")[1] == [f"pywrestling: {unread}"]
