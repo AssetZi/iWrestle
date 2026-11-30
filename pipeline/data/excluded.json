@@ -244,6 +244,11 @@
     "name": "2026 Revolution Duals K-8 cancel cancel",
     "reason": "cancelled listing"
   },
+  "flowrestling:2026-rhino-open-youth-tournament:2026-12-06": {
+    "at": "2026-11-30T15:04:39+00:00",
+    "name": "2026 Rhino Open Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:rhino-open-tournament:2026-12-06"
+  },
   "flowrestling:2026-rocky-mountain-jv-invite:2027-01-04": {
     "at": "2026-11-25T13:42:41+00:00",
     "name": "2026 Rocky Mountain JV Invite",
@@ -2289,6 +2294,11 @@
     "name": "Smyrna H S @ Arundel",
     "reason": "same-date duplicate of flowrestling:smyrna-h-s-arundel:2026-12-09"
   },
+  "flowrestling:somerset-wrestling-tournament:2027-01-09": {
+    "at": "2026-11-30T15:04:41+00:00",
+    "name": "Somerset Wrestling Tournament",
+    "reason": "same-date duplicate of pywrestling:somerset-wrestling-tournament:2027-01-09"
+  },
   "flowrestling:south-fayette-king-of-the-ring-tournament:2027-01-23": {
     "at": "2026-11-30T12:30:44+00:00",
     "name": "South Fayette \"King of the Ring\" Tournament",
@@ -2709,10 +2719,20 @@
     "name": "Battle At The Hive",
     "reason": "duplicate of Flo listing, which has the real contact"
   },
+  "pywrestling:candy-cane-crunch-challenge:2026-12-06": {
+    "at": "2026-11-30T14:57:00+00:00",
+    "name": "Candy Cane Crunch Challenge",
+    "reason": "same-date duplicate of flowrestling:2026-candy-cane-crunch:2026-12-06"
+  },
   "pywrestling:candy-cane-crunch:2026-12-06": {
     "at": "2026-10-26T15:34:37+00:00",
     "name": "Candy Cane Crunch",
     "reason": "same-date duplicate of flowrestling:2026-candy-cane-crunch:2026-12-06"
+  },
+  "pywrestling:clarion-interstate-classic:2026-12-13": {
+    "at": "2026-11-30T15:04:43+00:00",
+    "name": "Clarion Interstate Classic",
+    "reason": "same-date duplicate of flowrestling:interstate-classic-at-clarion-2026:2026-12-13"
   },
   "pywrestling:clash-of-the-vikings:2026-12-13": {
     "at": "2026-11-30T12:30:41+00:00",
@@ -2729,6 +2749,11 @@
     "name": "Fright Night Individual Tournament",
     "reason": "pywrestling listing carries Warriors Individual's registration form"
   },
+  "pywrestling:james-w-parker-middle-school:2027-01-16": {
+    "at": "2026-11-30T15:04:35+00:00",
+    "name": "James W Parker Middle School",
+    "reason": "old name; listed as Edinboro Odd Age Tournament"
+  },
   "pywrestling:king-of-the-mountain-tournament:2026-11-21": {
     "at": "2026-09-22T11:29:18+00:00",
     "name": "King Of The Mountain Tournament",
@@ -2743,6 +2768,21 @@
     "at": "2026-10-05T16:03:53+00:00",
     "name": "Mat Town Mistletoe Madness",
     "reason": "same-date duplicate of flowrestling:mat-town-usa-mistletoe-madness:2026-12-28"
+  },
+  "pywrestling:north-allegheny:2027-01-17": {
+    "at": "2026-11-30T15:04:37+00:00",
+    "name": "North Allegheny",
+    "reason": "old name; listed as Na First Year And Supernovice Tournaments"
+  },
+  "pywrestling:northeast-bradford-high:2027-01-17": {
+    "at": "2026-11-30T15:04:31+00:00",
+    "name": "Northeast Bradford High",
+    "reason": "old name; listed as Matt Clutter Memorial Tournament"
+  },
+  "pywrestling:northwestern-school-dr-lyn-k-corder-gym:2027-01-10": {
+    "at": "2026-11-30T15:04:33+00:00",
+    "name": "Northwestern School \u2013 Dr. Lyn K Corder Gym",
+    "reason": "old name; listed as Northwestern Novice"
   },
   "pywrestling:pa-novice-state-tournament:2027-02-20": {
     "at": "2026-11-30T12:29:44+00:00",
@@ -2773,6 +2813,16 @@
     "at": "2026-10-05T16:03:53+00:00",
     "name": "Spartan Classic",
     "reason": "same-date duplicate of flowrestling:wyoming-valley-west-spartan-classic:2026-11-14"
+  },
+  "pywrestling:super-novice-slam:2027-03-07": {
+    "at": "2026-11-30T15:04:43+00:00",
+    "name": "Super Novice Slam",
+    "reason": "same-date duplicate of flowrestling:2027-btc-1st-year-finale-super-novice-slam:2027-03-07"
+  },
+  "pywrestling:vineland-high-school:2026-12-20": {
+    "at": "2026-11-30T15:04:29+00:00",
+    "name": "Vineland High School",
+    "reason": "old name; listed as Vineland Wrestling Holiday Tournament"
   },
   "pywrestling:young-guns-novice-tournament:2026-12-20": {
     "at": "2026-11-30T12:30:52+00:00",
