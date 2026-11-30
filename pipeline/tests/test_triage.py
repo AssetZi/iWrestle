@@ -23,6 +23,9 @@ def event(name, date):
     ("Blue Devil Bash 2026", "2027-01-31", "Blue Devil Bash 2027"),
     ("2026 Falcon Classic", "2026-12-05", None),
     ("2026-2027 Kickoff", "2027-01-02", None),
+    # Not seasons: the second number is not the next year.
+    ("Smith Memorial 2026 - 32 Team Duals", "2027-01-09", "Smith Memorial 2027 - 32 Team Duals"),
+    ("2026-12 Holiday Classic", "2027-01-09", "2027-12 Holiday Classic"),
 ])
 def test_a_lone_year_that_disagrees_with_the_date_is_corrected(name, date, corrected):
     assert triage.corrected_name(event(name, date)) == corrected
@@ -33,6 +36,35 @@ def test_a_lone_year_that_disagrees_with_the_date_is_corrected(name, date, corre
     ("HOLD TP9 2026-27", "2027-03-06"),
     ("2026/27 Winter Series", "2027-02-01"),
     ("Winter Series 2026 - 27", "2027-02-01"),
+    ("2026\u201327 Badger Duals", "2027-01-02"),
+    ("2026\u201427 Badger Duals", "2027-01-02"),
+    ("2024-25 Badger Duals", "2027-01-02"),    # covers neither year: left for Brock
 ])
 def test_a_season_range_is_not_a_wrong_year(name, date):
     assert triage.corrected_name(event(name, date)) is None
+
+
+def plan_for(monkeypatch, name, date, note):
+    monkeypatch.setattr(triage.exclusions, "load", lambda: {})
+    monkeypatch.setattr(triage.renames, "load", lambda: {})
+    key = "flowrestling:x:" + date
+    events = {key: {
+        "name": name, "date": date, "source": "flowrestling", "sourceKey": key,
+        "review": {"status": "pending", "notes": [note]},
+    }}
+    return triage.build_plan(events), key
+
+
+def test_a_season_that_covers_the_date_is_not_left_for_brock(monkeypatch):
+    """collect still notes it; triage must not list it every week."""
+    (plan, renamed, remains), _ = plan_for(
+        monkeypatch, "2026-27 Badger Duals", "2027-01-02",
+        "name says 2026 but date is 2027, verify",
+    )
+    assert (plan, renamed, dict(remains)) == ({}, {}, {})
+
+
+def test_a_season_that_misses_the_date_is_left_for_brock(monkeypatch):
+    note = "name says 2024 but date is 2027, verify"
+    (plan, renamed, remains), key = plan_for(monkeypatch, "2024-25 Badger Duals", "2027-01-02", note)
+    assert (plan, renamed, dict(remains)) == ({}, {}, {key: [note]})

@@ -289,15 +289,24 @@ def keep_score(key: str, event: dict) -> int:
 
 
 YEAR = re.compile(r"\b20\d\d\b")
-# "2026-27", "2026/27": a season, which spans the date's year whichever half it is in.
-SEASON = re.compile(r"\b20\d\d\s*[-/\u2013]\s*\d\d\b")
+# "2026-27", "2026/27": a season. The second number must be the next year.
+SEASON = re.compile(r"\b(20\d\d)\s*[-/\u2013\u2014]\s*(\d\d)\b")
+
+
+def years_named(name: str) -> set[str]:
+    """Every year a name covers; a season like "2026-27" covers both of its years."""
+    years = set(YEAR.findall(name))
+    for first, second in SEASON.findall(name):
+        if int(second) == (int(first) + 1) % 100:
+            years.add(str(int(first) + 1))
+    return years
 
 
 def corrected_name(event: dict) -> str | None:
     """The name with its year brought into line with the date, if it is off."""
     name, year = event.get("name", ""), event.get("date", "")[:4]
-    found = YEAR.findall(name)
-    if not year or len(found) != 1 or found[0] == year or SEASON.search(name):
+    named = years_named(name)
+    if not year or len(named) != 1 or year in named:
         return None  # two years in a name ("2026-2027 Kickoff", "2026-27") is not ours to guess
     return YEAR.sub(year, name)
 
@@ -366,8 +375,8 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                 name = corrected_name(event)
                 if name and key not in known:
                     renamed[key] = name
-                elif not name and event.get("date", "")[:4] not in YEAR.findall(event.get("name", "")):
-                    remains[key].append(note)  # "2026-2027 Team Duals" dated 2027 is a season, and fine
+                elif not name and event.get("date", "")[:4] not in years_named(event.get("name", "")):
+                    remains[key].append(note)  # "2026-27 Team Duals" dated 2027 is a season, and fine
                 continue
             remains[key].append(note)
     return plan, renamed, remains
