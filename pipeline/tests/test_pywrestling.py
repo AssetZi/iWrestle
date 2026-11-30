@@ -465,7 +465,7 @@ def test_a_block_with_no_name_is_named_after_its_page(tmp_path):
      "Mercer Area Jr. High School, Greenville Avenue, Clarion, PA 16214"),
 ])
 def test_an_address_typed_loosely_is_still_an_address(tmp_path, typed, address):
-    """Six listings were dropped on 2026-11-30 for the way their address was typed."""
+    """Seven listings were dropped on 2026-11-30 for the way their address was typed."""
     (event,) = collected(tmp_path, block(
         "MERCER KJK CLASSIC", "presented by Mercer Wrestling", "Mercer Area Jr. High School",
         typed, "Saturday December 26, 2026",
@@ -506,3 +506,72 @@ def test_a_listing_the_site_prints_twice_is_one_event(tmp_path):
     twice = once.replace("<div><div>", '<div><div><p><a href="perry-12-27-or.html"> </a></p>', 1)
     events = collected(tmp_path, "<div>" + once + "<section>" + twice + "</section></div>")
     assert [e["name"] for e in events] == ["Commodore Perry Novice Tournament"]
+
+
+def test_a_date_glued_by_its_spans_does_not_stop_the_collect(tmp_path):
+    """"Sunday" and "January 17" set with no space between them."""
+    (event,) = collected(tmp_path, block(
+        "BLUE DEMON ROUND ROBIN", "presented by Kennett Wrestling", "Kennett High School",
+        "100 East South Street Kennett Square, PA 19348",
+        "<span>Sunday</span><span>January 17</span><span>, 2027</span>",
+    ))
+    assert event["name"] == "Blue Demon Round Robin"
+    assert event["dateText"] == "Sunday January 17, 2027"
+
+
+def test_two_events_that_carry_the_same_link_are_both_read(tmp_path):
+    """The site pastes one event's link onto another: Bradford Top Dog links to Bullet Mat Club."""
+    bullet = block("BATTLE FOR THE BULLET NOVICE", "presented by Bullet Mat Club",
+                   "Brandywine Heights High School", "103 Old Topton Road Mertztown, PA 19539",
+                   "Saturday February 6, 2027", href="bullet-2-6-or.html")
+    bradford = block("BRADFORD TOP DOG TOURNAMENT", "presented by Bradford Wrestling",
+                     "Bradford Area High School", "81 Interstate Parkway Bradford, PA 16701",
+                     "Saturday February 6, 2027", href="bullet-2-6-or.html")
+    assert sorted(e["name"] for e in collected(tmp_path, "<div>" + bullet + bradford + "</div>")) == [
+        "Battle For The Bullet Novice", "Bradford Top Dog Tournament",
+    ]
+
+
+def test_a_full_address_wins_over_a_line_that_only_looks_like_one(tmp_path):
+    (event,) = collected(tmp_path, block(
+        "MERCER KJK CLASSIC", "presented by Mercer Wrestling", "3 Divisions: Youth, Novice, JH",
+        "Mercer Area Jr. High School", "545 W Butler St, Mercer, PA 16137", "Saturday December 26, 2026",
+    ))
+    assert event["address"].endswith("545 W Butler St, Mercer, PA 16137")
+
+
+@pytest.mark.parametrize("line", [
+    "presented by John Smith, Jr", "1st & 2nd graders from Pennsylvania, Ohio", "Youth, Novice, Pa",
+])
+def test_only_an_address_has_its_state_tidied(line):
+    assert pywrestling._tidy_state(line) == line
+
+
+def test_a_block_that_names_nothing_takes_its_name_from_the_organizers_link(tmp_path):
+    """North Allegheny's block is a venue, an address and a link to the club's page."""
+    href = "https://nayoungguns.com/tournament/2027-na-first-year-and-supernovice-tournaments-2027"
+    (event,) = collected(tmp_path, block(
+        "<span>North Allegheny </span><span>Intermediate</span><span> </span><span>High School</span>",
+        "350 Cumberland Road Pittsburgh, PA 15237",
+        "1st Year Novice Division is for Wrestlers in their 1st Season of Wrestling",
+        "Sunday January 17, 2027", href=href,
+    ))
+    assert event["name"] == "Na First Year And Supernovice Tournaments"
+    assert event["venue"] == "North Allegheny Intermediate High School"
+
+
+def test_a_block_with_no_name_and_no_telling_link_is_listed_under_its_venue(tmp_path):
+    (event,) = collected(tmp_path, block(
+        "Mercer Area Jr. High School", "545 W Butler St, Mercer, PA 16137",
+        "Saturday December 26, 2026", href="https://example.org/register",
+    ))
+    assert event["name"] == "Mercer Area Jr. High School"
+    assert event["address"] == "Mercer Area Jr. High School, 545 W Butler St, Mercer, PA 16137"
+
+
+def test_an_inline_image_does_not_end_a_line(tmp_path):
+    (event,) = collected(tmp_path, block(
+        'BIG <img src="star.png"> EVENT', "presented by Mercer Wrestling", "Mercer Area Jr. High School",
+        "545 W Butler St, Mercer, PA 16137", "Saturday December 26, 2026",
+    ))
+    assert event["name"] == "Big Event"

@@ -78,11 +78,6 @@ STATE_MIXED_CASE = re.compile(r",\s*([A-Z][a-z])(?=,?\s*(?:\d{4,5})?$)")
 LOOKALIKES = str.maketrans("АВЕКМНОРСТХ", "ABEKMHOPCTX")
 
 
-def _tidy_state(line: str) -> str:
-    """"..., Saegertown, Pennsylvania, 16433" and "..., Somerset, Pa, 15501" as "ST"."""
-    line = line.translate(LOOKALIKES)
-    line = STATE_NAME.sub(lambda m: ", " + STATE_NAMES[m.group(1).lower()], line)
-    return STATE_MIXED_CASE.sub(lambda m: ", " + m.group(1).upper(), line)
 STATE_COMMA_ZIP = re.compile(r"\b([A-Z]{2}),\s+(\d{5})\b")
 # The end of an address whose street number is on an earlier line.
 ADDRESS_END = re.compile(r"^\D.*\b[A-Z]{2},?\s+\d{5}$")
@@ -254,30 +249,28 @@ def _event_blocks(soup):
         text = element.get_text("\n", strip=True)
         if not text or len(DATE_LINE.findall(text)) != 1:
             continue
-        text = "\n".join(_lines(element))
-        address = ADDRESS_LINE.search(text)
-        if not address:
+        lines = _lines(element)
+        day = next((DATE_LINE.search(line) for line in lines if DATE_LINE.search(line)), None)
+        address = _address_in(lines)
+        if not day or not address:
             continue
-        candidates.append((len(text), element, text, address.group(0)))
+        depth = sum(1 for _ in element.parents)
+        candidates.append((len("\n".join(lines)), depth, element, lines, day.group(0), address))
 
-    # Smallest first. An element that wraps a block already kept is that
-    # event again, and so is a second copy of a listing the site prints
-    # twice. Two events on one day in one gym ("King of the Ring" and "Queen
-    # of the Ring") are told apart by the pages they link to, or by name.
+    # Smallest first, and of two elements with the same text the outer one:
+    # it is the one that also holds the banner and the division icons. An
+    # element that wraps a block already kept is that event again, and so is
+    # one inside it with the same day, address and name. Two
+    # events on one day in one gym ("King of the Ring" and "Queen of the
+    # Ring") differ by name.
     kept: list[Any] = []
     wrappers: set[int] = set()
-    seen: set[tuple] = set()
-    for _, element, text, address in sorted(candidates, key=lambda c: c[0]):
+    seen: set[tuple[str, str, str]] = set()
+    for _, _, element, lines, day, address in sorted(candidates, key=lambda c: c[:2]):
         if id(element) in wrappers:
             continue
-        pages = frozenset(
-            link["href"].lstrip("/")
-            for link in element.find_all("a", href=True)
-            if EVENT_HREF.match(link["href"].lstrip("/"))
-        )
-        day = DATE_LINE.search(text).group(0)
-        key = (day, pages) if pages else (day, address, _name_line(text.split("\n"), None))
         wrappers.update(id(parent) for parent in element.parents)
+        key = (day, address, _name_line(lines, None))
         if key in seen:
             continue
         seen.add(key)
@@ -360,9 +353,25 @@ def _rejoin_address(lines: list[str]) -> list[str]:
 
 # Tags that sit inside a line of text. Anything else starts a new line.
 INLINE_TAGS = frozenset(
-    {"a", "span", "strong", "b", "em", "i", "u", "font", "small", "sup", "sub", "mark", "abbr"}
+    {"a", "span", "strong", "b", "em", "i", "u", "font", "small", "sup", "sub", "mark", "abbr", "img"}
 )
 MID_LINE_PRESENTED_BY = re.compile(r"(?<=\S)\s+(?=presented by\s)", re.IGNORECASE)
+
+
+def _tidy_state(line: str) -> str:
+    """"..., Saegertown, Pennsylvania, 16433" and "..., Somerset, Pa, 15501" as "ST".
+
+    Only on a line that reads as an address: one that ends in a ZIP, or opens
+    with a street number and names a street. "presented by John Smith, Jr"
+    is left alone.
+    """
+    line = line.translate(LOOKALIKES) if re.search(r",\s*\S{2}$", line) else line
+    ends_in_zip = re.search(r"\b\d{4,5}$", line)
+    numbered_street = re.match(r"\d+\s", line) and STREET_SUFFIX.search(line)
+    if not (ends_in_zip or numbered_street):
+        return line
+    line = STATE_NAME.sub(lambda m: ", " + STATE_NAMES[m.group(1).lower()], line)
+    return STATE_MIXED_CASE.sub(lambda m: ", " + m.group(1).upper(), line)
 
 
 def _shown_lines(element) -> list[str]:
@@ -402,26 +411,70 @@ def _shown_lines(element) -> list[str]:
 
 
 def _lines(element) -> list[str]:
-    """An element's lines, with split dates and streets rejoined."""
-    lines = _rejoin_address(_rejoin_date([_tidy_state(line) for line in _shown_lines(element)]))
-    # "PA, 15522" would reach the app's comma-split AddressParts as two parts.
-    return [STATE_COMMA_ZIP.sub(r"\1 \2", line) for line in lines]
+    """An element's lines, with split dates and streets rejoined.
+
+    If joining spans glued the date to its neighbour ("Sunday" and
+    "January 17" set with no space between them), the text is taken piece
+    by piece instead, as it was before lines were read this way.
+    """
+    def finish(lines: list[str]) -> list[str]:
+        lines = _rejoin_address(_rejoin_date([_tidy_state(line) for line in lines]))
+        # "PA, 15522" would reach the app's comma-split AddressParts as two parts.
+        return [STATE_COMMA_ZIP.sub(r"\1 \2", line) for line in lines]
+
+    lines = finish(_shown_lines(element))
+    if any(DATE_LINE.search(line) for line in lines):
+        return lines
+    pieces = finish([
+        piece.replace("\xa0", " ").strip()
+        for piece in element.get_text("\n", strip=True).split("\n")
+        if piece.strip()
+    ])
+    return pieces if any(DATE_LINE.search(piece) for piece in pieces) else lines
+
+
+def _address_in(lines: list[str]) -> str:
+    """The address line: a full one if there is one, else a loosely typed one."""
+    for pattern in (ADDRESS_STRICT, ADDRESS_LINE):
+        for line in lines:
+            if pattern.search(line):
+                return line
+    return ""
+
+
+def _plain(line: str) -> bool:
+    """A line that could be a name or a venue: not a date, organizer or address."""
+    return (
+        len(line) > 3
+        and not DATE_LINE.search(line)
+        and not PRESENTED_BY.match(line)
+        and not ADDRESS_LINE.search(line)
+    )
+
+
+def _name_from_link(url: str | None) -> str:
+    """"https://club.example/tournament/2027-na-first-year-tournaments-2027" -> a name.
+
+    Only a last path segment of three or more words counts; "register" or
+    an id says nothing.
+    """
+    if not url:
+        return ""
+    slug = re.sub(r"\.\w{2,5}$", "", unquote(url.split("?")[0].rstrip("/").rsplit("/", 1)[-1]))
+    words = [word for word in re.split(r"[-_ ]+", slug) if word and not re.fullmatch(r"20\d\d", word)]
+    if len(words) < 3 or not all(re.fullmatch(r"[A-Za-z0-9&']+", word) for word in words):
+        return ""
+    return " ".join(words).upper()
 
 
 def _name_line(lines: list[str], own_page: str | None) -> str:
-    """The event's name among a block's lines.
+    """The event's name among a block's lines, or "" when the block has none.
 
     Usually the first line. Some blocks open with the venue and address and
     name the event further down, above "presented by"; a few never name it,
-    and then the event page's own file name is the best there is.
+    and then the event page's own file name is the next best thing.
     """
-    def plain(line: str) -> bool:
-        return (
-            len(line) > 3
-            and not DATE_LINE.search(line)
-            and not PRESENTED_BY.match(line)
-            and not ADDRESS_LINE.search(line)
-        )
+    plain = _plain
 
     def is_venue(index: int) -> bool:
         return index + 1 < len(lines) and bool(ADDRESS_LINE.search(lines[index + 1]))
@@ -438,7 +491,7 @@ def _name_line(lines: list[str], own_page: str | None) -> str:
         slug = EVENT_SLUG.sub("", own_page.rsplit("/", 1)[-1])
         if slug:
             return slug.replace("-", " ").upper()
-    return lines[first]
+    return ""
 
 
 def _parse_block(block) -> dict[str, Any] | None:
@@ -459,7 +512,12 @@ def _parse_block(block) -> dict[str, Any] | None:
     date_line = next((line for line in lines if DATE_LINE.search(line)), "")
     event["dateText"] = date_line
 
-    name = _name_line(lines, pages["info"] or pages["signup"])
+    name = _name_line(lines, pages["info"] or pages["signup"]) or _name_from_link(pages["external"])
+    # A block that names nothing and links nowhere useful is listed under its
+    # venue, which then stays in the address as well.
+    named_for_venue = not name
+    if named_for_venue:
+        name = next((line for line in lines if _plain(line)), "")
     event["name"] = _title_case(name) if name.isupper() else name
 
     organizer = next(
@@ -467,7 +525,7 @@ def _parse_block(block) -> dict[str, Any] | None:
     )
     event["organizer"] = organizer
 
-    address_line = next((line for line in lines if ADDRESS_LINE.search(line)), "")
+    address_line = _address_in(lines)
     venue = ""
     if address_line:
         # The venue sits between the "presented by" line and the address, and
@@ -481,7 +539,7 @@ def _parse_block(block) -> dict[str, Any] | None:
         venue = " ".join(
             line
             for line in lines[start:index]
-            if line != name and not DATE_LINE.search(line)
+            if (line != name or named_for_venue) and not DATE_LINE.search(line)
         ).strip()
     # The app's AddressParts splits on commas, so the pushed address has to
     # read "Venue, Street, City, ST ZIP".
