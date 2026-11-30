@@ -289,14 +289,16 @@ def keep_score(key: str, event: dict) -> int:
 
 
 YEAR = re.compile(r"\b20\d\d\b")
+# "2026-27", "2026/27": a season, which spans the date's year whichever half it is in.
+SEASON = re.compile(r"\b20\d\d\s*[-/\u2013]\s*\d\d\b")
 
 
 def corrected_name(event: dict) -> str | None:
     """The name with its year brought into line with the date, if it is off."""
     name, year = event.get("name", ""), event.get("date", "")[:4]
     found = YEAR.findall(name)
-    if not year or len(found) != 1 or found[0] == year:
-        return None  # two years in a name ("2026-2027 Kickoff") is not ours to guess
+    if not year or len(found) != 1 or found[0] == year or SEASON.search(name):
+        return None  # two years in a name ("2026-2027 Kickoff", "2026-27") is not ours to guess
     return YEAR.sub(year, name)
 
 
