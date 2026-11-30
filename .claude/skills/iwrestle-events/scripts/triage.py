@@ -29,7 +29,8 @@ events the collect step flagged for a decision:
      by the same measure as rule 3;
   7. a moved date is accepted;
   8. a year in the name that disagrees with the date: the event is kept and
-     its name corrected to the year of its date (data/renamed.json).
+     its name corrected to the year of its date (data/renamed.json). A
+     season ("2026-27") names both of its years and is left as it is.
 Anything the rules cannot settle (a flyer for another event, a low-confidence
 AI read) is listed under "remains" for Brock.
 """
@@ -289,7 +290,7 @@ def keep_score(key: str, event: dict) -> int:
 
 
 YEAR = re.compile(r"\b20\d\d\b")
-# "2026-27", "2026/27": a season. The second number must be the next year.
+# "2026-27", "2026/27", "2026 \u2013 27": a season. The second number must be the next year.
 SEASON = re.compile(r"\b(20\d\d)\s*[-/\u2013\u2014]\s*(\d\d)\b")
 
 
@@ -305,8 +306,8 @@ def years_named(name: str) -> set[str]:
 def corrected_name(event: dict) -> str | None:
     """The name with its year brought into line with the date, if it is off."""
     name, year = event.get("name", ""), event.get("date", "")[:4]
-    named = years_named(name)
-    if not year or len(named) != 1 or year in named:
+    found, named = YEAR.findall(name), years_named(name)
+    if not year or len(found) != 1 or len(named) != 1 or year in named:
         return None  # two years in a name ("2026-2027 Kickoff", "2026-27") is not ours to guess
     return YEAR.sub(year, name)
 

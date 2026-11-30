@@ -23,6 +23,7 @@ def event(name, date):
     ("Blue Devil Bash 2026", "2027-01-31", "Blue Devil Bash 2027"),
     ("2026 Falcon Classic", "2026-12-05", None),
     ("2026-2027 Kickoff", "2027-01-02", None),
+    ("2025 Classic 2025", "2026-12-05", None),   # a repeated year is left for Brock
     # Not seasons: the second number is not the next year.
     ("Smith Memorial 2026 - 32 Team Duals", "2027-01-09", "Smith Memorial 2027 - 32 Team Duals"),
     ("2026-12 Holiday Classic", "2027-01-09", "2027-12 Holiday Classic"),
