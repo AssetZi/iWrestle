@@ -11,6 +11,7 @@ pipeline/data/*
 !pipeline/data/geocache.json
 !pipeline/data/excluded.json
 !pipeline/data/renamed.json
+!pipeline/data/distinct.json
 
 # Xcode
 xcuserdata/

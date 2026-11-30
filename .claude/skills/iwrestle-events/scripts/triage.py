@@ -22,7 +22,9 @@ events the collect step flagged for a decision:
      match: keep the one with the most information (real contact email,
      phone, flyer, registration link, map location, divisions), remove the
      other. A tie goes to the approved one, then the one already pushed,
-     then pywrestling for its flyer;
+     then pywrestling for its flyer.
+     A pair a person has ruled to be two events (data/distinct.json) is
+     left alone;
   4. two listings on different dates: keep both;
   5. a listing whose name says it is cancelled is removed;
   6. two listings on the same date sharing one registration form: keep one,
@@ -57,7 +59,7 @@ sys.path.insert(0, PIPELINE)
 sys.path.insert(0, os.path.join(PIPELINE, "bin"))
 import _bootstrap  # noqa: E402,F401  (loads .env)
 
-from iwpipe import exclusions, ledger, level, renames, schema  # noqa: E402
+from iwpipe import distinct, exclusions, ledger, level, renames, schema  # noqa: E402
 
 SOURCES = ("pywrestling", "flowrestling", "trackwrestling")
 
@@ -362,6 +364,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
         elif CANCELLED.search(event.get("name", "")):
             drop(key, "cancelled listing")
 
+    apart = distinct.load()
     seen: set[tuple[str, str]] = set()
     for key, event in candidates.items():
         if key in plan:
@@ -379,6 +382,8 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                 seen.add(pair)
                 if event.get("date", "")[:10] != other.get("date", "")[:10]:
                     continue  # different dates: both stay
+                if frozenset(pair) in apart:
+                    continue  # a person ruled these are two events (data/distinct.json)
                 keep, lose = (key, other_key) if keep_score(key, event) >= keep_score(other_key, other) else (other_key, key)
                 drop(lose, f"same-date duplicate of {keep}")
 
@@ -392,7 +397,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
             continue
         keep = max(keys, key=lambda k: keep_score(k, events[k]))
         for key in keys:
-            if key != keep:
+            if key != keep and frozenset((key, keep)) not in apart:
                 drop(key, f"same-date duplicate of {keep} (shared registration form)")
 
     known = renames.load()
@@ -481,6 +486,12 @@ def print_plan(events, plan, renamed, remains) -> None:
     print(f"== would rename {len(renamed)}")
     for key, name in renamed.items():
         print(f"  {events[key].get('date', '')[:10]}  {events[key].get('name', '')[:50]}  ->  {name[:50]}")
+    # A ruling names listings by key, and a key is built from the source's
+    # name for the event. One the source renamed no longer protects anything.
+    for pair in sorted(sorted(pair) for pair in distinct.load()):
+        missing = [key for key in pair if key not in events]
+        if len(missing) == 1:
+            print(f"!! distinct.json: {missing[0]} was not collected today; its ruling with {[k for k in pair if k != missing[0]][0]} does nothing")
     print(f"== remains for Brock {len(remains)}")
     for key, lines in remains.items():
         e = events[key]

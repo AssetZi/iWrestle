@@ -196,6 +196,10 @@ dated 2027). Put the source key and the corrected name in
 `data/renamed.json` (committed): every collect then uses that name, drops
 the `name says ...` flag, and keeps the same key, so it stays one record.
 
+Two listings on one day a few kilometres apart are treated as one event and
+triage keeps one. When they are two events, add the pair of keys to
+`data/distinct.json` (committed) and triage leaves both alone.
+
 ## Duplicates
 
 Each event gets a natural key: `source:name-slug:YYYY-MM-DD`. Successful

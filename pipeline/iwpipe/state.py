@@ -53,7 +53,7 @@ DATA_FILES = ("flo-details.json", "enrich-cache.json")
 ASSET_FILES = ("logo.png", "flyer.pdf", "source-flyer.pdf", "banner.jpg")
 LEDGER_FILE = "pushed.json"
 # What a run's step 7 commits; all of it has to reach GitHub.
-LEDGER_FILES = ("pushed.json", "excluded.json", "renamed.json")
+LEDGER_FILES = ("pushed.json", "excluded.json", "renamed.json", "distinct.json")
 EVENTS_FILE = re.compile(r"events\.([a-z]+)\.(\d{8})\.json")
 RUNNING = "RUNNING"
 
@@ -180,8 +180,9 @@ def ledger_landed(data_dir: Path) -> bool:
 
 def _ledger_landed(data_dir: Path, repo_root: Path, open_branches) -> bool:
     """The ledger files in data_dir (pushed.json, excluded.json,
-    renamed.json) all match one ref on origin: main, or a data/ledger-*
-    branch with an open pull request (open_branches() lists those). A
+    renamed.json, distinct.json) all match one ref on origin: main, or a
+    data/ledger-* branch with an open pull request (open_branches() lists
+    those). A
     pushed branch with no open pull request does not count: nothing would
     merge it, and the next run, finding no open one, would start from
     main's older ledger. A run that changed nothing matches main."""
