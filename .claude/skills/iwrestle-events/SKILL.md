@@ -87,7 +87,7 @@ Applied by triage.py, to flagged events only (rules given 2026-09-22 and 2026-10
 5. A listing whose name says it is cancelled is removed.
 6. Two listings on the same date sharing one registration form: keep one, by the measure in rule 3.
 7. A moved date is accepted.
-8. A year in the name that disagrees with the date: keep the event, correct the name (`data/renamed.json`).
+8. A year in the name that disagrees with the date: keep the event, correct the name (`data/renamed.json`). A season ("2026-27") is never rewritten. It runs July through June, and one that does not fit the date ("2025-26" in December 2026) is listed under "remains", which is expected.
 
 What the pipeline settles before triage sees it:
 
