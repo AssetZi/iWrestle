@@ -26,7 +26,6 @@ def event(name, date):
     ("2025 Classic 2025", "2026-12-05", None),   # a repeated year is left for Brock
     # Not seasons: the second number is not the next year.
     ("Smith Memorial 2026 - 32 Team Duals", "2027-01-09", "Smith Memorial 2027 - 32 Team Duals"),
-    ("2026-12 Holiday Classic", "2027-01-09", "2027-12 Holiday Classic"),
 ])
 def test_a_lone_year_that_disagrees_with_the_date_is_corrected(name, date, corrected):
     assert triage.corrected_name(event(name, date)) == corrected
@@ -39,7 +38,9 @@ def test_a_lone_year_that_disagrees_with_the_date_is_corrected(name, date, corre
     ("Winter Series 2026 - 27", "2027-02-01"),
     ("2026\u201327 Badger Duals", "2027-01-02"),
     ("2026\u201427 Badger Duals", "2027-01-02"),
-    ("2024-25 Badger Duals", "2027-01-02"),    # covers neither year: left for Brock
+    ("2026-'27 Badger Duals", "2027-01-02"),
+    ("2026.27 Badger Duals", "2027-01-02"),
+    ("2024-25 Badger Duals", "2027-01-02"),    # the wrong season: left for Brock, not rewritten
 ])
 def test_a_season_range_is_not_a_wrong_year(name, date):
     assert triage.corrected_name(event(name, date)) is None
@@ -65,7 +66,20 @@ def test_a_season_that_covers_the_date_is_not_left_for_brock(monkeypatch):
     assert (plan, renamed, dict(remains)) == ({}, {}, {})
 
 
-def test_a_season_that_misses_the_date_is_left_for_brock(monkeypatch):
-    note = "name says 2024 but date is 2027, verify"
-    (plan, renamed, remains), key = plan_for(monkeypatch, "2024-25 Badger Duals", "2027-01-02", note)
+@pytest.mark.parametrize("name, date, year", [
+    ("2024-25 Badger Duals", "2027-01-02", "2024"),
+    ("2025-26 Holiday Duals", "2026-12-19", "2025"),   # last season's name, relisted
+    ("2026-27 Badger Duals", "2027-12-04", "2026"),
+])
+def test_a_season_that_misses_the_date_is_left_for_brock(monkeypatch, name, date, year):
+    note = f"name says {year} but date is {date[:4]}, verify"
+    (plan, renamed, remains), key = plan_for(monkeypatch, name, date, note)
     assert (plan, renamed, dict(remains)) == ({}, {}, {key: [note]})
+
+
+def test_a_fall_date_in_the_seasons_first_year_is_covered(monkeypatch):
+    (plan, renamed, remains), _ = plan_for(
+        monkeypatch, "2026-27 Kickoff Classic", "2026-11-28", "unrelated flag",
+    )
+    assert triage.season_covers("2026-27 Kickoff Classic", "2026-11-28")
+    assert renamed == {}
