@@ -236,17 +236,39 @@ def _event_blocks(soup):
     return list(smallest.values())
 
 
-_WEEKDAY = r"(?:sun|mon|tues?|wed(?:nes)?|thur?s?|fri|sat(?:ur)?)(?:day)?\.?"
+_WEEKDAY = r"(?:sun|mon|tues?|wed(?:nes)?|thur?s?|fri|sat(?:ur)?)(?:day)?"
 # "Sunday", or the "Saturday-Sunday" of a two-day event.
 WEEKDAY_ONLY = re.compile(
     rf"^{_WEEKDAY}(?:\s*[-\u2013&]\s*{_WEEKDAY})?,?$", re.IGNORECASE
 )
-MONTH_START = re.compile(
-    r"^(?:january|february|march|april|may|june|july|august|september|october|"
-    r"november|december)\b",
-    re.IGNORECASE,
+_MONTH = (
+    r"(?:january|february|march|april|may|june|july|august|september|october|"
+    r"november|december)"
 )
-DATE_TAIL = re.compile(r"^(?:\d{1,2}\s*)?,?\s*20\d{2}$|^\d{1,2},?$")
+_DAY = r"\d{1,2}(?:\s*[-\u2013&]\s*\d{1,2})?\s*,?(?:\s*20\d{2})?"
+# The pieces a split date comes in: "December 20" or "January 9-10" with or
+# without the year, a month alone with "27, 2027" under it, a year alone.
+MONTH_DAY = re.compile(rf"^{_MONTH}\s+{_DAY}$", re.IGNORECASE)
+MONTH_ONLY = re.compile(rf"^{_MONTH}$", re.IGNORECASE)
+DAY_ONLY = re.compile(rf"^{_DAY}$")
+YEAR_TAIL = re.compile(r"^,?\s*20\d{2}$")
+
+
+def _split_date(lines: list[str], index: int) -> list[str]:
+    """The pieces of a split date that starts at lines[index], or nothing."""
+    rest = lines[index + 1:index + 4]
+    if not WEEKDAY_ONLY.match(lines[index]) or not rest:
+        return []
+    if MONTH_DAY.match(rest[0]):
+        parts = [lines[index], rest[0]]
+    elif MONTH_ONLY.match(rest[0]) and len(rest) > 1 and DAY_ONLY.match(rest[1]):
+        parts = [lines[index], rest[0], rest[1]]
+    else:
+        return []
+    after = lines[index + len(parts):index + len(parts) + 1]
+    if after and YEAR_TAIL.match(after[0]) and not re.search(r"20\d{2}", parts[-1]):
+        parts.append(after[0])
+    return parts
 
 
 def _rejoin_date(lines: list[str]) -> list[str]:
@@ -258,17 +280,13 @@ def _rejoin_date(lines: list[str]) -> list[str]:
     joined: list[str] = []
     index = 0
     while index < len(lines):
-        line = lines[index]
-        if WEEKDAY_ONLY.match(line) and index + 1 < len(lines) and MONTH_START.match(lines[index + 1]):
-            parts = [line, lines[index + 1]]
-            index += 2
-            while index < len(lines) and DATE_TAIL.match(lines[index]) and len(parts) < 4:
-                parts.append(lines[index])
-                index += 1
-            line = re.sub(r"\s+,", ",", re.sub(r"\s+", " ", " ".join(parts)))
+        parts = _split_date(lines, index)
+        if parts:
+            joined.append(re.sub(r"\s+,", ",", re.sub(r"\s+", " ", " ".join(parts))))
+            index += len(parts)
         else:
+            joined.append(lines[index])
             index += 1
-        joined.append(line)
     return joined
 
 
@@ -280,7 +298,8 @@ def _rejoin_address(lines: list[str]) -> list[str]:
     """
     joined: list[str] = []
     for line in lines:
-        if ADDRESS_END.match(line):
+        # A line that is already a whole address has nothing to take back.
+        if ADDRESS_END.match(line) and not ADDRESS_LINE.search(line):
             for back in (1, 2):
                 if len(joined) >= back and joined[-back][:1].isdigit() and not ADDRESS_LINE.search(joined[-back]):
                     line = " ".join(joined[-back:] + [line])

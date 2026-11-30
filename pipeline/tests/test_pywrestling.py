@@ -283,7 +283,11 @@ def test_a_date_already_on_one_line_is_left_alone():
     lines = ["BEARCAT BRAWL", "Sunday December 6, 2026", "Sunday best", "December pricing"]
     assert pywrestling._rejoin_date(lines) == lines
     # A town or a ZIP is not a weekday or a year.
-    for lines in (["Sunbury", "March Madness Duals"], ["Sunday", "best dressed"]):
+    for lines in (
+        ["Sunbury", "March Madness Duals"], ["Sunday", "best dressed"],
+        ["Sunday", "March Madness Duals"], ["Sunbury", "March 6"],
+        ["Saturday", "May 1", "2", "0th Annual Novice"][2:],
+    ):
         assert pywrestling._rejoin_date(lines) == lines
     assert pywrestling._rejoin_date(["Sunday", "December 20", ", 2026", "15904"]) == [
         "Sunday December 20, 2026", "15904",
@@ -296,6 +300,30 @@ def test_a_date_already_on_one_line_is_left_alone():
 ])
 def test_a_street_split_across_elements_is_rejoined(lines, address):
     assert pywrestling._rejoin_address(["Bedford Mat Club"] + lines) == ["Bedford Mat Club", address]
+
+
+def test_a_month_on_its_own_line_is_rejoined_with_its_day():
+    lines = ["RALLY IN THE VALLEY", "Saturday", "February", "27, 2027", "Split Start"]
+    assert pywrestling._rejoin_date(lines) == [
+        "RALLY IN THE VALLEY", "Saturday February 27, 2027", "Split Start",
+    ]
+    # A month with no day under it is a word, not a date.
+    lines = ["Saturday", "March", "Madness Duals"]
+    assert pywrestling._rejoin_date(lines) == lines
+
+
+def test_a_day_number_after_the_date_is_not_part_of_it():
+    """The site splits "20th Annual" as "2" / "0th Annual"."""
+    lines = ["Saturday", "May 1", ", 2027", "2", "0th Annual Novice"]
+    assert pywrestling._rejoin_date(lines) == ["Saturday May 1, 2027", "2", "0th Annual Novice"]
+
+
+def test_a_name_that_starts_with_a_number_is_not_taken_for_a_street():
+    lines = [
+        "1ST YEAR SHOWDOWN", "presented by Bedford Mat Club",
+        "Bedford High School, 330 East John Street Bedford, PA 15522",
+    ]
+    assert pywrestling._rejoin_address(lines) == lines
 
 
 def test_an_address_on_one_line_is_left_alone():
