@@ -4,6 +4,16 @@
     "name": "12th Annual Beaver  Brawl - Open & Novice",
     "reason": "same-date duplicate of pywrestling:beaver-brawl:2026-11-28"
   },
+  "flowrestling:13th-annual-winter-brawl:2027-01-23": {
+    "at": "2026-11-30T12:29:59+00:00",
+    "name": "13th Annual Winter Brawl",
+    "reason": "same-date duplicate of pywrestling:north-schuylkill-winter-brawl:2027-01-23"
+  },
+  "flowrestling:16th-annual-tommy-dell-novice-tournament:2027-01-09": {
+    "at": "2026-11-30T12:29:57+00:00",
+    "name": "16th Annual Tommy Dell Novice Tournament",
+    "reason": "same-date duplicate of pywrestling:tommy-dell-memorial-novice-tournament:2027-01-09"
+  },
   "flowrestling:2025-3c2a-norcal-regional-duals:2026-10-17": {
     "at": "2026-09-22T11:20:09+00:00",
     "name": "2025 3C2A NorCal Regional Duals",
@@ -28,6 +38,11 @@
     "at": "2026-11-25T13:42:43+00:00",
     "name": "2025 Juston Wolfe Boys Invitational",
     "reason": "invitational"
+  },
+  "flowrestling:2026-24th-annual-bill-moore-1st-year:2026-12-13": {
+    "at": "2026-11-30T12:30:17+00:00",
+    "name": "2026 24th Annual Bill Moore 1st Year",
+    "reason": "same-date duplicate of pywrestling:bill-moore-1st-year-tournament:2026-12-13"
   },
   "flowrestling:2026-adm-tiger-varsity-invitational:2027-01-16": {
     "at": "2026-10-12T16:46:08+00:00",
@@ -79,6 +94,11 @@
     "name": "2026 BOTT: WARRIORS DUALS (K6)",
     "reason": "same-date duplicate of pywrestling:warriors-duals-tournament:2026-10-17"
   },
+  "flowrestling:2026-brockway-christmas-break-brawl:2026-12-12": {
+    "at": "2026-11-30T12:29:30+00:00",
+    "name": "2026 Brockway Christmas Break Brawl",
+    "reason": "same-date duplicate of pywrestling:brockway-christmas:2026-12-12"
+  },
   "flowrestling:2026-btc-break-at-the-lake:2026-10-17": {
     "at": "2026-09-22T11:20:16+00:00",
     "name": "2026 BTC Break at the Lake",
@@ -98,6 +118,11 @@
     "at": "2026-09-22T11:20:38+00:00",
     "name": "2026 BTC West Penn Duals & Open",
     "reason": "duplicate of pywrestling:west-penn-duals:2026-11-14"
+  },
+  "flowrestling:2026-btc-winter-storm-open:2026-12-12": {
+    "at": "2026-11-30T12:29:28+00:00",
+    "name": "2026 BTC Winter Storm Open",
+    "reason": "same-date duplicate of pywrestling:erie-royals-youth-tournament:2026-12-12"
   },
   "flowrestling:2026-buc-brawl-girls-division:2026-11-21:2hMtPKC2z4LFNqC9": {
     "at": "2026-09-22T11:20:48+00:00",
@@ -143,6 +168,11 @@
     "at": "2026-10-05T16:03:59+00:00",
     "name": "2026 GTE Turkey Classic",
     "reason": "same-date duplicate of pywrestling:turkey-classic:2026-11-15"
+  },
+  "flowrestling:2026-hopewell-viking-classic-and-first-year:2026-12-26": {
+    "at": "2026-11-30T12:29:54+00:00",
+    "name": "2026 Hopewell Viking Classic and First Year",
+    "reason": "same-date duplicate of pywrestling:hopewell-viking-classsic:2026-12-26"
   },
   "flowrestling:2026-junior-powerade-girls-hs-tournaments:2026-12-27": {
     "at": "2026-10-05T16:38:42+00:00",
@@ -254,20 +284,55 @@
     "name": "2027 Baldwin County Championships MS/JV",
     "reason": "same-date duplicate of flowrestling:2027-baldwin-county-championships-ms-jv:2027-01-08"
   },
+  "flowrestling:2027-bensalem-youth-wrestling-tournament:2027-02-07": {
+    "at": "2026-11-30T12:30:01+00:00",
+    "name": "2027 Bensalem Youth Wrestling Tournament",
+    "reason": "same-date duplicate of pywrestling:bensalem-youth-wrestling-tournament:2027-02-07"
+  },
   "flowrestling:2027-brandywine-battle-for-the-bullet-novice:2027-02-20:2ij0ktp5YmL5f2dJ": {
     "at": "2026-09-22T11:20:50+00:00",
     "name": "2027 Brandywine Battle For The Bullet Novice",
     "reason": "duplicate of flowrestling:2027-brandywine-battle-for-the-bullet-novice:2027-02-20"
+  },
+  "flowrestling:2027-brawl-at-the-hall:2027-01-03": {
+    "at": "2026-11-30T12:29:47+00:00",
+    "name": "2027 Brawl at the Hall",
+    "reason": "same-date duplicate of pywrestling:pottsville-wrestling:2027-01-03"
+  },
+  "flowrestling:2027-btc-salute-to-service-showdown-open-and-duals:2027-01-30": {
+    "at": "2026-11-30T12:30:36+00:00",
+    "name": "2027 BTC Salute To Service Showdown Open and Duals",
+    "reason": "same-date duplicate of pywrestling:pine-richland-ram-slam:2027-01-30"
+  },
+  "flowrestling:2027-carmen-mercadante-white-cap-memorial-holiday-tournament:2027-01-03": {
+    "at": "2026-11-30T12:30:24+00:00",
+    "name": "2027 Carmen Mercadante \"White Cap\" Memorial Holiday Tournament",
+    "reason": "same-date duplicate of pywrestling:white-cap-memorial-holiday-tournament:2027-01-03"
   },
   "flowrestling:2027-chsaa-state-championships:2027-02-13:2NqJjPL4pLxeuiJv": {
     "at": "2026-09-22T11:20:50+00:00",
     "name": "2027 CHSAA State Championships",
     "reason": "duplicate of flowrestling:2027-chsaa-state-championships:2027-02-13"
   },
+  "flowrestling:2027-connellsville-king-of-the-mat:2027-01-31": {
+    "at": "2026-11-30T12:30:22+00:00",
+    "name": "2027 Connellsville King of the Mat",
+    "reason": "same-date duplicate of pywrestling:connellsville-king-of-the-mat:2027-01-31"
+  },
   "flowrestling:2027-district-one-team-duals:2027-02-06:2cpYf4sfPgKLgrk6": {
     "at": "2026-10-05T19:42:53+00:00",
     "name": "2027 District One Team Duals",
     "reason": "same-date duplicate of flowrestling:2027-district-one-team-duals:2027-02-06"
+  },
+  "flowrestling:2027-lenny-ferraro-memorial-tournament:2027-01-17": {
+    "at": "2026-11-30T12:29:33+00:00",
+    "name": "2027 Lenny Ferraro Memorial Tournament",
+    "reason": "same-date duplicate of pywrestling:lenny-ferraro-memorial-tournament:2027-01-17"
+  },
+  "flowrestling:2027-pine-richland-ram-slam-youth-tournament:2027-01-30": {
+    "at": "2026-11-30T12:30:38+00:00",
+    "name": "2027 Pine Richland Ram Slam Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:pine-richland-ram-slam:2027-01-30"
   },
   "flowrestling:2027-plymouth-invitational:2027-02-06": {
     "at": "2026-11-25T13:42:46+00:00",
@@ -279,6 +344,11 @@
     "name": "2027 Puma Classic",
     "reason": "same-date duplicate of flowrestling:2027-puma-classic:2027-01-23"
   },
+  "flowrestling:2027-selinsgrove-myrtle-ray-round-robin:2027-01-02": {
+    "at": "2026-11-30T12:30:29+00:00",
+    "name": "2027 Selinsgrove Myrtle Ray Round Robin",
+    "reason": "same-date duplicate of pywrestling:myrtle-ray-wrestling-tournament:2027-01-02"
+  },
   "flowrestling:2027-steve-deaton-varsity-memorial:2027-01-30:2gs1ND2k9KnAFyjv": {
     "at": "2026-11-25T13:53:04+00:00",
     "name": "2027 Steve Deaton Varsity Memorial",
@@ -289,10 +359,25 @@
     "name": "2027 Ted Gates 1st Year & Odd Age",
     "reason": "same-date duplicate of pywrestling:ted-gates-memorial-tournament:2027-03-07 (Brock 2026-10-05)"
   },
+  "flowrestling:24th-mars-wrestling-glenn-clark-tournament:2026-12-06": {
+    "at": "2026-11-30T12:30:47+00:00",
+    "name": "24th Mars Wrestling \"Glenn Clark\" Tournament",
+    "reason": "same-date duplicate of pywrestling:glenn-clark-memorial-tournament:2026-12-06"
+  },
+  "flowrestling:25th-annual-saa-wrestling-tournament:2027-01-31": {
+    "at": "2026-11-30T12:29:52+00:00",
+    "name": "25th Annual SAA Wrestling Tournament",
+    "reason": "same-date duplicate of pywrestling:wrestling-tournament:2027-01-31"
+  },
   "flowrestling:2nd-an-sierra-pacific-girls-invite:2026-11-14": {
     "at": "2026-09-22T11:19:15+00:00",
     "name": "2nd An Sierra Pacific Girls Invite",
     "reason": "invitational"
+  },
+  "flowrestling:42nd-annual-council-rock-indian-open:2027-01-03": {
+    "at": "2026-11-30T12:30:06+00:00",
+    "name": "42nd Annual Council Rock Indian Open",
+    "reason": "same-date duplicate of pywrestling:council-rock-indian-open:2027-01-03"
   },
   "flowrestling:48th-annual-dover-youth-wrestling:2026-12-06": {
     "at": "2026-11-09T15:22:30+00:00",
@@ -383,6 +468,11 @@
     "at": "2026-10-26T15:35:30+00:00",
     "name": "Alta @ Woods Cross",
     "reason": "same-date duplicate of flowrestling:alta-woods-cross:2027-01-28"
+  },
+  "flowrestling:altoona-jc-orr-and-sons:2027-01-03": {
+    "at": "2026-11-30T12:30:49+00:00",
+    "name": "Altoona JC Orr and Sons",
+    "reason": "same-date duplicate of pywrestling:altoona-jc-orr-son-mt-lion-classic:2027-01-03"
   },
   "flowrestling:american-maryland:2026-12-04": {
     "at": "2026-10-26T15:43:54+00:00",
@@ -543,6 +633,11 @@
     "at": "2026-10-26T15:44:52+00:00",
     "name": "Bandys High School @ East Lincoln High School",
     "reason": "same-date duplicate of flowrestling:bandys-high-school-east-lincoln-high-school:2027-01-22"
+  },
+  "flowrestling:battle-at-the-nest:2026-12-12": {
+    "at": "2026-11-30T12:29:35+00:00",
+    "name": "Battle at the Nest",
+    "reason": "same-date duplicate of pywrestling:battle-at-the-nest:2026-12-12"
   },
   "flowrestling:battle-of-the-petroglyphs:2026-11-20:2YYhvkptJEvU9A20": {
     "at": "2026-10-26T15:45:02+00:00",
@@ -829,6 +924,16 @@
     "name": "Dallas Sunset @ Dallas Adamson",
     "reason": "duplicate of flowrestling:dallas-sunset-dallas-adamson:2027-01-21"
   },
+  "flowrestling:dallastown-girls-jr-high-invitational-2026:2026-12-12": {
+    "at": "2026-11-30T12:54:04+00:00",
+    "name": "Dallastown Girls Jr High Invitational 2026",
+    "reason": "invitational"
+  },
+  "flowrestling:dallastown-girls-sr-high-invitational-2026:2026-12-12": {
+    "at": "2026-11-30T12:54:01+00:00",
+    "name": "Dallastown Girls Sr High Invitational 2026",
+    "reason": "invitational"
+  },
   "flowrestling:darien-hinsdale-south-maywood-proviso-east:2026-12-05:2VzaBlLQKeSqbFP5": {
     "at": "2026-10-26T15:35:35+00:00",
     "name": "Darien (Hinsdale South) @ Maywood (Proviso East)",
@@ -1009,10 +1114,20 @@
     "name": "Elmira @ John Carroll",
     "reason": "college event"
   },
+  "flowrestling:emma-bursick-memorial-tournament:2026-12-13": {
+    "at": "2026-11-30T12:30:34+00:00",
+    "name": "Emma Bursick Memorial Tournament",
+    "reason": "same-date duplicate of pywrestling:emma-bursick-memorial-tournament:2026-12-13"
+  },
   "flowrestling:emory-henry-greensboro:2026-11-18": {
     "at": "2026-10-05T16:03:41+00:00",
     "name": "Emory & Henry @ Greensboro",
     "reason": "college event"
+  },
+  "flowrestling:escape-the-den:2026-12-13": {
+    "at": "2026-11-30T12:30:04+00:00",
+    "name": "Escape The Den",
+    "reason": "same-date duplicate of pywrestling:escape-the-den:2026-12-13"
   },
   "flowrestling:etowah-north-cobb:2026-12-09:2eEUIVu5pfbpT7i8": {
     "at": "2026-10-26T15:35:38+00:00",
@@ -1354,6 +1469,11 @@
     "name": "John Jay-East Fishkill @ Roy C Ketcham",
     "reason": "same-date duplicate of flowrestling:john-jay-east-fishkill-roy-c-ketcham:2027-01-14"
   },
+  "flowrestling:johnsonburg-youth-tournament:2027-01-30": {
+    "at": "2026-11-30T12:30:31+00:00",
+    "name": "Johnsonburg Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:paper-city-classic:2027-01-30"
+  },
   "flowrestling:ken-ton-charter-school-for-applied-tech:2027-01-27:2iHgCkxzPaLU44uQ": {
     "at": "2026-10-26T15:35:29+00:00",
     "name": "Ken-Ton @ Charter School for Applied Tech",
@@ -1519,6 +1639,11 @@
     "name": "MCM Boys Invitational 2026-2027",
     "reason": "invitational"
   },
+  "flowrestling:mifflinburg-youth-tournament:2027-01-09": {
+    "at": "2026-11-30T12:30:19+00:00",
+    "name": "Mifflinburg Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:robert-l-manotti-memorial-tournament:2027-01-09"
+  },
   "flowrestling:millikin-aurora:2026-12-04": {
     "at": "2026-09-22T11:19:24+00:00",
     "name": "Millikin @ Aurora",
@@ -1573,6 +1698,11 @@
     "at": "2026-10-05T19:42:27+00:00",
     "name": "Mount Olive @ Lincoln Memorial",
     "reason": "college event"
+  },
+  "flowrestling:mount-union-trojans-open:2027-01-30": {
+    "at": "2026-11-30T12:30:27+00:00",
+    "name": "Mount Union Trojans Open",
+    "reason": "same-date duplicate of pywrestling:mount-union-wrestling-tournament:2027-01-30"
   },
   "flowrestling:mount-vernon-john-jay-east-fishkill:2027-01-12:2vYCCl5v5nCa1HLS": {
     "at": "2026-10-26T15:44:45+00:00",
@@ -1643,6 +1773,11 @@
     "at": "2026-09-22T11:20:53+00:00",
     "name": "NCHSAA Women`s 8A West Regional",
     "reason": "duplicate of flowrestling:nchsaa-women-s-8a-west-regional:2027-02-11"
+  },
+  "flowrestling:neshaminy-youth-wrestling-tournament:2026-12-06": {
+    "at": "2026-11-30T12:30:09+00:00",
+    "name": "NESHAMINY YOUTH WRESTLING TOURNAMENT",
+    "reason": "same-date duplicate of pywrestling:neshaminy-youth-wrestling-tournament:2026-12-06"
   },
   "flowrestling:new-brunswick-perth-amboy:2026-12-11:2YYBzQTXj5Ntiobs": {
     "at": "2026-10-26T15:44:16+00:00",
@@ -1743,6 +1878,11 @@
     "at": "2026-10-26T15:34:28+00:00",
     "name": "Northwestern (Iowa) @ Minnesota West Comm & Tech",
     "reason": "college event"
+  },
+  "flowrestling:nurse-pro-plus-youth-tournament:2026-12-20": {
+    "at": "2026-11-30T12:29:49+00:00",
+    "name": "Nurse Pro Plus Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:nurse-pro-plus-youth-tournament:2026-12-20"
   },
   "flowrestling:nuview-bridge-santa-rosa-academy:2026-12-16:2nSJWQ955ZuL1jdA": {
     "at": "2026-10-26T15:35:02+00:00",
@@ -1999,6 +2139,11 @@
     "name": "Red Dragon Wrestling Tournament",
     "reason": "same-date duplicate of flowrestling:red-dragon-wrestling-tournament:2027-02-05"
   },
+  "flowrestling:red-lion-little-lions-novice-open:2026-12-12": {
+    "at": "2026-11-30T12:29:39+00:00",
+    "name": "Red Lion Little Lions Novice/Open",
+    "reason": "same-date duplicate of pywrestling:little-lions-open-novice-tournament:2026-12-12"
+  },
   "flowrestling:reeltown-elmore-county-school:2026-12-10:2f8zdmUZyxtfV51H": {
     "at": "2026-10-05T19:42:44+00:00",
     "name": "Reeltown @ Elmore County School",
@@ -2013,6 +2158,11 @@
     "at": "2026-10-05T16:03:53+00:00",
     "name": "Richmond Tomas @ College Station A&M Consolidated",
     "reason": "same-date duplicate of flowrestling:richmond-tomas-college-station-a-m-consolidated:2026-11-18"
+  },
+  "flowrestling:ridgway-elementary-tournament:2027-01-23": {
+    "at": "2026-11-30T13:32:57+00:00",
+    "name": "Ridgway Elementary Tournament",
+    "reason": "same-date duplicate of pywrestling:ridgway-round-robin-tournament:2027-01-23"
   },
   "flowrestling:rock-canyon-arapahoe:2027-01-08:2muH2O1dx9CvMeyP": {
     "at": "2026-10-26T15:35:14+00:00",
@@ -2144,6 +2294,11 @@
     "name": "Smyrna H S @ Arundel",
     "reason": "same-date duplicate of flowrestling:smyrna-h-s-arundel:2026-12-09"
   },
+  "flowrestling:south-fayette-king-of-the-ring-tournament:2027-01-23": {
+    "at": "2026-11-30T12:30:44+00:00",
+    "name": "South Fayette \"King of the Ring\" Tournament",
+    "reason": "same-date duplicate of pywrestling:king-of-the-ring-super-novice-1st-year:2027-01-23"
+  },
   "flowrestling:southern-oregon-evergreen-state-college:2026-12-13": {
     "at": "2026-10-05T16:03:42+00:00",
     "name": "Southern Oregon @ Evergreen State College",
@@ -2263,6 +2418,16 @@
     "at": "2026-10-05T19:42:42+00:00",
     "name": "Timberview Middle School @ Eagleview MS",
     "reason": "same-date duplicate of flowrestling:timberview-middle-school-eagleview-ms:2026-11-09"
+  },
+  "flowrestling:tri-valley-tussle-2027:2027-01-30": {
+    "at": "2026-11-30T12:30:13+00:00",
+    "name": "Tri-Valley Tussle 2027",
+    "reason": "same-date duplicate of pywrestling:tri-valley-tussle:2027-01-30"
+  },
+  "flowrestling:trinity-odd-age-tournament:2026-12-06": {
+    "at": "2026-11-30T12:30:11+00:00",
+    "name": "Trinity Odd Age Tournament",
+    "reason": "same-date duplicate of pywrestling:trinity-odd-age-open:2026-12-06"
   },
   "flowrestling:tssaa-region-2-class-a:2027-02-08:2oDkkeNz3AaAuvBN": {
     "at": "2026-09-22T11:20:24+00:00",
@@ -2419,6 +2584,11 @@
     "name": "Waterloo United @ Iowa City, City High",
     "reason": "duplicate of flowrestling:waterloo-united-iowa-city-city-high:2027-01-08"
   },
+  "flowrestling:waynesburg-youth-tournament:2027-01-03": {
+    "at": "2026-11-30T12:30:42+00:00",
+    "name": "Waynesburg Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:waynesburg-youth-tournament:2027-01-03"
+  },
   "flowrestling:west-central-sturgis-brown:2026-12-10:2vFRcUPTBo66XlK0": {
     "at": "2026-10-26T15:36:03+00:00",
     "name": "West Central @ Sturgis Brown",
@@ -2549,6 +2719,16 @@
     "name": "Candy Cane Crunch",
     "reason": "same-date duplicate of flowrestling:2026-candy-cane-crunch:2026-12-06"
   },
+  "pywrestling:clash-of-the-vikings:2026-12-13": {
+    "at": "2026-11-30T12:30:41+00:00",
+    "name": "Clash Of The Vikings",
+    "reason": "same-date duplicate of flowrestling:mt-pleasant-10th-clash-of-the-vikings:2026-12-13"
+  },
+  "pywrestling:first-year-finale:2027-03-07": {
+    "at": "2026-11-30T12:29:46+00:00",
+    "name": "First Year Finale",
+    "reason": "same-date duplicate of flowrestling:2027-btc-1st-year-finale-super-novice-slam:2027-03-07"
+  },
   "pywrestling:fright-night-individual-tournament:2026-11-07": {
     "at": "2026-09-14T14:32:09+00:00",
     "name": "Fright Night Individual Tournament",
@@ -2569,15 +2749,45 @@
     "name": "Mat Town Mistletoe Madness",
     "reason": "same-date duplicate of flowrestling:mat-town-usa-mistletoe-madness:2026-12-28"
   },
+  "pywrestling:pa-novice-state-tournament:2027-02-20": {
+    "at": "2026-11-30T12:29:44+00:00",
+    "name": "PA Novice State Tournament",
+    "reason": "same-date duplicate of flowrestling:2027-btc-pa-novice-first-year-state-tournament:2027-02-20"
+  },
   "pywrestling:palmerton-turkey-throwdown:2026-11-15": {
     "at": "2026-09-14T14:32:11+00:00",
     "name": "Palmerton Turkey Throwdown",
     "reason": "duplicate of Flo listing; pywrestling copy has GTE Turkey Classic's form"
   },
+  "pywrestling:penns-valley-open-novice-tournament:2027-01-17": {
+    "at": "2026-11-30T12:29:45+00:00",
+    "name": "Penns Valley Open & Novice Tournament",
+    "reason": "same-date duplicate of flowrestling:penns-valley-elem-tournament:2027-01-17"
+  },
+  "pywrestling:pjw-area-vii-qualifier:2027-02-20": {
+    "at": "2026-11-30T12:30:15+00:00",
+    "name": "PJW Area Vii Qualifier",
+    "reason": "same-date duplicate of flowrestling:2027-wpial-aaa-southern-sectional:2027-02-20"
+  },
+  "pywrestling:salute-to-service-showdown:2027-01-30": {
+    "at": "2026-11-30T12:29:42+00:00",
+    "name": "Salute To Service Showdown",
+    "reason": "same-date duplicate of flowrestling:2027-btc-salute-to-service-showdown-open-and-duals:2027-01-30"
+  },
+  "pywrestling:schoolyard-brawl-open:2027-01-23": {
+    "at": "2026-11-30T12:29:38+00:00",
+    "name": "Schoolyard Brawl Open",
+    "reason": "same-date duplicate of flowrestling:2027-btc-schoolyard-brawl:2027-01-23"
+  },
   "pywrestling:spartan-classic:2026-11-14": {
     "at": "2026-10-05T16:03:53+00:00",
     "name": "Spartan Classic",
     "reason": "same-date duplicate of flowrestling:wyoming-valley-west-spartan-classic:2026-11-14"
+  },
+  "pywrestling:young-guns-novice-tournament:2026-12-20": {
+    "at": "2026-11-30T12:30:52+00:00",
+    "name": "Young Guns & Novice Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-north-allegheny-young-guns:2026-12-20"
   },
   "trackwrestling:10th-annual-r-m-parks:2026-12-04": {
     "at": "2026-11-25T13:42:57+00:00",
