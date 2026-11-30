@@ -62,7 +62,11 @@ def classify_divisions_and_level(event) -> None:
 
     # A college or adult open is not youth wrestling: mark it Open and, by
     # default, keep it out of the directory.
-    tier = level.classify_level(event.get("name", ""), event.get("venue", ""), event.get("detailText", ""))
+    # The divisions a source publishes count as a youth marker: a youth
+    # tournament held in a college gym ("The Cat Classic" at Pitt-Johnstown)
+    # says so there and nowhere else.
+    described = " ".join(filter(None, [event.get("detailText", ""), event.get("divisionsText", "")]))
+    tier = level.classify_level(event.get("name", ""), event.get("venue", ""), described)
     if tier:
         event["ageGroups"] = ["Open"]
         schema.note(event, f"{tier}-level event")
