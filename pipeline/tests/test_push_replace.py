@@ -402,3 +402,66 @@ def test_a_failed_replace_leaves_the_ledger_alone(tmp_path, monkeypatch):
     assert db.records == {"LIVE": "Interstate Classic"}
     after = ledger.get(event["sourceKey"], "development")
     assert (after["recordName"], after["contentHash"]) == (before["recordName"], "old")
+
+
+def _move_run(tmp_path, monkeypatch, create, argv=("--replace", "--yes")):
+    """A moved event whose old key has also been missing for two runs."""
+    import push as push_cli
+
+    db = Database(create)
+    _wire(tmp_path, monkeypatch)
+    monkeypatch.setattr(cktool, "rest_client", lambda environment: db)
+    old = "pywrestling:interstate-classic:2026-10-10"
+    ledger.record(old, "development", "LIVE", "Interstate Classic", day="2026-10-10")
+    ledger.mark_misses("pywrestling", set(), "2026-09-07")
+    ledger.mark_misses("pywrestling", set(), "2026-09-14")
+    event = _event(tmp_path)
+    event["movedFrom"] = old
+    file = tmp_path / "events.json"
+    schema.dump(file, "pywrestling", [event])
+    monkeypatch.setattr(sys, "argv", ["push", str(file), *argv])
+    return push_cli.main(), db, old
+
+
+def test_a_move_whose_create_fails_is_not_removed_as_missing(tmp_path, monkeypatch):
+    status, db, old = _move_run(tmp_path, monkeypatch, _refuse)
+    assert status == 1
+    assert "LIVE" in db.records
+    assert ledger.get(old, "development")["recordName"] == "LIVE"
+
+
+def test_a_move_that_works_is_not_counted_as_a_removal_too(tmp_path, monkeypatch, capsys):
+    def create(db, name):
+        db.records[name] = "Interstate Classic"
+        return name
+
+    status, db, old = _move_run(tmp_path, monkeypatch, create)
+    assert status == 0
+    assert "LIVE" not in db.records and len(db.records) == 1
+    assert ledger.get(old, "development") is None
+    assert "1 moved" in capsys.readouterr().out
+
+
+def test_an_old_record_that_could_not_be_deleted_fails_the_run(tmp_path, monkeypatch, capsys):
+    import push as push_cli
+
+    def create(db, name):
+        db.records[name] = "Interstate Classic"
+        return name
+
+    def no_delete(name):
+        raise ckws.CKWSError("delete failed: THROTTLED")
+
+    db = Database(create)
+    db.delete_record = no_delete
+    _wire(tmp_path, monkeypatch)
+    monkeypatch.setattr(cktool, "rest_client", lambda environment: db)
+    event = _event(tmp_path)
+    ledger.record(event["sourceKey"], "development", "LIVE", event["name"], day="2026-10-17", content_hash="old")
+    file = tmp_path / "events.json"
+    schema.dump(file, "pywrestling", [event])
+    monkeypatch.setattr(sys, "argv", ["push", str(file), "--replace", "--yes"])
+    assert push_cli.main() == 1
+    # The new record is live and tracked; the old one is named in full.
+    assert ledger.get(event["sourceKey"], "development")["recordName"] in db.records
+    assert "old record LIVE was not deleted" in capsys.readouterr().out

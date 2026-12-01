@@ -135,14 +135,20 @@ class Client:
         return records[0]["recordName"]
 
     def change_tag(self, record_name: str) -> str | None:
-        """The record's current version, which a delete has to quote."""
+        """The record's current version, which a delete has to quote.
+
+        None only when CloudKit says there is no such record. Any other
+        answer is an error: read as "gone", it would lose track of a record.
+        """
         answer = self.post("records/lookup", {
             "records": [{"recordName": record_name}],
         })
         record = (answer.get("records") or [{}])[0]
-        if record.get("serverErrorCode"):
+        if record.get("serverErrorCode") == "NOT_FOUND":
             return None
-        return record.get("recordChangeTag")
+        if not record.get("recordChangeTag"):
+            raise CKWSError(f"lookup failed: {json.dumps(answer)[:300]}")
+        return record["recordChangeTag"]
 
     def delete_record(self, record_name: str) -> None:
         """Delete by name. A record that is already gone is not an error."""

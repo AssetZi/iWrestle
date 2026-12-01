@@ -214,3 +214,16 @@ def test_each_create_names_its_own_record(key):
     client = ckws.Client(key, "K", "iCloud.x", "development", session=Session())
     assert client.create_record("Event", {}, record_name="MINE") == "MINE"
     assert sent == ["MINE"]
+
+
+@pytest.mark.parametrize("answer", [
+    {"records": [{"serverErrorCode": "THROTTLED"}]}, {"records": []}, {},
+])
+def test_only_not_found_means_a_record_is_gone(key, monkeypatch, answer):
+    """Any other answer would make a delete that never happened look done."""
+    client = ckws.Client(key, "K", "iCloud.x", "development", session=object())
+    monkeypatch.setattr(client, "post", lambda operation, payload: answer)
+    with pytest.raises(ckws.CKWSError):
+        client.delete_record("R9")
+    monkeypatch.setattr(client, "post", lambda *a: {"records": [{"serverErrorCode": "NOT_FOUND"}]})
+    assert client.change_tag("R9") is None
