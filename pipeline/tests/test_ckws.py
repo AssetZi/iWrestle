@@ -227,3 +227,20 @@ def test_only_not_found_means_a_record_is_gone(key, monkeypatch, answer):
         client.delete_record("R9")
     monkeypatch.setattr(client, "post", lambda *a: {"records": [{"serverErrorCode": "NOT_FOUND"}]})
     assert client.change_tag("R9") is None
+
+
+def test_a_delete_cloudkit_does_not_confirm_is_an_error(key, monkeypatch):
+    client = ckws.Client(key, "K", "iCloud.x", "development", session=object())
+    answers = {"records/lookup": {"records": [{"recordChangeTag": "t"}]}, "records/modify": {}}
+    monkeypatch.setattr(client, "post", lambda operation, payload: answers[operation])
+    with pytest.raises(ckws.CKWSError):
+        client.delete_record("R9")
+
+
+def test_an_unresolved_create_names_its_record(tmp_path, capsys):
+    from iwpipe import cktool
+
+    client = _create_client(False, lookup_fails=True)
+    with pytest.raises(ckws.CKWSError):
+        cktool.create_record(client, CREATE_FIELDS, tmp_path / "a", tmp_path / "b")
+    assert client.asked[0] in capsys.readouterr().out

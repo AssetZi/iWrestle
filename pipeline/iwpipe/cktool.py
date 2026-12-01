@@ -154,7 +154,7 @@ def create_record(
         try:
             committed = client.change_tag(record_name) is not None
         except (ckws.CKWSError, requests.RequestException) as lookup_error:
-            print(f"    could not check whether the record was created: {str(lookup_error)[:80]}")
+            print(f"    could not check whether {record_name} was created: {str(lookup_error)[:80]}")
             committed = False
         if committed:
             print(f"    create errored but the record exists; keeping {record_name[:8]}")

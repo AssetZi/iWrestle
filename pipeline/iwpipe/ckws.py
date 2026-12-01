@@ -160,7 +160,7 @@ class Client:
             "record": {"recordName": record_name, "recordChangeTag": tag},
         }]})
         records = answer.get("records") or []
-        if records and records[0].get("serverErrorCode") not in (None, "NOT_FOUND"):
+        if not records or records[0].get("serverErrorCode") not in (None, "NOT_FOUND"):
             raise CKWSError(f"delete failed: {json.dumps(answer)[:300]}")
 
     def ping(self) -> int:

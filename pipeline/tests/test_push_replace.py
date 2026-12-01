@@ -404,7 +404,7 @@ def test_a_failed_replace_leaves_the_ledger_alone(tmp_path, monkeypatch):
     assert (after["recordName"], after["contentHash"]) == (before["recordName"], "old")
 
 
-def _move_run(tmp_path, monkeypatch, create, argv=("--replace", "--yes")):
+def _move_run(tmp_path, monkeypatch, create, argv=("--replace", "--yes"), **changes):
     """A moved event whose old key has also been missing for two runs."""
     import push as push_cli
 
@@ -417,6 +417,7 @@ def _move_run(tmp_path, monkeypatch, create, argv=("--replace", "--yes")):
     ledger.mark_misses("pywrestling", set(), "2026-09-14")
     event = _event(tmp_path)
     event["movedFrom"] = old
+    event.update(changes)
     file = tmp_path / "events.json"
     schema.dump(file, "pywrestling", [event])
     monkeypatch.setattr(sys, "argv", ["push", str(file), *argv])
@@ -465,3 +466,25 @@ def test_an_old_record_that_could_not_be_deleted_fails_the_run(tmp_path, monkeyp
     # The new record is live and tracked; the old one is named in full.
     assert ledger.get(event["sourceKey"], "development")["recordName"] in db.records
     assert "old record LIVE was not deleted" in capsys.readouterr().out
+
+
+def test_a_failed_create_holds_the_missing_listing_removals(tmp_path, monkeypatch, capsys):
+    """Collect drops `movedFrom` once the move has reached development, so in
+    production the two halves of a move look like a new event and a missing one."""
+    status, db, old = _move_run(tmp_path, monkeypatch, _refuse, movedFrom=None)
+    assert status == 1
+    assert "LIVE" in db.records and ledger.get(old, "development")
+    assert "1 removals held" in capsys.readouterr().out
+
+
+def test_a_moved_event_that_is_not_queued_still_protects_its_old_record(tmp_path, monkeypatch):
+    for argv, changes in ((("--replace", "--yes", "--key", "other"), {}), (("--replace", "--yes"), {"address": ""})):
+        _, db, old = _move_run(tmp_path, monkeypatch, _refuse, argv, **changes)
+        assert "LIVE" in db.records and ledger.get(old, "development"), argv
+
+
+def test_a_moved_event_now_set_aside_does_not_protect_its_old_record(tmp_path, monkeypatch):
+    status, db, old = _move_run(tmp_path, monkeypatch, _refuse,
+                                review={"status": schema.STATUS_SKIP, "notes": ["dual meet"]})
+    assert status == 0
+    assert "LIVE" not in db.records and ledger.get(old, "development") is None

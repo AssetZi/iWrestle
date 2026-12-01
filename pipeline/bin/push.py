@@ -236,6 +236,10 @@ def _run(args, environment, client) -> int:
     # A moved or renamed event's old key is missing from the source too. Its
     # record comes down with the move, once the new one exists, and not before.
     moving = {e["_replace"] for e in queue if e.get("_replace")}
+    # The same for a move this run does not push (--key, or it fails validate).
+    for event in payload["events"]:
+        if event.get("movedFrom") and event["review"]["status"] == schema.STATUS_APPROVED:
+            moving.add((ledger.get(event["movedFrom"], environment) or {}).get("recordName"))
     removals = [r for r in removals if r["recordName"] not in moving]
     # Anything this file approves again is no longer on its way out, whether
     # or not its content changed.
@@ -336,6 +340,15 @@ def _run(args, environment, client) -> int:
         pushed += 1
         print(f"  {GREEN}{'moved' if forget else 'replaced' if replacing_record else 'created'}{RESET} {record_name}")
 
+    # A missing listing can be one half of a move whose other half has just
+    # failed to go up, and nothing in the file says so once the move has
+    # reached development. Missing is the only reason that waits: the rest
+    # name the event itself.
+    if failed and not network_down:
+        held = [r for r in removals if not r.get("reason")]
+        if held:
+            print(f"{RED}{len(held)} removals held{RESET}: listings gone from the source stay until a run with no failed push")
+            removals = [r for r in removals if r.get("reason")]
     failed += len(stranded)
     removed = 0
     for entry in ([] if network_down else removals):
