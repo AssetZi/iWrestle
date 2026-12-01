@@ -143,7 +143,8 @@ extension Event {
 
     private static func webURL(_ string: String?) -> URL? {
         guard let url = string.flatMap(URL.web),
-              let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme)
+              let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme),
+              url.user == nil, url.host()?.contains(".") == true  // "TBD", "coach@club.com"
         else { return nil }
         return url
     }

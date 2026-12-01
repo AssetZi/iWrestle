@@ -73,6 +73,7 @@ def test_the_source_page_is_written_as_the_event_page():
     """The app links it when there is nowhere to register."""
     page = "https://www.flowrestling.org/nextgen/events/1/information"
     assert cktool.build_fields(dict(EVENT, sourceUrl=page))["eventPage"] == {"type": "stringType", "value": page}
-    for value in ("", None, "javascript:alert(1)", "event-1-17.html"):
+    for value in ("", None, "javascript:alert(1)", "event-1-17.html",
+                  "https://www.trackwrestling.com/tw/seasons/VerifyPassword.jsp?tournamentId=1"):
         assert "eventPage" not in cktool.build_fields(dict(EVENT, sourceUrl=value)), value
     assert "eventPage" not in cktool.build_fields(EVENT)

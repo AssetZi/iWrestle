@@ -94,7 +94,8 @@ def build_fields(event: dict[str, Any]) -> dict[str, Any]:
             "type": "stringType", "value": event["registration"],
         }
     page = event.get("sourceUrl") or ""
-    if page.startswith(("http://", "https://")):
+    # Trackwrestling's gateway page only opens inside a session.
+    if page.startswith(("http://", "https://")) and "VerifyPassword" not in page:
         fields["eventPage"] = {"type": "stringType", "value": page}
     return fields
 

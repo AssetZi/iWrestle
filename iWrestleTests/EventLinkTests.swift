@@ -44,6 +44,12 @@ final class EventLinkTests: XCTestCase {
         XCTAssertNil(try event(registration: "", eventPage: " ").primaryLink)
     }
 
+    func testTextThatIsNotALinkIsIgnored() throws {
+        for text in ["TBD", "coach@club.com", "see flyer"] {
+            XCTAssertNil(try event(registration: text).primaryLink, text)
+        }
+    }
+
     /// Organizers type links with stray spaces and no scheme.
     func testATypedLinkIsTrimmedAndGivenAScheme() throws {
         XCTAssertEqual(try event(registration: " example.com/signup \n").primaryLink,
