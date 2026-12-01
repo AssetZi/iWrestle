@@ -488,3 +488,43 @@ def test_a_moved_event_now_set_aside_does_not_protect_its_old_record(tmp_path, m
                                 review={"status": schema.STATUS_SKIP, "notes": ["dual meet"]})
     assert status == 0
     assert "LIVE" not in db.records and ledger.get(old, "development") is None
+
+
+def test_an_incomplete_moved_event_still_protects_its_old_record(tmp_path, monkeypatch):
+    """approve-all leaves one that fails validate pending."""
+    _, db, old = _move_run(tmp_path, monkeypatch, _refuse, address="", location=None,
+                           review={"status": schema.STATUS_PENDING, "notes": []})
+    assert "LIVE" in db.records and ledger.get(old, "development")
+
+
+def test_a_push_of_one_key_removes_no_missing_listing(tmp_path, monkeypatch):
+    _, db, old = _move_run(tmp_path, monkeypatch, _refuse, ("--replace", "--yes", "--key", "other"), movedFrom=None)
+    assert "LIVE" in db.records and ledger.get(old, "development")
+
+
+def test_a_move_already_live_under_its_new_key_lets_the_old_record_go(tmp_path, monkeypatch):
+    import push as push_cli
+
+    def create(db, name):
+        db.records[name] = "Interstate Classic"
+        return name
+
+    _, db, old = _move_run(tmp_path, monkeypatch, create, argv=("--yes",))   # no --replace: old one stays
+    ledger.record(old, "development", "LIVE", "Interstate Classic", day="2026-10-10")
+    db.records["LIVE"] = "Interstate Classic"
+    ledger.mark_misses("pywrestling", {"pywrestling:interstate-classic:2026-10-17"}, "2026-09-07")
+    ledger.mark_misses("pywrestling", {"pywrestling:interstate-classic:2026-10-17"}, "2026-09-14")
+    monkeypatch.setattr(sys, "argv", ["push", str(tmp_path / "events.json"), "--replace", "--yes"])
+    assert push_cli.main() == 0
+    assert "LIVE" not in db.records and len(db.records) == 1
+
+
+@pytest.mark.parametrize("line", [
+    "3 removals held: listings gone from the source stay until a run with no failed push",
+    "    old record ABC was not deleted: delete failed",
+    "    could not check whether ABC was created: 503",
+])
+def test_the_summary_shows_what_was_held_or_left_behind(line):
+    import summary
+
+    assert summary.summarize("== pywrestling\n" + line + "\n")[1]

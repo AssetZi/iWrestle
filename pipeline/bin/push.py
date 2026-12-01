@@ -224,7 +224,8 @@ def _run(args, environment, client) -> int:
         queue.append(event)
 
     # Listings absent from the source for MISS_LIMIT runs are cancelled.
-    removals = ledger.due_for_removal(source, environment) if args.replace else []
+    # A push of one key cannot tell a missing listing from half of a move.
+    removals = ledger.due_for_removal(source, environment) if args.replace and not args.key else []
     # And a pushed event that this file now sets aside for good (excluded by
     # hand, reclassified as college or adult, or renamed "Delete" by its
     # organizer) comes down as well.
@@ -238,7 +239,8 @@ def _run(args, environment, client) -> int:
     moving = {e["_replace"] for e in queue if e.get("_replace")}
     # The same for a move this run does not push (--key, or it fails validate).
     for event in payload["events"]:
-        if event.get("movedFrom") and event["review"]["status"] == schema.STATUS_APPROVED:
+        if (event.get("movedFrom") and event["review"]["status"] != schema.STATUS_SKIP
+                and not ledger.get(event["sourceKey"], environment)):
             moving.add((ledger.get(event["movedFrom"], environment) or {}).get("recordName"))
     removals = [r for r in removals if r["recordName"] not in moving]
     # Anything this file approves again is no longer on its way out, whether
