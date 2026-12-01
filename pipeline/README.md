@@ -263,6 +263,14 @@ pushed before the rule caught it comes down on the next push to that
 environment: unlike a level reclassification, a name cannot flicker, so there
 is no two-run wait.
 
+### Invitationals
+
+An invitational is not listed (`is_invitational` in `iwpipe/level.py`), read off
+the name alone: "invitational" or "invite", shortened ("Inv.") or misspelled
+("Inviational") included, whether or not it has a registration link. It is
+skipped with the note `invitational`, at collect and by `make recheck`, and
+comes down on the next push like a dual.
+
 ### Scale
 
 A national run collects several hundred events. The first one is slow

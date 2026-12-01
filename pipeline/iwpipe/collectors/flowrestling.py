@@ -389,7 +389,7 @@ def collect(
             seen.add(identity)
             if not fixture:
                 core = CORE_ID.search(item.get("url") or "")
-                if level.is_dual(event["name"]) or level.is_placeholder(event["name"]):
+                if any(rule(event["name"]) for rule in (level.is_dual, level.is_invitational, level.is_placeholder)):
                     # Set aside on the name alone, so the contact and street
                     # address would never be shown: half the national
                     # listing is duals, and this is half the detail traffic.

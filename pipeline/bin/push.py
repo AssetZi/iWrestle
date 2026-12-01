@@ -94,15 +94,15 @@ def push_one(event, environment, client, *, dry_run, replace_record=None):
     return name, content_hash
 
 
-RETIRE_NOTES = ("excluded:", "college-level event", "adult-level event", "cancelled or placeholder listing", "dual meet")
+RETIRE_NOTES = ("excluded:", "college-level event", "adult-level event", "cancelled or placeholder listing", "dual meet", "invitational")
 
 
 def retired(events, environment, already, *, record=True):
     """Ledger entries for pushed events this file now sets aside for good.
 
     A reclassification has to hold for RETIRE_LIMIT runs running before
-    the record comes down; an exclusion is a person's call and a dual meet
-    is read off the name, so both count at once. With record=False (dry
+    the record comes down; an exclusion is a person's call, and a dual meet
+    or an invitational is read off the name, so those count at once. With record=False (dry
     run) nothing is counted, only reported.
     """
     found = []

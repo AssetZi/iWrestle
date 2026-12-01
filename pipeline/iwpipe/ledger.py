@@ -276,13 +276,14 @@ def due_for_removal(source: str, environment: str) -> list[dict[str, Any]]:
 
 
 # --- Pushed events a later run sets aside for good ------------------------------
-# Reclassified as college or adult, read as a dual meet, or excluded by hand.
+# Reclassified as college or adult, read as a dual meet or an invitational, or
+# excluded by hand.
 # A level classification can be a fluke (the detail text that carried the
 # youth marker failed to load), so like a miss it has to happen twice running.
-# An exclusion is a person's decision, and a dual meet is read off the name
-# alone, which cannot flicker: both take effect at once.
+# An exclusion is a person's decision, and a dual meet or an invitational is
+# read off the name alone, which cannot flicker: those take effect at once.
 RETIRE_LIMIT = 2
-AT_ONCE = ("excluded:", "dual meet")
+AT_ONCE = ("excluded:", "dual meet", "invitational")
 
 
 def mark_retiring(source_key: str, environment: str, reason: str) -> int:

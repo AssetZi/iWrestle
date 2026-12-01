@@ -220,6 +220,12 @@ def test_a_pushed_event_reclassified_as_college_is_retired_after_two_runs(tmp_pa
     assert [f["recordName"] for f in found] == ["REC1"]
     assert found[0]["reason"] == "dual meet"
 
+    # So is an invitational.
+    ledger.clear_retiring({event["sourceKey"]}, "development")
+    event["review"]["notes"] = ["invitational"]
+    assert [f["reason"] for f in push_cli.retired([event], "development", set(), record=False)] == ["invitational"]
+    assert [f["recordName"] for f in push_cli.retired([event], "development", set())] == ["REC1"]
+
 
 def test_a_second_push_is_refused_while_one_runs(tmp_path, monkeypatch):
     import push as push_cli
