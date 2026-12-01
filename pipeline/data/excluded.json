@@ -3059,6 +3059,11 @@
     "name": "A-Town Takedown Tourney Testing",
     "reason": "test listing"
   },
+  "trackwrestling:alex-s-test-tournament:2026-12-08": {
+    "at": "2026-12-01T18:39:27+00:00",
+    "name": "alex`s test tournament",
+    "reason": "test listing, not a real event"
+  },
   "trackwrestling:auggie-invite:2026-11-21": {
     "at": "2026-10-05T16:03:52+00:00",
     "name": "Auggie Invite",

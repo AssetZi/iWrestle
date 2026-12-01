@@ -64409,19 +64409,6 @@
     "recordName": "2457AA7B-C710-41E4-907C-544290D19768",
     "sourceKey": "pywrestling:wolves-den-rumble-open:2027-01-02"
   },
-  "development:trackwrestling:alex-s-test-tournament:2026-12-08": {
-    "contentHash": "be472641ec4eb645",
-    "date": "2026-12-08",
-    "environment": "development",
-    "location": {
-      "latitude": 38.4940237,
-      "longitude": -77.9850818
-    },
-    "name": "alex`s test tournament",
-    "pushedAt": "2026-11-25T13:42:14+00:00",
-    "recordName": "FD67059D-CCC0-401F-AA7C-FABBA7D0B000",
-    "sourceKey": "trackwrestling:alex-s-test-tournament:2026-12-08"
-  },
   "development:trackwrestling:awc-girls-hs-gladiator-duals:2026-10-04": {
     "contentHash": "cb4f5c0d1dac08ea",
     "date": "2026-10-04",
@@ -128499,19 +128486,6 @@
     "pushedAt": "2026-11-30T13:11:09+00:00",
     "recordName": "D055A6B9-B028-4BF6-94B2-D24BBED25E2B",
     "sourceKey": "pywrestling:wolves-den-rumble-open:2027-01-02"
-  },
-  "production:trackwrestling:alex-s-test-tournament:2026-12-08": {
-    "contentHash": "be472641ec4eb645",
-    "date": "2026-12-08",
-    "environment": "production",
-    "location": {
-      "latitude": 38.4940237,
-      "longitude": -77.9850818
-    },
-    "name": "alex`s test tournament",
-    "pushedAt": "2026-11-30T09:39:50+00:00",
-    "recordName": "51F583AC-A42C-4225-8EF3-A28CC5FC87EC",
-    "sourceKey": "trackwrestling:alex-s-test-tournament:2026-12-08"
   },
   "production:trackwrestling:awc-girls-hs-gladiator-duals:2026-10-04": {
     "contentHash": "cb4f5c0d1dac08ea",
