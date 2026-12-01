@@ -87,6 +87,8 @@ def push_one(event, environment, client, *, dry_run, replace_record=None):
     name = cktool.create_record(client, fields, logo, flyer)
 
     if replace_record:
+        if name == replace_record:
+            raise ckws.CKWSError(f"the new record is the one it replaces ({name}); not deleted")
         try:
             client.delete_record(replace_record)
         except (ckws.CKWSError, requests.RequestException) as error:

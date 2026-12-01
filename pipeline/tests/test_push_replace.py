@@ -38,13 +38,13 @@ class FakeClient:
     def upload_asset(self, record_type, field, path):
         return {"receipt": field}
 
-    def create_record(self, record_type, fields):
+    def create_record(self, record_type, fields, record_name=None):
         self.calls.append(("create",))
         if self.fail_create:
             raise ckws.CKWSError("records/modify failed (503)")
-        return f"REC{len(self.calls)}"
+        return record_name
 
-    def find_record(self, record_type, name, day):
+    def change_tag(self, name):
         return None
 
     def delete_record(self, name):
@@ -262,7 +262,7 @@ def test_a_dead_connection_stops_the_push_instead_of_failing_every_event(tmp_pat
 
     client = _wire(tmp_path, monkeypatch)
 
-    def unreachable(record_type, fields):
+    def unreachable(record_type, fields, record_name=None):
         client.calls.append(("create",))
         raise requests.ConnectionError("HTTPSConnectionPool(host='api.apple-cloudkit.com', port=443): Failed to resolve")
 
@@ -290,7 +290,7 @@ def test_one_failed_request_among_good_ones_does_not_stop_the_push(tmp_path, mon
     client = _wire(tmp_path, monkeypatch)
     real = client.create_record
 
-    def flaky(record_type, fields):
+    def flaky(record_type, fields, record_name=None):
         if len(client.calls) % 2 == 0:
             client.calls.append(("create",))
             raise requests.ConnectionError("reset")
@@ -319,3 +319,86 @@ def test_a_pushed_listing_renamed_delete_is_retired_after_two_runs(tmp_path, mon
     assert client.calls == []
     push_cli.main()
     assert client.calls == [("delete", "OLD")]
+
+
+class Database:
+    """The REST calls push makes, on a dict. `create` decides what a create does."""
+
+    def __init__(self, create):
+        self.records = {"LIVE": "Interstate Classic"}
+        self.create = create
+
+    def upload_asset(self, record_type, field, path):
+        return {"receipt": field}
+
+    def create_record(self, record_type, fields, record_name=None):
+        return self.create(self, record_name)
+
+    def change_tag(self, name):
+        return "tag" if name in self.records else None
+
+    def delete_record(self, name):
+        self.records.pop(name, None)
+
+
+def _refuse(db, name):
+    raise ckws.CKWSError('create failed: {"serverErrorCode": "BAD_REQUEST", "reason": "Unknown field eventPage"}')
+
+
+def _throttle(db, name):
+    raise ckws.CKWSError("records/modify failed (503): throttled")
+
+
+@pytest.mark.parametrize("create", [_refuse, _throttle])
+def test_a_create_that_fails_during_a_replace_keeps_the_live_record(tmp_path, monkeypatch, create):
+    """The live record has the same name and day. It was taken for the new one,
+    deleted as the old one, and recorded as pushed."""
+    import push as push_cli
+
+    db = Database(create)
+    monkeypatch.setattr("iwpipe.assets.ASSET_DIR", tmp_path / "assets")
+    with pytest.raises(ckws.CKWSError):
+        push_cli.push_one(_event(tmp_path), "development", db, dry_run=False, replace_record="LIVE")
+    assert db.records == {"LIVE": "Interstate Classic"}
+
+
+def test_a_replace_that_errors_after_commit_keeps_the_new_record(tmp_path, monkeypatch):
+    import push as push_cli
+
+    def commit_then_fail(db, name):
+        db.records[name or "NEW"] = "Interstate Classic"
+        raise ckws.CKWSError("records/modify failed (504): gateway timeout")
+
+    db = Database(commit_then_fail)
+    monkeypatch.setattr("iwpipe.assets.ASSET_DIR", tmp_path / "assets")
+    name, _ = push_cli.push_one(_event(tmp_path), "development", db, dry_run=False, replace_record="LIVE")
+    assert name != "LIVE"
+    assert list(db.records) == [name]
+
+
+def test_the_old_record_is_never_deleted_when_it_is_the_new_one(tmp_path, monkeypatch):
+    import push as push_cli
+
+    db = Database(lambda db, name: "LIVE")
+    monkeypatch.setattr("iwpipe.assets.ASSET_DIR", tmp_path / "assets")
+    with pytest.raises(ckws.CKWSError, match="LIVE"):
+        push_cli.push_one(_event(tmp_path), "development", db, dry_run=False, replace_record="LIVE")
+    assert "LIVE" in db.records
+
+
+def test_a_failed_replace_leaves_the_ledger_alone(tmp_path, monkeypatch):
+    import push as push_cli
+
+    db = Database(_refuse)
+    _wire(tmp_path, monkeypatch)
+    monkeypatch.setattr(cktool, "rest_client", lambda environment: db)
+    event = _event(tmp_path)
+    ledger.record(event["sourceKey"], "development", "LIVE", event["name"], day="2026-10-17", content_hash="old")
+    before = ledger.get(event["sourceKey"], "development")
+    file = tmp_path / "events.json"
+    schema.dump(file, "pywrestling", [event])
+    monkeypatch.setattr(sys, "argv", ["push", str(file), "--replace", "--yes"])
+    assert push_cli.main() == 1
+    assert db.records == {"LIVE": "Interstate Classic"}
+    after = ledger.get(event["sourceKey"], "development")
+    assert (after["recordName"], after["contentHash"]) == (before["recordName"], "old")
