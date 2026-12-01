@@ -110,9 +110,11 @@ def retired(events, environment, already, *, record=True):
         if event["review"]["status"] != schema.STATUS_SKIP or event["sourceKey"] in already:
             continue
         notes = event["review"].get("notes", [])
-        reason = next((n for n in notes if n.startswith(RETIRE_NOTES)), None)
-        if not reason:
+        reasons = [n for n in notes if n.startswith(RETIRE_NOTES)]
+        if not reasons:
             continue
+        # One that counts at once wins over one that waits a second run.
+        reason = next((n for n in reasons if n.startswith(ledger.AT_ONCE)), reasons[0])
         entry = ledger.get(event["sourceKey"], environment)
         if not entry:
             continue

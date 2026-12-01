@@ -63,8 +63,8 @@ DUAL = re.compile(r"@|\bvs\.?\b", re.I)
 
 # Brock keeps every invitational out (2026-12-01), read off the name like a
 # dual. Organizers shorten it ("Findlay Inv.", "Harney Invit.") and misspell
-# it ("Inviational", "Invitaional"); "Invitation to Wrestle" is not one.
-INVITATIONAL = re.compile(r"\b(invi\w*ionals?|invites?|invit|inv)\b", re.I)
+# it ("Inviational", "Invational", "Incivte"); "Invitation to Wrestle" is not one.
+INVITATIONAL = re.compile(r"\b(inv\w*t\w*onals?|invites?|invit|inv|incivte)\b", re.I)
 
 
 def is_placeholder(name: str) -> bool:

@@ -227,6 +227,20 @@ def test_a_pushed_event_reclassified_as_college_is_retired_after_two_runs(tmp_pa
     assert [f["recordName"] for f in push_cli.retired([event], "development", set())] == ["REC1"]
 
 
+def test_a_reason_that_counts_at_once_wins_over_one_that_waits(tmp_path, monkeypatch):
+    import push as push_cli
+
+    monkeypatch.setattr(ledger, "LEDGER_PATH", tmp_path / "pushed.json")
+    event = _event(tmp_path)
+    event["review"]["status"] = schema.STATUS_SKIP
+    for first in ("college-level event", "cancelled or placeholder listing"):
+        for last in ("invitational", "dual meet", "excluded: college open"):
+            ledger.record("pywrestling:interstate-classic:2026-10-17", "development", "REC1", "Interstate Classic")
+            ledger.clear_retiring({event["sourceKey"]}, "development")
+            event["review"]["notes"] = [first, last]
+            assert [f["reason"] for f in push_cli.retired([event], "development", set())] == [last]
+
+
 def test_a_second_push_is_refused_while_one_runs(tmp_path, monkeypatch):
     import push as push_cli
 

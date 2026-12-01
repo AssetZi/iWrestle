@@ -10,7 +10,7 @@ Lifecycle of one entry, and the function that drives each edge:
              ──gone──▶ mark_misses  missCount+1 ──(MISS_LIMIT)──▶ due_for_removal ──▶ push deletes
              ──moved─▶ find_moved: new key created, old record deleted (push)
              ──renamed▶ find_renamed: the same, for a name that changed in place
-    push     ──college/adult/excluded──▶ mark_retiring retireCount+1 ──(RETIRE_LIMIT)──▶ push deletes
+    push     ──college/adult/dual/invitational/excluded──▶ mark_retiring retireCount+1 ──(RETIRE_LIMIT)──▶ push deletes
 
 Every write goes through `lock()`: two pushes sharing this file would
 otherwise overwrite each other's entries and the next run would create

@@ -7,8 +7,8 @@ Collect sets an event aside as a possible duplicate when its look-alike is
 in the ledger. Once a person (or the triage rules) has excluded one of the
 pair, the other is free to go out, but only a new collect used to notice.
 This redoes just that step: exclusions, corrected names, where each event
-already is, and look-alikes. It also sets aside dual meets, a rule that reads
-only the name. Listings, assets and miss counts are untouched.
+already is, and look-alikes. It also sets aside dual meets and invitationals,
+rules that read only the name. Listings, assets and miss counts are untouched.
 """
 from __future__ import annotations
 

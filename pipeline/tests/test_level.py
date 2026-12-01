@@ -103,8 +103,9 @@ def test_invitationals():
     for name in ("Hurst Invitational", "Falcon JV Invite", "Area Invitationals", "Holiday Invites",
                  "2026 Findlay Inv. Girls JH", "SA Rough Rider Boys Inv", "Duane Harney Invit. Beg/Int Only",
                  "Larry Owings Boys Inviational", "Cobb County Women`s Invitaional",
-                 "2026 Kevin Curtis Invitiational [MA]"):
+                 "2026 Kevin Curtis Invitiational [MA]", "Lafayette Lion Pride Invational",
+                 "Saints Takedown Kings Invitatonal", "Kingfisher High School Pool Incivte"):
         assert is_invitational(name), name
-    for name in ("Invitation to Wrestle Open", "Tobin Duals", "Invicta Open", "Invincible Classic",
+    for name in ("Invitation to Wrestle Open", "Tobin Duals", "Invicta Open", "Invincible Classic", "National Investors Cup",
                  "Irvine Novice", "", None):
         assert not is_invitational(name), name
