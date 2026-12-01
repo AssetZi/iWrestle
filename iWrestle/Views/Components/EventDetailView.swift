@@ -52,10 +52,17 @@ struct EventDetailView: View {
                     ChipFlow(spacing: 6) {
                         ForEach(event.ageGroups, id: \.self) { AgePill(text: $0) }
                     }
-                    if let registration = event.registration, let url = URL(string: registration) {
+                    switch event.primaryLink {
+                    case .register(let url):
                         PrimaryGoldButton(title: "Register for this event", icon: .arrowUpRight) {
                             openURL(url)
                         }
+                    case .eventPage(let url):
+                        SecondaryButton(title: "View event page", icon: .arrowUpRight, fillsWidth: true) {
+                            openURL(url)
+                        }
+                    case nil:
+                        EmptyView()
                     }
                     flyerCard
                     whenAndWhere
