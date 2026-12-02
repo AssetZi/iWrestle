@@ -81,7 +81,7 @@ The pipeline now stops cleanly instead of failing every event: push gives up aft
 
 Applied by triage.py, to flagged events only (rules given 2026-09-22 and 2026-10-05):
 
-1. An invitational is removed.
+1. An invitational is removed. Collect already skips them by name (see below); this catches a flagged one.
 2. A college event is removed. A college open is college even when its name does not say so (Brock removed the Appalachian State Open by hand on 2026-10-12).
 3. Two look-alike listings on the same date: keep the one with the most information (real contact email, phone, flyer, registration link, map location, divisions), remove the other. A tie goes to the approved one, then the one already pushed, then pywrestling for its flyer. A pair listed in `data/distinct.json` is two events and both stay.
 4. Two listings on different dates: keep both.
@@ -94,10 +94,11 @@ What the pipeline settles before triage sees it:
 
 - A listing named "Delete", "... - Delete", "Hold - Please Set Invisible" or "... Test" is a placeholder: skipped at collect, and taken down after two runs if it was already pushed.
 - A dual meet is not listed (Brock, 2026-10-26; rule widened 2026-11-02): any name with an "@" or a "vs" in it ("Alta @ Bountiful", "Air Force vs Army", "@ West Iredell", "IGHSAU 1A Reg. 1 @") is skipped at collect (and by `make recheck`) as "dual meet", and taken down on the next push to each environment it was pushed to, with no two-run wait. A dual tournament ("Tobin Duals") has neither and stays. Triage may still print duals as same-date duplicates; they are on their way out either way.
+- An invitational is not listed (Brock, 2026-12-01): "invitational" or "invite" in the name, shortened ("Inv.") or misspelled ("Inviational") included, registration link or not. It is skipped at collect (and by `make recheck`) as "invitational", and taken down on the next push to each environment, with no two-run wait. Nothing is dropped as a duplicate of one.
 - A listing renamed in place (same day, same gym, nearly the same name) is pushed as a move, noted `renamed from <old name>`. It counts under "moved", not as a removal plus a new event.
 - A listing gone from its source for two runs on different days is removed.
 
-Anything the rules cannot settle (a flyer for another event, a low-confidence AI read) is listed under "remains for Brock". The approved Flo invitationals that were never flagged are outside these rules until Brock says otherwise; `triage.py report` prints their count.
+Anything the rules cannot settle (a flyer for another event, a low-confidence AI read) is listed under "remains for Brock".
 
 ## Doing one thing by hand (with Brock)
 

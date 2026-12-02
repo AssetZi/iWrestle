@@ -85,6 +85,15 @@ def flag_dual(event) -> None:
         event["review"]["status"] = schema.STATUS_SKIP
 
 
+def flag_invitational(event) -> bool:
+    """An invitational is not listed. Returns True when the event is one."""
+    if not level.is_invitational(event.get("name", "")):
+        return False
+    schema.note(event, "invitational")
+    event["review"]["status"] = schema.STATUS_SKIP
+    return True
+
+
 def flag_placeholders(event) -> bool:
     """Cancelled listings are not events; a "TBA" venue is real but unfinished.
     Returns True when there is nothing worth geocoding."""
@@ -142,6 +151,8 @@ def normalize(event, session, *, source, today, skip_geocode=False):
     classify_type_and_date(event, today)
     classify_divisions_and_level(event)
     flag_dual(event)
+    if flag_invitational(event):
+        skip_geocode = True
     if flag_placeholders(event):
         skip_geocode = True
     default_contact(event)

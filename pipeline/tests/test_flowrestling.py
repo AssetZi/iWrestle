@@ -56,7 +56,7 @@ def test_flo_branded_placeholder_is_not_used_as_a_logo(events):
 
 
 def test_details_are_not_fetched_for_names_set_aside(monkeypatch, tmp_path):
-    """A dual meet or a placeholder never reaches the directory, so its
+    """A dual meet, an invitational or a placeholder never reaches the directory, so its
     event-hub record is not worth a request: half the national listing is duals."""
     from datetime import datetime, timedelta, timezone
 
@@ -70,6 +70,8 @@ def test_details_are_not_fetched_for_names_set_aside(monkeypatch, tmp_path):
          "url": "https://www.flowrestling.org/nextgen/events/333/information"},
         {"id": "4", "name": "Beast of the East", "startTime": soon,
          "url": "https://www.flowrestling.org/nextgen/events/444/information"},
+        {"id": "5", "name": "Falcon JV Invite", "startTime": soon,
+         "url": "https://www.flowrestling.org/nextgen/events/555/information"},
     ]
     asked = []
 
@@ -85,7 +87,7 @@ def test_details_are_not_fetched_for_names_set_aside(monkeypatch, tmp_path):
 
     assert asked == ["444"]
     assert events["Beast of the East"]["contact"]["email"] == "beast@example.com"
-    for name in ("Alta @ Bountiful", "Air Force vs Army", "CANCELLED Beast of the East"):
+    for name in ("Alta @ Bountiful", "Air Force vs Army", "CANCELLED Beast of the East", "Falcon JV Invite"):
         assert "event details not fetched, set aside by name" in events[name]["review"]["notes"], name
 
 

@@ -78,6 +78,15 @@ def test_a_dual_meet_is_set_aside_and_stays_set_aside(monkeypatch, tmp_path):
     assert again["review"]["notes"] == ["dual meet"]
 
 
+def test_an_invitational_is_set_aside_and_stays_set_aside(monkeypatch, tmp_path):
+    event = _event(FLO, "Everett Invite", schema.STATUS_APPROVED, [f"possible duplicate of {PYW}"])
+
+    for _ in range(2):
+        event = _run(tmp_path, monkeypatch, [event])[FLO]
+        assert event["review"]["status"] == schema.STATUS_SKIP
+        assert event["review"]["notes"] == ["invitational"]
+
+
 def test_a_college_event_is_not_freed_by_losing_its_duplicate_note(monkeypatch, tmp_path):
     event = _event(PYW, "Bloody Run Open", schema.STATUS_SKIP, ["college-level event", f"possible duplicate of {FLO}"])
 

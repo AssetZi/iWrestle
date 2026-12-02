@@ -159,3 +159,23 @@ def test_a_youth_tournament_in_a_college_gym_is_listed_when_its_divisions_say_yo
     event = collect_cli.normalize(raw(**cat), None, source="pywrestling", today=TODAY, skip_geocode=True)
     assert event["review"]["status"] == schema.STATUS_SKIP
     assert "college-level event" in event["review"]["notes"]
+
+
+def test_duals_and_invitationals_are_set_aside_by_name():
+    for name, note in (("Alta @ Bountiful", "dual meet"), ("Falcon JV Invite", "invitational")):
+        event = collect_cli.normalize(raw(name=name), None, source="pywrestling", today=TODAY, skip_geocode=True)
+        assert event["review"]["status"] == schema.STATUS_SKIP
+        assert note in event["review"]["notes"]
+    # A registration link does not save one, and an ordinary name is not touched.
+    event = collect_cli.normalize(
+        raw(name="Falcon Invitational", registration="https://example.org/r"),
+        None, source="pywrestling", today=TODAY, skip_geocode=True)
+    assert event["review"]["status"] == schema.STATUS_SKIP
+    event = collect_cli.normalize(raw(), None, source="pywrestling", today=TODAY, skip_geocode=True)
+    assert event["review"]["status"] == schema.STATUS_PENDING
+
+
+def test_an_invitational_is_not_geocoded(monkeypatch):
+    """It is never pushed, so its address would only spend lookups."""
+    monkeypatch.setattr(collect_cli, "locate", lambda event, session: (_ for _ in ()).throw(AssertionError))
+    collect_cli.normalize(raw(name="Falcon Invitational"), None, source="pywrestling", today=TODAY)

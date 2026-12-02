@@ -100,15 +100,15 @@ def push_one(event, environment, client, *, dry_run, replace_record=None, strand
     return name, content_hash
 
 
-RETIRE_NOTES = ("excluded:", "college-level event", "adult-level event", "cancelled or placeholder listing", "dual meet")
+RETIRE_NOTES = ("excluded:", "college-level event", "adult-level event", "cancelled or placeholder listing", "dual meet", "invitational")
 
 
 def retired(events, environment, already, *, record=True):
     """Ledger entries for pushed events this file now sets aside for good.
 
     A reclassification has to hold for RETIRE_LIMIT runs running before
-    the record comes down; an exclusion is a person's call and a dual meet
-    is read off the name, so both count at once. With record=False (dry
+    the record comes down; an exclusion is a person's call, and a dual meet
+    or an invitational is read off the name, so those count at once. With record=False (dry
     run) nothing is counted, only reported.
     """
     found = []
@@ -116,9 +116,11 @@ def retired(events, environment, already, *, record=True):
         if event["review"]["status"] != schema.STATUS_SKIP or event["sourceKey"] in already:
             continue
         notes = event["review"].get("notes", [])
-        reason = next((n for n in notes if n.startswith(RETIRE_NOTES)), None)
-        if not reason:
+        reasons = [n for n in notes if n.startswith(RETIRE_NOTES)]
+        if not reasons:
             continue
+        # One that counts at once wins over one that waits a second run.
+        reason = next((n for n in reasons if n.startswith(ledger.AT_ONCE)), reasons[0])
         entry = ledger.get(event["sourceKey"], environment)
         if not entry:
             continue

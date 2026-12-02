@@ -94,3 +94,18 @@ def test_grade_school_events_at_a_college_are_youth():
     # A college open at a college stays college.
     assert classify_level("Heidelberg Open", "Heidelberg University") == "college"
     assert classify_level("OAC Duals", "Heidelberg University") == "college"
+
+
+def test_invitationals():
+    from iwpipe.level import is_invitational
+
+    # Every one, however it is spelled or shortened (Brock, 2026-12-01).
+    for name in ("Hurst Invitational", "Falcon JV Invite", "Area Invitationals", "Holiday Invites",
+                 "2026 Findlay Inv. Girls JH", "SA Rough Rider Boys Inv", "Duane Harney Invit. Beg/Int Only",
+                 "Larry Owings Boys Inviational", "Cobb County Women`s Invitaional",
+                 "2026 Kevin Curtis Invitiational [MA]", "Lafayette Lion Pride Invational",
+                 "Saints Takedown Kings Invitatonal", "Kingfisher High School Pool Incivte"):
+        assert is_invitational(name), name
+    for name in ("Invitation to Wrestle Open", "Tobin Duals", "Invicta Open", "Invincible Classic", "National Investors Cup",
+                 "Irvine Novice", "", None):
+        assert not is_invitational(name), name

@@ -69,9 +69,8 @@ DECISION = (
     "AI: attached flyer is for another event",
 )
 CONTACT_NOTES = ("AI: email", "AI: phone", "AI: contact name", "email from flyer PDF")
-SKIP_REASONS = ("college-level event", "adult-level event", "excluded:", "cancelled or placeholder listing", "dual meet")
+SKIP_REASONS = ("college-level event", "adult-level event", "excluded:", "cancelled or placeholder listing", "dual meet", "invitational")
 
-INVITATIONAL = re.compile(r"\b(invitational|invite)\b", re.I)
 CANCELLED = re.compile(r"\bcancel", re.I)
 KEY = re.compile(r"(?:flowrestling|trackwrestling|pywrestling):[^,\s]+")
 DUAL = re.compile(r"^[^@]+ @ [^@]+$")
@@ -213,7 +212,7 @@ def short(key: str) -> str:
 # --- Rules ---------------------------------------------------------------------
 
 def is_invitational(event: dict) -> bool:
-    return bool(INVITATIONAL.search(event.get("name", "")))
+    return level.is_invitational(event.get("name", ""))
 
 
 def is_college_side(side: str) -> bool:
@@ -376,6 +375,8 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                 other = events.get(other_key)
                 if other is None or other_key in excluded or other_key in plan:
                     continue  # not collected today: it retires on its own
+                if is_invitational(other):
+                    continue  # on its way out: nothing is dropped in its favour
                 pair = tuple(sorted((key, other_key)))
                 if pair in seen:
                     continue
@@ -390,7 +391,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     # One registration form on two listings of one day is one event listed twice.
     by_form: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
     for key, event in events.items():
-        if event.get("registration") and key not in excluded and key not in plan:
+        if event.get("registration") and key not in excluded and key not in plan and not is_invitational(event):
             by_form[(event["registration"], event.get("date", "")[:10])].append(key)
     for keys in by_form.values():
         if len(keys) < 2 or not any(k in candidates for k in keys):
@@ -466,11 +467,6 @@ def cmd_report(events, by_source, args) -> int:
         print(f"  low confidence / wrong flyer ({len(low)}):")
         for line in low:
             print("    " + line)
-    approved_inv = sum(
-        1 for e in events.values()
-        if e["review"]["status"] == "approved" and e["sourceKey"] not in excluded and is_invitational(e) and not flagged(e)
-    )
-    print(f"\napproved invitationals not flagged (kept; Brock has not ruled on these): {approved_inv}")
     return 0
 
 

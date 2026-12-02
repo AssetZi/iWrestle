@@ -61,6 +61,11 @@ TBA_ADDRESS = re.compile(r"\btba\b|\btbd\b", re.I)
 # has neither and stays.
 DUAL = re.compile(r"@|\bvs\.?\b", re.I)
 
+# Brock keeps every invitational out (2026-12-01), read off the name like a
+# dual. Organizers shorten it ("Findlay Inv.", "Harney Invit.") and misspell
+# it ("Inviational", "Invational", "Incivte"); "Invitation to Wrestle" is not one.
+INVITATIONAL = re.compile(r"\b(inv\w*t\w*onals?|invites?|invit|inv|incivte)\b", re.I)
+
 
 def is_placeholder(name: str) -> bool:
     """A listing that is not an event: cancelled, postponed, a bare "NO"/"TBA",
@@ -71,6 +76,11 @@ def is_placeholder(name: str) -> bool:
 def is_dual(name: str) -> bool:
     """One team against another: an "@" or a "vs" anywhere in the name."""
     return bool(DUAL.search(name or ""))
+
+
+def is_invitational(name: str) -> bool:
+    """Named an invitational or an invite, shortened or misspelled included."""
+    return bool(INVITATIONAL.search(name or ""))
 
 
 def venue_is_tba(address: str) -> bool:
