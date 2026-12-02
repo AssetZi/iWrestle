@@ -70,10 +70,12 @@ def prepare(event):
     return fields_path, logo, flyer, content_hash
 
 
-def push_one(event, environment, client, *, dry_run, replace_record=None):
+def push_one(event, environment, client, *, dry_run, replace_record=None, stranded=None):
     """Create one record (deleting the previous one when replacing).
 
-    Returns (record name, content hash).
+    Returns (record name, content hash). An old record that could not be
+    deleted is added to `stranded`: the new one is live and must be recorded,
+    but the run did not do everything it was asked to.
     """
     fields_path, logo, flyer, content_hash = prepare(event)
     if dry_run:
@@ -87,10 +89,14 @@ def push_one(event, environment, client, *, dry_run, replace_record=None):
     name = cktool.create_record(client, fields, logo, flyer)
 
     if replace_record:
+        if name == replace_record:
+            raise ckws.CKWSError(f"the new record is the one it replaces ({name}); not deleted")
         try:
             client.delete_record(replace_record)
         except (ckws.CKWSError, requests.RequestException) as error:
-            print(f"    {YELLOW}old record {replace_record[:8]} not deleted: {str(error).splitlines()[-1][:80]}{RESET}")
+            print(f"    {RED}old record {replace_record} was not deleted{RESET}: {str(error).splitlines()[-1][:80]}")
+            if stranded is not None:
+                stranded.append(replace_record)
     return name, content_hash
 
 
@@ -218,7 +224,8 @@ def _run(args, environment, client) -> int:
         queue.append(event)
 
     # Listings absent from the source for MISS_LIMIT runs are cancelled.
-    removals = ledger.due_for_removal(source, environment) if args.replace else []
+    # A push of one key cannot tell a missing listing from half of a move.
+    removals = ledger.due_for_removal(source, environment) if args.replace and not args.key else []
     # And a pushed event that this file now sets aside for good (excluded by
     # hand, reclassified as college or adult, or renamed "Delete" by its
     # organizer) comes down as well.
@@ -227,6 +234,15 @@ def _run(args, environment, client) -> int:
             payload["events"], environment, {r["sourceKey"] for r in removals},
             record=not args.dry_run,
         )
+    # A moved or renamed event's old key is missing from the source too. Its
+    # record comes down with the move, once the new one exists, and not before.
+    moving = {e["_replace"] for e in queue if e.get("_replace")}
+    # The same for a move this run does not push (--key, or it fails validate).
+    for event in payload["events"]:
+        if (event.get("movedFrom") and event["review"]["status"] != schema.STATUS_SKIP
+                and not ledger.get(event["sourceKey"], environment)):
+            moving.add((ledger.get(event["movedFrom"], environment) or {}).get("recordName"))
+    removals = [r for r in removals if r["recordName"] not in moving]
     # Anything this file approves again is no longer on its way out, whether
     # or not its content changed.
     approved = {e["sourceKey"] for e in payload["events"] if e["review"]["status"] == schema.STATUS_APPROVED}
@@ -283,6 +299,7 @@ def _run(args, environment, client) -> int:
     moved = 0
     unreachable = 0  # failures in a row that never reached CloudKit
     network_down = False
+    stranded: list[str] = []
     for position, event in enumerate(queue):
         replacing_record = event.pop("_replace", None)
         forget = event.pop("_forget", None)
@@ -291,7 +308,7 @@ def _run(args, environment, client) -> int:
         try:
             record_name, content_hash = push_one(
                 event, environment, client, dry_run=args.dry_run,
-                replace_record=replacing_record,
+                replace_record=replacing_record, stranded=stranded,
             )
         except (ckws.CKWSError, requests.RequestException) as error:
             failed += 1
@@ -325,6 +342,16 @@ def _run(args, environment, client) -> int:
         pushed += 1
         print(f"  {GREEN}{'moved' if forget else 'replaced' if replacing_record else 'created'}{RESET} {record_name}")
 
+    # A missing listing can be one half of a move whose other half has just
+    # failed to go up, and nothing in the file says so once the move has
+    # reached development. Missing is the only reason that waits: the rest
+    # name the event itself.
+    if failed and not network_down:
+        held = [r for r in removals if not r.get("reason")]
+        if held:
+            print(f"{RED}{len(held)} removals held{RESET}: listings gone from the source stay until a run with no failed push")
+            removals = [r for r in removals if r.get("reason")]
+    failed += len(stranded)
     removed = 0
     for entry in ([] if network_down else removals):
         why = entry.get("reason") or f"gone from source {entry['missCount']} runs"

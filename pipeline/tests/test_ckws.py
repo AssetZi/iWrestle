@@ -152,26 +152,95 @@ def test_keys_are_chosen_per_environment(monkeypatch):
         cktool.require_client("production")
 
 
-def test_a_create_that_errors_after_commit_is_adopted_not_duplicated(key, monkeypatch):
-    from iwpipe import cktool
-
+def _create_client(commits, lookup_fails=False):
     class Client:
         def __init__(self):
-            self.created = 0
+            self.asked = []
+
         def upload_asset(self, rt, field, path):
             return {"receipt": field}
-        def create_record(self, rt, fields):
-            self.created += 1
-            raise ckws.CKWSError("records/modify failed (504): gateway timeout")
-        def find_record(self, rt, name, day):
-            assert (name, day) == ("Interstate Classic", "2026-10-17")
-            return "EXISTING1"
 
-    client = Client()
-    fields = {"name": {"type": "stringType", "value": "Interstate Classic"},
-              "date": {"type": "timestampType", "value": "2026-10-17T16:00:00Z"},
-              "logo": {"type": "assetType", "value": "LOGO"},
-              "flyer": {"type": "assetType", "value": "FLYER"}}
-    tmp = __import__("pathlib").Path("/tmp")
-    assert cktool.create_record(client, fields, tmp / "a", tmp / "b") == "EXISTING1"
-    assert client.created == 1
+        def create_record(self, rt, fields, record_name=None):
+            self.asked.append(record_name)
+            raise ckws.CKWSError("records/modify failed (504): gateway timeout")
+
+        def change_tag(self, name):
+            if lookup_fails:
+                raise ckws.CKWSError("records/lookup failed (503)")
+            return "tag" if commits and name == self.asked[-1] else None
+
+    return Client()
+
+
+CREATE_FIELDS = {
+    "name": {"type": "stringType", "value": "Interstate Classic"},
+    "date": {"type": "timestampType", "value": "2026-10-17T16:00:00Z"},
+    "logo": {"type": "assetType", "value": "LOGO"},
+    "flyer": {"type": "assetType", "value": "FLYER"},
+}
+
+
+def test_a_create_that_errors_after_commit_is_adopted_not_duplicated(tmp_path):
+    from iwpipe import cktool
+
+    client = _create_client(commits=True)
+    name = cktool.create_record(client, CREATE_FIELDS, tmp_path / "a", tmp_path / "b")
+    assert client.asked == [name]
+
+
+@pytest.mark.parametrize("lookup_fails", [False, True])
+def test_a_create_that_did_not_commit_is_an_error(tmp_path, lookup_fails):
+    from iwpipe import cktool
+
+    with pytest.raises(ckws.CKWSError):
+        cktool.create_record(_create_client(False, lookup_fails), CREATE_FIELDS, tmp_path / "a", tmp_path / "b")
+
+
+def test_each_create_names_its_own_record(key):
+    sent = []
+
+    class Session:
+        def post(self, url, data=None, headers=None, timeout=None):
+            record = json.loads(data)["operations"][0]["record"]
+            sent.append(record["recordName"])
+
+            class Answer:
+                status_code = 200
+                @staticmethod
+                def json():
+                    return {"records": [{"recordName": record["recordName"]}]}
+            return Answer
+
+    client = ckws.Client(key, "K", "iCloud.x", "development", session=Session())
+    assert client.create_record("Event", {}, record_name="MINE") == "MINE"
+    assert sent == ["MINE"]
+
+
+@pytest.mark.parametrize("answer", [
+    {"records": [{"serverErrorCode": "THROTTLED"}]}, {"records": []}, {},
+])
+def test_only_not_found_means_a_record_is_gone(key, monkeypatch, answer):
+    """Any other answer would make a delete that never happened look done."""
+    client = ckws.Client(key, "K", "iCloud.x", "development", session=object())
+    monkeypatch.setattr(client, "post", lambda operation, payload: answer)
+    with pytest.raises(ckws.CKWSError):
+        client.delete_record("R9")
+    monkeypatch.setattr(client, "post", lambda *a: {"records": [{"serverErrorCode": "NOT_FOUND"}]})
+    assert client.change_tag("R9") is None
+
+
+def test_a_delete_cloudkit_does_not_confirm_is_an_error(key, monkeypatch):
+    client = ckws.Client(key, "K", "iCloud.x", "development", session=object())
+    answers = {"records/lookup": {"records": [{"recordChangeTag": "t"}]}, "records/modify": {}}
+    monkeypatch.setattr(client, "post", lambda operation, payload: answers[operation])
+    with pytest.raises(ckws.CKWSError):
+        client.delete_record("R9")
+
+
+def test_an_unresolved_create_names_its_record(tmp_path, capsys):
+    from iwpipe import cktool
+
+    client = _create_client(False, lookup_fails=True)
+    with pytest.raises(ckws.CKWSError):
+        cktool.create_record(client, CREATE_FIELDS, tmp_path / "a", tmp_path / "b")
+    assert client.asked[0] in capsys.readouterr().out

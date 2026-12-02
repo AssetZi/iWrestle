@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -140,22 +141,22 @@ def create_record(
         "LOGO": client.upload_asset(RECORD_TYPE, "logo", logo_path),
         "FLYER": client.upload_asset(RECORD_TYPE, "flyer", flyer_path),
     }
+    # Named here, so that after an error the record can be looked up by a name
+    # nothing else has. Matching on event name and day found the record being
+    # replaced, which push then deleted as the old one.
+    record_name = str(uuid.uuid4()).upper()
     try:
-        return client.create_record(RECORD_TYPE, ckws.to_ckws_fields(fields, uploaded))
+        return client.create_record(RECORD_TYPE, ckws.to_ckws_fields(fields, uploaded), record_name=record_name)
     except (ckws.CKWSError, requests.RequestException) as error:
         # A timeout or 5xx after the server committed the record would be
-        # reported as a failure, and the retry would create a twin. Look
-        # for the record before giving up; the first production push left
-        # 43 such twins behind.
-        name = fields.get("name", {}).get("value", "")
-        day = str(fields.get("date", {}).get("value", ""))[:10]
-        existing = None
-        if name and day:
-            try:
-                existing = client.find_record(RECORD_TYPE, name, day)
-            except (ckws.CKWSError, requests.RequestException) as lookup_error:
-                print(f"    could not check for an existing record: {str(lookup_error)[:80]}")
-        if existing:
-            print(f"    create errored but the record exists; adopting {existing[:8]}")
-            return existing
+        # reported as a failure, and the retry would create a twin; the first
+        # production push left 43 such twins behind.
+        try:
+            committed = client.change_tag(record_name) is not None
+        except (ckws.CKWSError, requests.RequestException) as lookup_error:
+            print(f"    could not check whether {record_name} was created: {str(lookup_error)[:80]}")
+            committed = False
+        if committed:
+            print(f"    create errored but the record exists; keeping {record_name[:8]}")
+            return record_name
         raise ckws.CKWSError(str(error)) from error

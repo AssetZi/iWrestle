@@ -32,6 +32,7 @@ TROUBLE = re.compile(
     r"scrape looks partial|removals wanted, cap is|would be re-pushed|blocked \(HTTP|ANTHROPIC_API_KEY"
     r"|is held by another run|not a terminal|nothing collected|Error\b|^make: \*\*\*|did not answer"
     r"|geocoder unavailable|listings could not be read|are linked but were not read"
+    r"|removals held|old record \S+ was not deleted|could not check whether"
 )
 ACTION = re.compile(r"^  (created|replaced|moved|removed) ")
 
