@@ -1624,6 +1624,11 @@
     "name": "Marietta @ Etowah",
     "reason": "same-date duplicate of flowrestling:marietta-etowah:2026-11-11"
   },
+  "flowrestling:mascoma-holiday-invitational:2026-12-26": {
+    "at": "2026-12-02T12:28:43+00:00",
+    "name": "Mascoma Holiday Invitational",
+    "reason": "invitational"
+  },
   "flowrestling:mascoma-holiday-invitational:2026-12-27": {
     "at": "2026-11-30T11:23:02+00:00",
     "name": "Mascoma Holiday Invitational",
@@ -2273,6 +2278,11 @@
     "at": "2026-10-26T15:44:46+00:00",
     "name": "Seaford @ East Meadow",
     "reason": "same-date duplicate of flowrestling:seaford-east-meadow:2027-01-14"
+  },
+  "flowrestling:seton-hall-prep-memorial-invitational:2027-01-09": {
+    "at": "2026-12-02T12:28:44+00:00",
+    "name": "Seton Hall Prep Memorial Invitational",
+    "reason": "invitational"
   },
   "flowrestling:sewanhaka-east-chaminade:2027-01-27:2uxcP6vjuuFdC9Cb": {
     "at": "2026-10-26T15:35:47+00:00",
