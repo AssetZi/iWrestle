@@ -54,7 +54,7 @@ enum MockEvents {
                  address: "Brookville Area HS, 100 Blue and Silver Blvd, Brookville, PA 15825, United States",
                  lat: 41.1612, lon: -79.0831, ages: ["Youth", "Jr High", "High School"],
                  first: "Dana", last: "Reed", email: "dreed.tigerwrestling@gmail.com", phone: "(814) 555-0177",
-                 registration: nil),
+                 registration: nil, eventPage: "https://example.com/tiger"),
             make("Knights Novice Tournament", type: .tournament, date: day(9),
                  address: "Knights Fieldhouse, 120 Campus Ln, Butler, PA 16001, United States",
                  lat: 40.8612, lon: -79.8953, ages: ["Novice", "Youth"],
@@ -87,14 +87,14 @@ enum MockEvents {
     private static func make(_ name: String, type: EventType, date: Date, address: String,
                              lat: Double, lon: Double, ages: [String],
                              first: String, last: String, email: String, phone: String,
-                             registration: String?) -> Event {
+                             registration: String?, eventPage: String? = nil) -> Event {
         let record = CKRecord(recordType: Event.recordType,
                               recordID: CKRecord.ID(recordName: "mock-\(name.lowercased().replacingOccurrences(of: " ", with: "-"))"))
         let owner = CKRecord.Reference(recordID: CKRecord.ID(recordName: "mock-user"), action: .none)
         let missing = URL(fileURLWithPath: "/dev/null")
         return Event(record: record, userID: owner, eventType: type.rawValue, name: name, date: date,
                      location: CLLocation(latitude: lat, longitude: lon), address: address,
-                     ageGroups: ages, logo: missing, flyer: missing, registration: registration,
+                     ageGroups: ages, logo: missing, flyer: missing, registration: registration, eventPage: eventPage,
                      eventContactFirstName: first, eventContactLastName: last,
                      eventContactEmail: email, eventContactPhone: phone)
     }

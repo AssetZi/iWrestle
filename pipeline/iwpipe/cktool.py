@@ -51,6 +51,8 @@ def build_fields(event: dict[str, Any]) -> dict[str, Any]:
 
     Keys match Event.Field in iWrestle/Models/Event.swift. `registration` is
     omitted when empty, exactly as CloudKitEventCRUD.createEvent does.
+    `eventPage` is the one field only the pipeline writes: the listing's page
+    on its source, which the app links when there is nowhere to register.
     """
     location = event["location"]
     contact = event["contact"]
@@ -92,6 +94,10 @@ def build_fields(event: dict[str, Any]) -> dict[str, Any]:
         fields["registration"] = {
             "type": "stringType", "value": event["registration"],
         }
+    page = event.get("sourceUrl") or ""
+    # Trackwrestling's gateway page only opens inside a session.
+    if page.startswith(("http://", "https://")) and "VerifyPassword" not in page:
+        fields["eventPage"] = {"type": "stringType", "value": page}
     return fields
 
 

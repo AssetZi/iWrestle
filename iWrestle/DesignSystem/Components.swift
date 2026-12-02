@@ -323,13 +323,21 @@ struct PrimaryGoldButton: View {
 /// Slate-900 secondary button ("Done").
 struct SecondaryButton: View {
     let title: String
+    var icon: Lucide? = nil
+    var fillsWidth = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Text(title)
+            HStack(spacing: 8) {
+                Text(title)
+                if let icon {
+                    LucideIcon(icon, size: 15, strokeWidth: 2)
+                }
+            }
                 .font(.body14Medium)
                 .foregroundStyle(Theme.textPrimary)
+                .frame(maxWidth: fillsWidth ? .infinity : nil)
                 .padding(.horizontal, 32)
                 .padding(.vertical, 12)
                 .background(RoundedRectangle(cornerRadius: Theme.Radius.input, style: .continuous).fill(Theme.slate900))

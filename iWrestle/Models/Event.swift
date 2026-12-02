@@ -26,7 +26,10 @@ struct Event: Identifiable, Hashable {
     /// out; `CloudKitManager.fetchFlyer(for:)` loads it on demand.
     var flyer: URL?
     var registration: String?
-    
+    /// The listing's page on the site the pipeline read it from. Events
+    /// people create in the app have none.
+    var eventPage: String? = nil
+
     var eventContactFirstName: String
     var eventContactLastName: String
     var eventContactEmail: String
@@ -53,6 +56,7 @@ extension Event {
         static let eventContactEmail = "eventContactEmail"
         static let eventContactPhone = "eventContactPhone"
         static let registration = "registration"
+        static let eventPage = "eventPage"   // written by the pipeline only
 
         /// What list and map queries fetch: every field `init?(safeRecord:)`
         /// needs, and neither asset. CloudKit downloads an asset's file
@@ -62,7 +66,7 @@ extension Event {
         /// empty, so EventDecodingTests pins it.
         static let listKeys: [CKRecord.FieldKey] = [
             userID, type, name, date, location, address, ageGroups,
-            registration, eventContactFirstName, eventContactLastName,
+            registration, eventPage, eventContactFirstName, eventContactLastName,
             eventContactEmail, eventContactPhone,
         ]
     }
@@ -75,6 +79,7 @@ extension Event {
         self.userID = record[Event.Field.userID] as! CKRecord.Reference
         self.eventType = record[Event.Field.type] as! String
         self.registration = record[Event.Field.registration] as? String
+        self.eventPage = record[Event.Field.eventPage] as? String
         self.name = record[Event.Field.name] as! String
         self.date = record[Event.Field.date] as! Date
         self.location = record[Event.Field.location] as! CLLocation
@@ -106,6 +111,7 @@ extension Event {
         self.userID = userID
         self.eventType = eventType
         self.registration = record[Event.Field.registration] as? String
+        self.eventPage = record[Event.Field.eventPage] as? String
         self.name = name
         self.date = date
         self.location = location
@@ -118,5 +124,28 @@ extension Event {
         self.eventContactEmail = contactEmail
         // Phone is optional; the detail screen hides an empty row.
         self.eventContactPhone = record[Event.Field.eventContactPhone] as? String ?? ""
+    }
+}
+
+extension Event {
+    /// Where the detail screen's main button goes.
+    enum PrimaryLink: Equatable {
+        case register(URL)
+        case eventPage(URL)
+    }
+
+    /// The registration link, else the source's event page, else nothing.
+    var primaryLink: PrimaryLink? {
+        if let url = Self.webURL(registration) { return .register(url) }
+        if let url = Self.webURL(eventPage) { return .eventPage(url) }
+        return nil
+    }
+
+    private static func webURL(_ string: String?) -> URL? {
+        guard let url = string.flatMap(URL.web),
+              let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme),
+              url.user == nil, url.host()?.contains(".") == true  // "TBD", "coach@club.com"
+        else { return nil }
+        return url
     }
 }
