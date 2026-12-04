@@ -39,6 +39,11 @@
     "name": "2025 Juston Wolfe Boys Invitational",
     "reason": "invitational"
   },
+  "flowrestling:2025-juston-wolfe-girls-invitational:2026-12-30": {
+    "at": "2026-12-04T02:55:59+00:00",
+    "name": "2025 Juston Wolfe Girls Invitational",
+    "reason": "invitational"
+  },
   "flowrestling:2026-24th-annual-bill-moore-1st-year:2026-12-13": {
     "at": "2026-11-30T12:30:17+00:00",
     "name": "2026 24th Annual Bill Moore 1st Year",
@@ -124,6 +129,11 @@
     "name": "2026 BTC Winter Storm Open",
     "reason": "same-date duplicate of pywrestling:erie-royals-youth-tournament:2026-12-12"
   },
+  "flowrestling:2026-btc-winter-storm:2026-12-06": {
+    "at": "2026-12-04T02:56:05+00:00",
+    "name": "2026 BTC Winter Storm",
+    "reason": "same-date duplicate of pywrestling:winter-storm:2026-12-06"
+  },
   "flowrestling:2026-buc-brawl-girls-division:2026-11-21:2hMtPKC2z4LFNqC9": {
     "at": "2026-09-22T11:20:48+00:00",
     "name": "2026 Buc Brawl (Girls Division)",
@@ -153,6 +163,11 @@
     "at": "2026-11-30T11:22:58+00:00",
     "name": "2026 FZS Invitational",
     "reason": "invitational"
+  },
+  "flowrestling:2026-girls-powerade-tournament:2026-12-27": {
+    "at": "2026-12-04T03:08:05+00:00",
+    "name": "2026 Girls Powerade Tournament",
+    "reason": "same-date duplicate of pywrestling:powerade-open-tournament:2026-12-27"
   },
   "flowrestling:2026-gte-cougars-classic:2026-11-08": {
     "at": "2026-10-05T16:38:38+00:00",
@@ -324,10 +339,20 @@
     "name": "2027 District One Team Duals",
     "reason": "same-date duplicate of flowrestling:2027-district-one-team-duals:2027-02-06"
   },
+  "flowrestling:2027-kurt-j-nellis-memorial-tournament:2027-01-10": {
+    "at": "2026-12-04T02:56:02+00:00",
+    "name": "2027 Kurt J Nellis Memorial Tournament",
+    "reason": "same-date duplicate of pywrestling:kurt-j-nellis-memorial-tournament:2027-01-10"
+  },
   "flowrestling:2027-lenny-ferraro-memorial-tournament:2027-01-17": {
     "at": "2026-11-30T12:29:33+00:00",
     "name": "2027 Lenny Ferraro Memorial Tournament",
     "reason": "same-date duplicate of pywrestling:lenny-ferraro-memorial-tournament:2027-01-17"
+  },
+  "flowrestling:2027-north-hills-open-novice:2027-01-10": {
+    "at": "2026-12-04T03:08:03+00:00",
+    "name": "2027 North Hills Open & Novice",
+    "reason": "same-date duplicate of pywrestling:kurt-j-nellis-memorial-tournament:2027-01-10"
   },
   "flowrestling:2027-pine-richland-ram-slam-youth-tournament:2027-01-30": {
     "at": "2026-11-30T12:30:38+00:00",
@@ -709,6 +734,11 @@
     "name": "Big Bear @ Granite Hillls  (Apple Valley)",
     "reason": "same-date duplicate of flowrestling:big-bear-granite-hillls-apple-valley:2026-11-19"
   },
+  "flowrestling:bishop-heelan-invite-2026:2027-01-24": {
+    "at": "2026-12-04T02:55:59+00:00",
+    "name": "Bishop Heelan Invite 2026",
+    "reason": "invitational"
+  },
   "flowrestling:blackburn-eureka:2026-12-17": {
     "at": "2026-09-22T11:19:38+00:00",
     "name": "Blackburn @ Eureka",
@@ -733,6 +763,11 @@
     "at": "2026-11-25T13:53:03+00:00",
     "name": "Bob Mars Invite",
     "reason": "invitational"
+  },
+  "flowrestling:boty-rookie-rumble-2025:2026-12-12": {
+    "at": "2026-12-04T03:08:07+00:00",
+    "name": "BOTY ROOKIE RUMBLE 2026",
+    "reason": "same-date duplicate of flowrestling:boty-rookie-rumble-2026:2026-12-12"
   },
   "flowrestling:box-elder-bear-river:2026-12-30:2e159tw1pjPXUUV7": {
     "at": "2026-10-26T15:44:42+00:00",
@@ -1348,6 +1383,11 @@
     "at": "2026-10-05T16:03:41+00:00",
     "name": "Huntingdon @ Andrew College",
     "reason": "college event"
+  },
+  "flowrestling:huntingdon-youth-tournament:2026-12-06": {
+    "at": "2026-12-04T03:08:06+00:00",
+    "name": "Huntingdon Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:bearcat-brawl-wrestling-tournament:2026-12-06"
   },
   "flowrestling:hurst-invitational:2026-11-01": {
     "at": "2026-10-12T16:46:09+00:00",
@@ -2054,6 +2094,11 @@
     "name": "Palmyra Area Hs @ Northern York Hs",
     "reason": "same-date duplicate of flowrestling:palmyra-area-hs-northern-york-hs:2027-01-21"
   },
+  "flowrestling:panther-claus-youth-tournament:2026-12-13": {
+    "at": "2026-12-04T02:56:00+00:00",
+    "name": "Panther Claus Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:bloomsburg-panther-claus:2026-12-13"
+  },
   "flowrestling:panther-valley-hs-palmerton-area-hs:2026-12-24:2wYsQhzs6srhP18e": {
     "at": "2026-10-12T16:46:11+00:00",
     "name": "Panther Valley Hs @ Palmerton Area Hs",
@@ -2138,6 +2183,11 @@
     "at": "2026-10-26T15:45:22+00:00",
     "name": "Prairieville @ West Feliciana",
     "reason": "same-date duplicate of flowrestling:prairieville-west-feliciana:2027-01-13"
+  },
+  "flowrestling:queen-of-the-jungle-invitational-2027:2026-12-13": {
+    "at": "2026-12-04T02:55:58+00:00",
+    "name": "Queen of the Jungle Invitational 2027",
+    "reason": "invitational"
   },
   "flowrestling:red-dragon-wrestling-tournament:2027-02-05:2L9DI9BvHdrCgde0": {
     "at": "2026-10-05T16:04:01+00:00",
@@ -2669,6 +2719,16 @@
     "name": "Whitney @ Oak Ridge",
     "reason": "same-date duplicate of flowrestling:whitney-oak-ridge:2026-12-03"
   },
+  "flowrestling:whsaa-3a-west-regional:2027-02-19:2jSRL7233Al1dXWI": {
+    "at": "2026-12-04T02:56:06+00:00",
+    "name": "WHSAA 3A West Regional",
+    "reason": "same-date duplicate of flowrestling:whsaa-3a-west-regional:2027-02-19"
+  },
+  "flowrestling:whsaa-4a-west-regional:2027-02-19:2OIwtznf7BrrYKNH": {
+    "at": "2026-12-04T02:56:06+00:00",
+    "name": "WHSAA 4A West Regional",
+    "reason": "same-date duplicate of flowrestling:whsaa-4a-west-regional:2027-02-19"
+  },
   "flowrestling:william-penn-baker-university:2026-11-19": {
     "at": "2026-09-22T11:20:05+00:00",
     "name": "William Penn @ Baker University",
@@ -3059,6 +3119,16 @@
     "name": "6th Annual NYE Scuffle",
     "reason": "same-date duplicate of flowrestling:6th-annual-ladies-nye-scuffle:2026-12-30"
   },
+  "trackwrestling:8th-annual-ardis-nash-2nd-chance-jv:2026-12-05": {
+    "at": "2026-12-04T02:56:09+00:00",
+    "name": "8th Annual Ardis Nash 2nd Chance JV",
+    "reason": "same-date duplicate of flowrestling:8th-annual-ardis-nash-2nd-chance-jv:2026-12-05"
+  },
+  "trackwrestling:8th-annual-ardis-nash-memorial-2026:2026-12-04": {
+    "at": "2026-12-04T02:56:07+00:00",
+    "name": "8th Annual Ardis Nash Memorial 2026",
+    "reason": "same-date duplicate of flowrestling:8th-annual-ardis-nash-memorial-2026:2026-12-04"
+  },
   "trackwrestling:915-kick-off-classic-2026:2026-11-08": {
     "at": "2026-10-05T16:04:02+00:00",
     "name": "915 Kick Off Classic 2026",
@@ -3159,6 +3229,11 @@
     "name": "Don Duals 2026",
     "reason": "same-date duplicate of flowrestling:don-duals-2026:2026-11-21"
   },
+  "trackwrestling:downey-32-way:2026-12-04": {
+    "at": "2026-12-04T02:56:07+00:00",
+    "name": "Downey 32 Way",
+    "reason": "same-date duplicate of flowrestling:downey-32:2026-12-04"
+  },
   "trackwrestling:ems-isd-tournament:2026-12-10": {
     "at": "2026-09-22T11:11:33+00:00",
     "name": "EMS-ISD Tournament",
@@ -3219,10 +3294,20 @@
     "name": "JHG Gulf Coast Clash presented by MSA 2026",
     "reason": "same-date duplicate of flowrestling:2026-gulf-coast-clash-presented-by-msa:2026-11-20"
   },
+  "trackwrestling:jv-clash-of-titans:2026-12-04": {
+    "at": "2026-12-04T02:56:08+00:00",
+    "name": "JV Clash of Titans",
+    "reason": "same-date duplicate of flowrestling:clash-of-titans:2026-12-04"
+  },
   "trackwrestling:king-queen-of-the-castle:2026-12-22": {
     "at": "2026-10-05T16:04:04+00:00",
     "name": "King & Queen Of The Castle",
     "reason": "same-date duplicate of flowrestling:king-queen-of-the-castle:2026-12-22"
+  },
+  "trackwrestling:maverick-dualsdelete:2026-12-05": {
+    "at": "2026-12-04T02:56:10+00:00",
+    "name": "Maverick DualsDelete",
+    "reason": "same-date duplicate of flowrestling:maverick-duals-2026:2026-12-05"
   },
   "trackwrestling:mcm-youth-wrestling-tournament:2026-12-20": {
     "at": "2026-10-12T16:46:31+00:00",
@@ -3248,6 +3333,16 @@
     "at": "2026-10-05T16:04:06+00:00",
     "name": "Octorarra Girls Tournament",
     "reason": "same-date duplicate of flowrestling:octorarra-girls-tournament:2027-01-16"
+  },
+  "trackwrestling:onaga-duals-men-2026:2026-12-05": {
+    "at": "2026-12-04T02:56:10+00:00",
+    "name": "Onaga Duals Men 2026",
+    "reason": "same-date duplicate of flowrestling:onaga-duals-2026:2026-12-05"
+  },
+  "trackwrestling:onaga-duals-women-2026:2026-12-05": {
+    "at": "2026-12-04T02:56:11+00:00",
+    "name": "Onaga Duals Women 2026",
+    "reason": "same-date duplicate of flowrestling:onaga-duals-2026:2026-12-05"
   },
   "trackwrestling:pioneer-individual-tournament:2027-01-10": {
     "at": "2026-10-05T16:04:06+00:00",
