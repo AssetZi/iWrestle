@@ -54,8 +54,8 @@ def main() -> int:
     counts = {"enriched": 0, "cached": 0, "skipped": 0, "failed": 0}
     usages = []
     contacts_from_ai = 0
-    # Requests refused with 400 or 413 since the last event that ended any
-    # other way, a cache hit included.
+    # Requests refused with 400 or 413 since the last event with a banner that
+    # ended any other way, a cache hit included.
     rejected_in_a_row = 0
 
     for event in events:

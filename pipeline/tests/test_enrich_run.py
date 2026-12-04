@@ -38,7 +38,7 @@ def rejected():
 
 
 def run(cli, monkeypatch, tmp_path, outcomes):
-    """outcomes, one per event: "ok", "rejected" or "cached"."""
+    """outcomes, one per event: "ok", "rejected", "too large" or "cached"."""
     events = [base_event(sourceKey=f"pywrestling:e{i}:2026-10-17", name=f"Event {i}") for i in range(len(outcomes))]
     image_hash = enrich.banner_hash(_small_jpeg())
     cache = {
@@ -51,6 +51,8 @@ def run(cli, monkeypatch, tmp_path, outcomes):
     def fake_extract(client, event, image_bytes, pdf_bytes=None, page_bytes=None):
         if by_key[event["sourceKey"]] == "rejected":
             raise rejected()
+        if by_key[event["sourceKey"]] == "too large":
+            raise enrich.UnusableBanner(event["sourceKey"])
         return extraction(), None
 
     monkeypatch.setattr(enrich, "extract_with_retry", fake_extract)
@@ -89,3 +91,10 @@ def test_three_rejections_back_to_back_stop_enrichment(cli, monkeypatch, tmp_pat
     code, events = run(cli, monkeypatch, tmp_path, ["rejected", "rejected", "rejected", "ok"])
     assert code == cli.EXIT_UNAVAILABLE
     assert not was_enriched(events[-1])
+
+
+def test_banner_too_large_to_send_costs_only_that_event(cli, monkeypatch, tmp_path):
+    code, events = run(cli, monkeypatch, tmp_path, ["too large", "ok"])
+    assert code == 0
+    assert "AI: banner too large to send" in events[0]["review"]["notes"]
+    assert was_enriched(events[1])
