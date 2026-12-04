@@ -54,6 +54,8 @@ def main() -> int:
     counts = {"enriched": 0, "cached": 0, "skipped": 0, "failed": 0}
     usages = []
     contacts_from_ai = 0
+    # Requests refused with 400 or 413 since the last event that ended any
+    # other way, a cache hit included.
     rejected_in_a_row = 0
 
     for event in events:
@@ -93,6 +95,7 @@ def main() -> int:
             try:
                 extraction = enrich.BannerExtraction.model_validate(cache[key]["extraction"])
                 counts["cached"] += 1
+                rejected_in_a_row = 0
             except enrich.ValidationError:
                 extraction = None
 
@@ -102,12 +105,14 @@ def main() -> int:
             except anthropic.RateLimitError:
                 schema.note(event, "AI: rate limited, try again later")
                 counts["failed"] += 1
+                rejected_in_a_row = 0
                 print(f"{YELLOW}rate limited{RESET} {label}")
                 continue
             except anthropic.APIStatusError as error:
                 if error.status_code >= 500:
                     schema.note(event, f"AI: server error {error.status_code}")
                     counts["failed"] += 1
+                    rejected_in_a_row = 0
                     print(f"{YELLOW}server error{RESET} {label}")
                     continue
                 rejected_in_a_row += 1
@@ -123,16 +128,19 @@ def main() -> int:
             except anthropic.APIConnectionError:
                 schema.note(event, "AI: network error")
                 counts["failed"] += 1
+                rejected_in_a_row = 0
                 print(f"{YELLOW}network error{RESET} {label}")
                 continue
             except enrich.UnusableBanner:
                 schema.note(event, "AI: banner too large to send")
                 counts["failed"] += 1
+                rejected_in_a_row = 0
                 print(f"{YELLOW}too large{RESET} {label}")
                 continue
             except enrich.ValidationError:
                 schema.note(event, "AI: unparseable result")
                 counts["failed"] += 1
+                rejected_in_a_row = 0
                 print(f"{YELLOW}unparseable{RESET} {label}")
                 continue
 

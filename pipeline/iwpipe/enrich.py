@@ -109,14 +109,16 @@ def save_cache(cache: dict[str, Any]) -> None:
 # --- Request -------------------------------------------------------------------
 
 # The API refuses an image over 10 MB once base64-encoded (about 7.8 MB raw) or
-# over 8000 px on a side. A flyer page rendered from a scanned PDF can pass both.
+# over 8000 px on a side. A flyer page rendered from a scanned PDF can exceed both.
 IMAGE_MAX_BYTES = 5_000_000
 IMAGE_MAX_EDGE = 7900
-# A request tops out at 32 MB; a PDF this size is left out and its first page
-# still goes as an image.
-PDF_MAX_BYTES = 15_000_000
-# One request refused with 400 or 413 is that event's problem. This many in a
-# row is an account or model problem, and the run stops.
+# A request tops out at 32 MB. Base64 adds a third, so a PDF at this cap and
+# two images at theirs come to about 29 MB. A larger PDF is left out and its
+# first page still goes as an image.
+PDF_MAX_BYTES = 12_000_000
+# One request refused with 400 or 413 is that event's problem. This many
+# uncached events refused back to back is an account or model problem, and the
+# run stops.
 REJECTIONS_BEFORE_STOP = 3
 
 
@@ -393,4 +395,6 @@ __all__ = [
     "BannerExtraction", "ContactOut", "LogoBBox", "ValidationError",
     "banner_hash", "cache_key", "load_cache", "save_cache", "build_messages",
     "extract", "extract_with_retry", "merge", "record_provenance", "usage_totals",
+    "fit_image", "rejection_stops_run", "UnusableBanner",
+    "IMAGE_MAX_BYTES", "IMAGE_MAX_EDGE", "PDF_MAX_BYTES", "REJECTIONS_BEFORE_STOP",
 ]
