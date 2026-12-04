@@ -172,3 +172,87 @@ def test_flyer_for_another_event_contributes_nothing_but_the_banner_logo():
 def test_cache_key_includes_the_pdf():
     event = base_event()
     assert enrich.cache_key(event, "img") != enrich.cache_key(event, "img", "pdf")
+
+
+# --- Oversized images ---------------------------------------------------------
+
+def _noise_png(edge):
+    import io
+    import os
+
+    from PIL import Image
+
+    buffer = io.BytesIO()
+    Image.frombytes("RGB", (edge, edge), os.urandom(edge * edge * 3)).save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+def _small_jpeg():
+    import io
+
+    from PIL import Image
+
+    buffer = io.BytesIO()
+    Image.new("RGB", (64, 32), "navy").save(buffer, "JPEG")
+    return buffer.getvalue()
+
+
+def _images(messages):
+    return [part["source"] for part in messages[0]["content"] if part["type"] == "image"]
+
+
+def test_image_that_fits_is_sent_untouched():
+    data = _small_jpeg()
+    assert enrich.fit_image(data, "image/jpeg") == (data, "image/jpeg")
+
+
+def test_oversized_flyer_page_is_shrunk_below_the_api_limit():
+    import base64
+
+    page = _noise_png(1500)
+    assert len(page) > enrich.IMAGE_MAX_BYTES
+    messages = enrich.build_messages(base_event(), _small_jpeg(), page_bytes=page)
+    banner, flyer = _images(messages)
+    assert flyer["media_type"] == "image/jpeg"
+    assert len(base64.standard_b64decode(flyer["data"])) <= enrich.IMAGE_MAX_BYTES
+    assert len(flyer["data"]) < 10 * 1024 * 1024
+    assert banner["media_type"] == "image/jpeg"
+
+
+def test_too_wide_image_is_scaled_down(monkeypatch):
+    import io
+
+    from PIL import Image
+
+    monkeypatch.setattr(enrich, "IMAGE_MAX_EDGE", 100)
+    buffer = io.BytesIO()
+    Image.new("RGB", (400, 50), "white").save(buffer, "PNG")
+    data, media_type = enrich.fit_image(buffer.getvalue(), "image/png")
+    assert media_type == "image/jpeg"
+    assert max(Image.open(io.BytesIO(data)).size) <= 100
+
+
+def test_image_that_cannot_be_shrunk_is_refused_before_any_request(monkeypatch):
+    import pytest
+
+    monkeypatch.setattr(enrich, "IMAGE_MAX_BYTES", 10)
+    with pytest.raises(enrich.UnusableBanner):
+        enrich.build_messages(base_event(), _small_jpeg())
+    monkeypatch.setattr(enrich, "IMAGE_MAX_BYTES", len(_small_jpeg()))
+    messages = enrich.build_messages(base_event(), _small_jpeg(), page_bytes=_noise_png(600))
+    assert len(_images(messages)) == 1
+
+
+def test_oversized_pdf_is_left_out(monkeypatch):
+    monkeypatch.setattr(enrich, "PDF_MAX_BYTES", 10)
+    messages = enrich.build_messages(base_event(), _small_jpeg(), pdf_bytes=b"%PDF-" + b"0" * 20)
+    assert not [part for part in messages[0]["content"] if part["type"] == "document"]
+    assert "flyer PDF is attached" not in messages[0]["content"][-1]["text"]
+
+
+def test_one_rejected_request_does_not_stop_the_run():
+    assert not enrich.rejection_stops_run(400, 1)
+    assert not enrich.rejection_stops_run(413, 2)
+    assert enrich.rejection_stops_run(400, enrich.REJECTIONS_BEFORE_STOP)
+    assert enrich.rejection_stops_run(401, 1)
+    assert enrich.rejection_stops_run(403, 1)
