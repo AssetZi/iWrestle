@@ -52,6 +52,14 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         guard status != .notDetermined else { return }
         
         let denied = Self.isDenied(status)
+        if denied {
+            // A fix from before location was turned off is no longer live.
+            // Cleared first, so the home feed's reload on denial sees none
+            // and falls back to the picked state.
+            userLocation = nil
+            userCoordinates = nil
+            userCity = nil
+        }
         isPermissionDenied = denied
         if !denied {
             // fetch location
