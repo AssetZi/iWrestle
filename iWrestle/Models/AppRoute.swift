@@ -15,5 +15,6 @@ enum AppRoute: Hashable {
     /// the reminder promo.
     case reminderEvent(Event)
     case dashboard
+    case search
     case editEvent(CKRecord.ID)
 }

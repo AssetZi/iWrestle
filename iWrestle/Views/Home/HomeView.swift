@@ -61,6 +61,9 @@ struct HomeView: View {
             VStack(spacing: 0) {
                 ScreenHeader(eyebrow: "Nearby · \(Date().monthYearLabel)", title: title) {
                     HStack(spacing: 8) {
+                        IconButton(icon: .search, accessibilityLabel: "Search events") {
+                            path.append(AppRoute.search)
+                        }
                         IconButton(icon: viewMode == .list ? .map : .list,
                                    accessibilityLabel: viewMode == .list ? "Show map" : "Show list") {
                             withAnimation(Motion.normal) {
@@ -88,6 +91,8 @@ struct HomeView: View {
                     EventDetailView(event: event)
                 case .reminderEvent(let event):
                     EventDetailView(event: event, fromReminder: true)
+                case .search:
+                    EventSearchView()
                 default:
                     EmptyView()
                 }
