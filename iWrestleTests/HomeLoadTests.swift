@@ -170,3 +170,13 @@ final class HomeLoadTests: XCTestCase {
         XCTAssertEqual(HomeOrigin.resolve(fix: nil, lastKnown: nil, denied: false, chosenState: nil), .waiting)
     }
 }
+
+final class LocationPermissionTests: XCTestCase {
+    func testRestrictedIsTreatedAsDenied() {
+        XCTAssertTrue(LocationManager.isDenied(.denied))
+        XCTAssertTrue(LocationManager.isDenied(.restricted))
+        XCTAssertFalse(LocationManager.isDenied(.authorizedWhenInUse))
+        XCTAssertFalse(LocationManager.isDenied(.authorizedAlways))
+        XCTAssertFalse(LocationManager.isDenied(.notDetermined))
+    }
+}

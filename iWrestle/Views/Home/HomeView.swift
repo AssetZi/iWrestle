@@ -61,7 +61,7 @@ struct HomeView: View {
                             }
                         }
                         IconButton(icon: .slidersHorizontal,
-                                   badge: !filters.isDefault,
+                                   badge: !appliedFilters.isDefault,
                                    accessibilityLabel: "Filter events") {
                             showFilter = true
                         }
@@ -96,7 +96,10 @@ struct HomeView: View {
             .onChange(of: lm.isPermissionDenied) { _, denied in
                 // Reloads so a search started from the last session's
                 // location does not show after permission was taken away.
-                if denied == true, lm.userLocation == nil { reload() }
+                if denied == true, lm.userLocation == nil {
+                    viewState = .loading
+                    reload()
+                }
             }
             .onChange(of: lm.chosenState) {
                 viewState = .loading
@@ -161,6 +164,14 @@ struct HomeView: View {
         return lm.userLocation ?? loadLocation
     }
 
+    /// The filters the list on screen was loaded with: distance is ignored
+    /// while searching from a state.
+    private var appliedFilters: EventFilters {
+        var applied = filters
+        if loadState != nil { applied.distance = .any }
+        return applied
+    }
+
     /// How many events are on screen, or nil when no list is showing.
     private var loadedCount: Int? {
         if case .loaded(let list) = viewState { return list.events.count }
@@ -204,6 +215,7 @@ struct HomeView: View {
                                         chosenState: lm.chosenState)
         var requested = filters
         let searchFrom: CLLocation
+        var searchState: USState?
         switch origin {
         case .waiting:
             return HomeLoad(state: nil)
@@ -218,6 +230,7 @@ struct HomeView: View {
             // No location, so a fix of any distance replaces this load.
             loadLocation = nil
             loadState = state
+            searchState = state
             searchFrom = state.center
             // Miles from a state's centre mean nothing to the family.
             requested.distance = .any
@@ -229,7 +242,7 @@ struct HomeView: View {
         do {
             if requested.isDefault {
                 result = .success(try await fetchWithExpandingRadius(from: searchFrom))
-            } else if let predicates = requested.predicates(userLocation: userLocation) {
+            } else if let predicates = requested.predicates(userLocation: userLocation, searchState: searchState) {
                 result = .success(try await ck.fetchEvents(predicates: predicates))
             } else {
                 result = .success([])

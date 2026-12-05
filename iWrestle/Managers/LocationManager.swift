@@ -51,9 +51,7 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         let status = manager.authorizationStatus
         guard status != .notDetermined else { return }
         
-        // Restricted (parental controls, device management) can't be changed
-        // in the app's settings either, so it gets the same path as denied.
-        let denied = status == .denied || status == .restricted
+        let denied = Self.isDenied(status)
         isPermissionDenied = denied
         if !denied {
             // fetch location
@@ -100,6 +98,12 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
             let longitude = defaults.object(forKey: lastLongitudeKey) as? Double
         else { return nil }
         return CLLocation(latitude: latitude, longitude: longitude)
+    }
+
+    /// Restricted (parental controls, device management) can't be changed
+    /// in the app's settings either, so it gets the same path as denied.
+    nonisolated static func isDenied(_ status: CLAuthorizationStatus) -> Bool {
+        status == .denied || status == .restricted
     }
 
     // MARK: - Chosen state

@@ -177,7 +177,7 @@ struct EventsFilterView: View {
             status = .idle
             return
         }
-        guard let predicates = draft.predicates(userLocation: lm.userLocation) else {
+        guard let predicates = draft.predicates(userLocation: lm.userLocation, searchState: searchState) else {
             status = .needsLocation
             return
         }
