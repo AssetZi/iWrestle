@@ -120,7 +120,8 @@ struct EventDetailView: View {
             do {
                 try await Task.sleep(for: ReviewPrompt.delayAfterSave)
             } catch {
-                // Backed out or opened the flyer. Dropped, not put off.
+                // Backed out, unsaved, left the app or opened the flyer.
+                // Dropped, not put off.
                 askAfterSave = false
                 return
             }
