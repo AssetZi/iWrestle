@@ -22,6 +22,9 @@ struct EventsFilterView: View {
     /// Whether HomeView has a list on screen for `filters`. If it does not
     /// (still loading, or failed), Apply reloads even without changes.
     let homeIsLoaded: Bool
+    /// The state HomeView searches from when location is off. While set,
+    /// distance can't be filtered: miles from a state's centre mean nothing.
+    let searchState: USState?
     let onApply: (EventFilters) -> Void
 
     @State private var draft: EventFilters
@@ -31,6 +34,7 @@ struct EventsFilterView: View {
     /// Bumped by Retry so the count task runs again for the same draft.
     @State private var attempt = 0
     @State private var sheetHeight: CGFloat = 600
+    @State private var showStatePicker = false
 
     enum Status { case idle, counting, needsLocation, failed }
 
@@ -41,12 +45,17 @@ struct EventsFilterView: View {
 
     /// - Parameter currentCount: how many events HomeView is showing for
     ///   `filters`, or nil when it has no list on screen.
-    init(filters: EventFilters, currentCount: Int?, onApply: @escaping (EventFilters) -> Void) {
+    init(filters: EventFilters, currentCount: Int?, searchState: USState? = nil,
+         onApply: @escaping (EventFilters) -> Void) {
+        // HomeView ignores distance while searching from a state; start the
+        // draft the same way so the count matches the list on screen.
+        let shown = filters.effective(searchState: searchState)
         self.filters = filters
         self.homeIsLoaded = currentCount != nil
+        self.searchState = searchState
         self.onApply = onApply
-        _draft = State(initialValue: filters)
-        _counts = State(initialValue: currentCount.map { [filters: $0] } ?? [:])
+        _draft = State(initialValue: shown)
+        _counts = State(initialValue: currentCount.map { [shown: $0] } ?? [:])
     }
 
     var body: some View {
@@ -67,9 +76,24 @@ struct EventsFilterView: View {
                 .buttonStyle(.plain)
             }
 
+            if let searchState {
+                HStack {
+                    Text("Searching from \(searchState.name)")
+                        .font(.body13)
+                        .foregroundStyle(Theme.textSecondary)
+                    Spacer()
+                    Button("Change") { showStatePicker = true }
+                        .font(.body12)
+                        .foregroundStyle(Theme.gold)
+                        .buttonStyle(.plain)
+                }
+            }
+
             chipGroup("Event type", EventTypeFilter.allCases, selection: $draft.eventType) { $0.title }
             chipGroup("Age group", AgeGroupFilter.allCases, selection: $draft.ageGroup) { $0.title }
-            chipGroup("Distance", DistanceOption.allCases, selection: $draft.distance) { $0.title }
+            if searchState == nil {
+                chipGroup("Distance", DistanceOption.allCases, selection: $draft.distance) { $0.title }
+            }
             chipGroup("Date", DateOptionsIWrestle.allCases, selection: $draft.date) { $0.rawValue }
 
             switch status {
@@ -109,6 +133,12 @@ struct EventsFilterView: View {
         .presentationBackground(Theme.slate900)
         .presentationCornerRadius(Theme.Radius.sheet)
         .task(id: CountKey(draft: draft, attempt: attempt)) { await refreshCount() }
+        .sheet(isPresented: $showStatePicker) {
+            StatePickerView()
+        }
+        // HomeView reloads for the new state, and the counts here were for
+        // the old one, so go back to the list.
+        .onChange(of: lm.chosenState) { dismiss() }
     }
 
     private func chipGroup<T: Hashable & Identifiable>(_ label: String,
@@ -146,7 +176,7 @@ struct EventsFilterView: View {
             status = .idle
             return
         }
-        guard let predicates = draft.predicates(userLocation: lm.userLocation) else {
+        guard let predicates = draft.predicates(userLocation: lm.userLocation, searchState: searchState) else {
             status = .needsLocation
             return
         }
