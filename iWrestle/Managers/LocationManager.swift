@@ -22,7 +22,13 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
     /// "Clarion, PA" — reverse-geocoded once per location fix for the home
     /// header. Nil until the lookup completes or when it fails.
     var userCity: String?
-    
+    /// The state a family picked because location is off. The home feed
+    /// searches from its centre whenever there is no live fix. Kept apart
+    /// from the last known location, so background work never reads it.
+    var chosenState: USState? = LocationManager.storedChosenState {
+        didSet { UserDefaults.standard.set(chosenState?.code, forKey: Self.chosenStateKey) }
+    }
+
     // search properties
     var searchText: String = ""
     
@@ -45,8 +51,11 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         let status = manager.authorizationStatus
         guard status != .notDetermined else { return }
         
-        isPermissionDenied = status == .denied
-        if status != .denied {
+        // Restricted (parental controls, device management) can't be changed
+        // in the app's settings either, so it gets the same path as denied.
+        let denied = status == .denied || status == .restricted
+        isPermissionDenied = denied
+        if !denied {
             // fetch location
             manager.startUpdatingLocation()
         }
@@ -91,6 +100,14 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
             let longitude = defaults.object(forKey: lastLongitudeKey) as? Double
         else { return nil }
         return CLLocation(latitude: latitude, longitude: longitude)
+    }
+
+    // MARK: - Chosen state
+
+    nonisolated private static let chosenStateKey = "chosenState.code"
+
+    private static var storedChosenState: USState? {
+        UserDefaults.standard.string(forKey: chosenStateKey).flatMap { USState(code: $0) }
     }
 
     /// Resolves the user's city for the "Events near {city}." title.

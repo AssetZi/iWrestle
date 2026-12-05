@@ -51,27 +51,22 @@ struct ErrorViewiWrestle: View {
         .entrance()
     }
 
+    /// `action` opens the state picker; location itself can only be turned
+    /// back on in Settings.
     private var locationErrorButtons: some View {
         VStack(spacing: 12) {
-            PrimaryGoldButton(title: "Go to Settings", icon: .arrowUpRight) {
+            PrimaryGoldButton(title: "Pick your state", action: action)
+            Button {
                 if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                     openURL(settingsURL)
                 }
-            }
-            Button {
-                isLoading = true
-                action()
             } label: {
-                if isLoading {
-                    GoldSpinner(size: 18)
-                } else {
-                    Text("Continue without location")
-                        .font(.body13)
-                        .foregroundStyle(Theme.textTertiary)
-                }
+                Text("Use my location instead")
+                    .font(.body13)
+                    .foregroundStyle(Theme.textTertiary)
+                    .padding(.vertical, 6)
             }
             .buttonStyle(.plain)
-            .disabled(isLoading)
         }
         .padding(.top, 10)
     }

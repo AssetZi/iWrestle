@@ -23,6 +23,11 @@ struct HomeView: View {
     /// Where the latest load searched from: the live fix, or the last
     /// session's when this one has none yet.
     @State private var loadLocation: CLLocation?
+    /// The state the latest load searched from, when there was no location.
+    /// While set, no distances show: the state's centre isn't where the
+    /// family is.
+    @State private var loadState: USState?
+    @State private var showStatePicker = false
     /// The logo fetch for the list on screen; a new list cancels it so its
     /// own logos are not queued behind rows that are gone.
     @State private var logoLoad: Task<Void, Never>?
@@ -39,7 +44,8 @@ struct HomeView: View {
     enum ViewMode { case list, map }
 
     private var title: String {
-        "Events near\n\(lm.userCity ?? "you")."
+        if let loadState { return "Events near\n\(loadState.name)." }
+        return "Events near\n\(lm.userCity ?? "you")."
     }
 
     var body: some View {
@@ -92,12 +98,19 @@ struct HomeView: View {
                 // location does not show after permission was taken away.
                 if denied == true, lm.userLocation == nil { reload() }
             }
+            .onChange(of: lm.chosenState) {
+                viewState = .loading
+                reload()
+            }
             .sheet(isPresented: $showFilter) {
-                EventsFilterView(filters: filters, currentCount: loadedCount) { applied in
+                EventsFilterView(filters: filters, currentCount: loadedCount, searchState: loadState) { applied in
                     filters = applied
                     viewState = .loading
                     reload()
                 }
+            }
+            .sheet(isPresented: $showStatePicker) {
+                StatePickerView()
             }
         }
     }
@@ -119,9 +132,13 @@ struct HomeView: View {
                     .transition(.opacity)
             }
         case .error(let error):
-            ErrorViewiWrestle(error: error, retryTitle: error == .noData ? "Try again" : nil) {
-                viewState = .loading
-                reload()
+            ErrorViewiWrestle(error: error, retryTitle: error == .noData || error == .loadFailed ? "Try again" : nil) {
+                if error == .locationError {
+                    showStatePicker = true
+                } else {
+                    viewState = .loading
+                    reload()
+                }
             }
             // Nothing nearby is a dead end, so offer something else to try.
             // Left out at accessibility text sizes, where the message and
@@ -138,9 +155,10 @@ struct HomeView: View {
     }
 
     /// Where distances are measured from: the fix, or until it arrives the
-    /// location the list was loaded for.
+    /// location the list was loaded for. None while searching from a state.
     private var distanceOrigin: CLLocation? {
-        lm.userLocation ?? loadLocation
+        guard loadState == nil else { return nil }
+        return lm.userLocation ?? loadLocation
     }
 
     /// How many events are on screen, or nil when no list is showing.
@@ -171,6 +189,7 @@ struct HomeView: View {
     ///
     /// Searches from the last session's location until this one has a fix,
     /// so a returning user's query goes out at launch and not after GPS.
+    /// With location off it searches from the picked state's centre.
     private func loadEvents() async -> HomeLoad {
         #if DEBUG
         if MockEvents.isEnabled {
@@ -179,18 +198,37 @@ struct HomeView: View {
         }
         #endif
 
-        let denied = lm.isPermissionDenied == true
-        guard let userLocation = lm.userLocation ?? (denied ? nil : LocationManager.lastKnownLocation) else {
-            return HomeLoad(state: denied ? .error(.locationError) : nil)
+        let origin = HomeOrigin.resolve(fix: lm.userLocation,
+                                        lastKnown: LocationManager.lastKnownLocation,
+                                        denied: lm.isPermissionDenied == true,
+                                        chosenState: lm.chosenState)
+        var requested = filters
+        let searchFrom: CLLocation
+        switch origin {
+        case .waiting:
+            return HomeLoad(state: nil)
+        case .needsState:
+            loadState = nil
+            return HomeLoad(state: .error(.locationError))
+        case .location(let location):
+            loadLocation = location
+            loadState = nil
+            searchFrom = location
+        case .state(let state):
+            // No location, so a fix of any distance replaces this load.
+            loadLocation = nil
+            loadState = state
+            searchFrom = state.center
+            // Miles from a state's centre mean nothing to the family.
+            requested.distance = .any
         }
-        loadLocation = userLocation
+        let userLocation = origin.userLocation
 
         LaunchTiming.mark("home load started")
-        let requested = filters
         let result: Result<[Event], Error>
         do {
             if requested.isDefault {
-                result = .success(try await fetchWithExpandingRadius(from: userLocation))
+                result = .success(try await fetchWithExpandingRadius(from: searchFrom))
             } else if let predicates = requested.predicates(userLocation: userLocation) {
                 result = .success(try await ck.fetchEvents(predicates: predicates))
             } else {
@@ -234,6 +272,36 @@ struct HomeView: View {
     }
 }
 
+/// Where the home feed searches from.
+nonisolated enum HomeOrigin: Equatable {
+    /// The live fix, or the last session's until it arrives.
+    case location(CLLocation)
+    /// Location is off and the family picked a state.
+    case state(USState)
+    /// Location is off and no state is picked: ask for one.
+    case needsState
+    /// No fix yet and permission not denied: leave the screen as is.
+    case waiting
+
+    /// A live fix always wins. The last session's location is used only
+    /// while permission isn't denied, so a search from it doesn't show
+    /// after location was turned off.
+    static func resolve(fix: CLLocation?, lastKnown: CLLocation?,
+                        denied: Bool, chosenState: USState?) -> HomeOrigin {
+        if let fix { return .location(fix) }
+        if !denied, let lastKnown { return .location(lastKnown) }
+        if let chosenState { return .state(chosenState) }
+        return denied ? .needsState : .waiting
+    }
+
+    /// Where distances are measured from; nil unless searching from a
+    /// location.
+    var userLocation: CLLocation? {
+        if case .location(let location) = self { return location }
+        return nil
+    }
+}
+
 /// Whether a new location fix calls for loading the feed again.
 nonisolated enum HomeReload {
     /// About ten miles. The feed searches 250 miles out, so a smaller move
@@ -261,12 +329,14 @@ enum HomeViewState {
     /// What a finished home-feed load shows. A superseded load's state is
     /// never delivered (`LatestLoad` drops it), so an error shown here is a
     /// real one. Keep this free of side effects: it runs for dropped loads.
-    static func after(_ result: Result<[Event], Error>, userLocation: CLLocation) -> HomeViewState {
+    /// `userLocation` is nil when searching from a state; the list is then
+    /// sorted by date alone.
+    static func after(_ result: Result<[Event], Error>, userLocation: CLLocation?) -> HomeViewState {
         switch result {
         case .success(let events):
             return events.isEmpty ? .error(.noData) : .loaded(EventList(events, userLocation: userLocation))
         case .failure:
-            return .error(.noData)
+            return .error(.loadFailed)
         }
     }
 }
