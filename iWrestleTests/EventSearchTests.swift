@@ -32,17 +32,29 @@ final class EventSearchTests: XCTestCase {
 
     func testPredicatesSearchTokensFromTodayOn() {
         let start = Date(timeIntervalSince1970: 1_800_000_000)
-        let predicates = EventSearch.predicates(for: "Knights Novice", from: start)
+        let predicates = EventSearch.predicates(for: "Knights", from: start)
         XCTAssertEqual(predicates.count, 2)
-        XCTAssertEqual(predicates[0].predicateFormat, #"ALL tokenize:using:("knights", "Cdl") IN allTokens"#)
+        XCTAssertEqual(predicates[0].predicateFormat, #"ALL tokenize:using:("Knights", "Cdl") IN allTokens"#)
         XCTAssertTrue(predicates[1].predicateFormat.hasPrefix("date >= "))
     }
 
     /// CloudKit tokens are whole words: "Rumb" finds nothing. The last of
     /// several words is left out of the query and matched on the phone.
     func testTheLastOfSeveralWordsStaysOffTheQuery() {
-        XCTAssertEqual(EventSearch.tokens(for: "Rumble"), "rumble")
-        XCTAssertEqual(EventSearch.tokens(for: "rise of the knig"), "rise of the")
+        XCTAssertEqual(EventSearch.cloudKitText(for: "Rumble"), "Rumble")
+        XCTAssertEqual(EventSearch.cloudKitText(for: "Rise of the Knig"), "Rise of the")
+        // As typed, so CloudKit's tokenizer decides what an apostrophe does.
+        XCTAssertEqual(EventSearch.cloudKitText(for: "St. Mary's Duals"), "St. Mary's")
+        XCTAssertTrue(EventSearch.isSingleWord("Rumb"))
+        XCTAssertFalse(EventSearch.isSingleWord("River Rumb"))
+    }
+
+    func testResultsKeepNameMatchesInOrder() {
+        let matches = [event("Rise Of The Knights"),
+                       event("Winter Open", address: "Knights Hall, Butler, PA"),
+                       event("Knights Duals")]
+        XCTAssertEqual(EventSearch.results(from: matches, query: "knights").map(\.name),
+                       ["Rise Of The Knights", "Knights Duals"])
     }
 
     func testNameMustHoldEveryWord() {

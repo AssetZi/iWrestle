@@ -17,18 +17,35 @@ struct EventSearchView: View {
     /// Bumped by Try again so the same text searches again.
     @State private var attempt = 0
     @State private var phase: Phase = .idle
+    /// The last CloudKit answer, so finishing the last word or coming back
+    /// from a result filters again instead of fetching again.
+    @State private var fetched: Fetched?
+    @State private var didFocus = false
     @FocusState private var fieldFocused: Bool
 
-    enum Phase: Equatable {
+    enum Phase {
         case idle
         case searching
-        case results([Event])
-        case empty(String)
+        case results(Results)
+        case empty(query: String)
         case failed
     }
 
+    /// Matches grouped by day once, when they arrive.
+    struct Results {
+        let groups: [(day: Date, events: [Event])]
+        /// CloudKit hit `EventSearch.ceiling`, so later events may be missing.
+        let capped: Bool
+    }
+
+    private struct Fetched {
+        let cloudKitText: String
+        let attempt: Int
+        let matches: [Event]
+    }
+
     private struct SearchKey: Equatable {
-        let text: String
+        let query: String?
         let attempt: Int
     }
 
@@ -48,9 +65,15 @@ struct EventSearchView: View {
         .canvas()
         .toolbar(.hidden, for: .navigationBar)
         .enableSwipeBack()
-        .onAppear { fieldFocused = true }
-        // Restarts, and so cancels, on every keystroke.
-        .task(id: SearchKey(text: text, attempt: attempt)) { await search() }
+        // Only the first time: coming back from a result keeps the list
+        // in view instead of raising the keyboard over it.
+        .onAppear {
+            guard !didFocus else { return }
+            didFocus = true
+            fieldFocused = true
+        }
+        // Restarts, and so cancels, whenever the cleaned-up query changes.
+        .task(id: SearchKey(query: EventSearch.query(from: text), attempt: attempt)) { await search() }
     }
 
     private var field: some View {
@@ -90,13 +113,15 @@ struct EventSearchView: View {
     private var content: some View {
         switch phase {
         case .idle:
-            message("Type at least two letters of the event's name.")
+            message("Search by a word in the event's name.")
         case .searching:
             GoldSpinner(size: 20)
-        case .results(let events):
-            results(events)
+        case .results(let results):
+            resultsList(results)
         case .empty(let query):
-            message("No upcoming events with \"\(query)\" in the name. Search matches whole words.")
+            message(EventSearch.isSingleWord(query)
+                    ? "No event names have the word \"\(query)\". Search matches whole words, so finish the word."
+                    : "No upcoming events with \"\(query)\" in the name.")
         case .failed:
             VStack(spacing: 14) {
                 message("Couldn't search. Check your connection and try again.")
@@ -115,13 +140,10 @@ struct EventSearchView: View {
             .padding(.top, 40)
     }
 
-    private func results(_ events: [Event]) -> some View {
-        let calendar = Calendar.current
-        let days = Dictionary(grouping: events) { calendar.startOfDay(for: $0.date) }
-            .sorted { $0.key < $1.key }
-        return ScrollView {
+    private func resultsList(_ results: Results) -> some View {
+        ScrollView {
             LazyVStack(alignment: .leading, spacing: 18) {
-                ForEach(days, id: \.key) { day, events in
+                ForEach(results.groups, id: \.day) { day, events in
                     VStack(alignment: .leading, spacing: 9) {
                         SectionLabel(day.groupLabel)
                         ForEach(events) { event in
@@ -131,6 +153,12 @@ struct EventSearchView: View {
                             .buttonStyle(SurfaceButtonStyle())
                         }
                     }
+                }
+                if results.capped {
+                    Text("Showing the soonest matches. Add another word to narrow it down.")
+                        .font(.caption11_5)
+                        .foregroundStyle(Theme.textTertiary)
+                        .frame(maxWidth: .infinity)
                 }
             }
             .padding(.horizontal, Theme.gutter)
@@ -147,29 +175,41 @@ struct EventSearchView: View {
             phase = .idle
             return
         }
-        do { try await Task.sleep(for: EventSearch.debounce) } catch { return }
-        if case .results = phase {} else { phase = .searching }
-
-        let found: [Event]
-        do {
-            found = try await fetch(query)
-        } catch {
+        let cloudKitText = EventSearch.cloudKitText(for: query)
+        let matches: [Event]
+        if let fetched, fetched.cloudKitText == cloudKitText, fetched.attempt == attempt {
+            matches = fetched.matches
+        } else {
+            do { try await Task.sleep(for: EventSearch.debounce) } catch { return }
+            if case .results = phase {} else { phase = .searching }
+            do {
+                matches = try await fetch(cloudKitText)
+            } catch {
+                guard !Task.isCancelled else { return }
+                phase = .failed
+                return
+            }
             guard !Task.isCancelled else { return }
-            phase = .failed
-            return
+            fetched = Fetched(cloudKitText: cloudKitText, attempt: attempt, matches: matches)
         }
-        guard !Task.isCancelled else { return }
-        phase = found.isEmpty ? .empty(query) : .results(found)
+
+        let found = EventSearch.results(from: matches, query: query)
+        phase = found.isEmpty
+            ? .empty(query: query)
+            : .results(Results(groups: found.groupedByDay(), capped: matches.count >= EventSearch.ceiling))
         await logos.load(found)
     }
 
-    private func fetch(_ query: String) async throws -> [Event] {
+    private func fetch(_ cloudKitText: String) async throws -> [Event] {
         let today = Calendar.current.startOfDay(for: .now)
         #if DEBUG
         if MockEvents.isEnabled {
-            return MockEvents.nearby.filter { $0.date >= today && EventSearch.nameMatches($0, query: query) }
+            let words = EventSearch.words(in: cloudKitText)
+            return MockEvents.nearby.filter { event in
+                event.date >= today && words.allSatisfy(EventSearch.words(in: event.name).contains)
+            }
         }
         #endif
-        return try await ck.searchEvents(query: query, from: today)
+        return try await ck.searchEvents(cloudKitText: cloudKitText, from: today)
     }
 }

@@ -36,21 +36,32 @@ nonisolated enum EventSearch {
             .map(String.init)
     }
 
-    /// The words CloudKit is asked for. Its tokens match whole words only,
-    /// so with two or more words the last one, which may still be half
-    /// typed, is left to `nameMatches`. A single word has to go as is.
-    static func tokens(for query: String) -> String {
-        let all = words(in: query)
-        return (all.count > 1 ? all.dropLast() : all[...]).joined(separator: " ")
+    /// The text CloudKit tokenizes, as typed so its own word rules apply
+    /// ("Mary's" stays one word). Its tokens match whole words only, so
+    /// with two or more words the last, which may still be half typed, is
+    /// left to `nameMatches`. A single word has to go as is.
+    static func cloudKitText(for query: String) -> String {
+        let typed = query.split(whereSeparator: \.isWhitespace)
+        return (typed.count > 1 ? typed.dropLast() : typed[...]).joined(separator: " ")
     }
 
-    /// The finished words as tokens, case- and accent-insensitive, from
+    /// Whether the query is one word, which CloudKit can only match whole.
+    static func isSingleWord(_ query: String) -> Bool {
+        !query.contains { $0.isWhitespace }
+    }
+
+    /// The CloudKit text as tokens, case- and accent-insensitive, from
     /// `start` on.
-    static func predicates(for query: String, from start: Date) -> [NSPredicate] {
+    static func predicates(for cloudKitText: String, from start: Date) -> [NSPredicate] {
         [
-            NSPredicate(format: "ALL tokenize(%@, 'Cdl') IN allTokens", tokens(for: query)),
+            NSPredicate(format: "ALL tokenize(%@, 'Cdl') IN allTokens", cloudKitText),
             NSPredicate(format: "date >= %@", start as NSDate),
         ]
+    }
+
+    /// CloudKit's matches whose name holds every word typed, in date order.
+    static func results(from matches: [Event], query: String) -> [Event] {
+        matches.filter { nameMatches($0, query: query) }
     }
 
     /// Every query word is a word of the name; the last may be the start
