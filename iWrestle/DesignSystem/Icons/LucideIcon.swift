@@ -23,7 +23,7 @@ enum Lucide {
     case map, list, slidersHorizontal
     case chevronLeft, chevronRight
     case share, calendar, mapPin, users, fileText, file, image
-    case mail, phone, bell, settings, trophy
+    case mail, phone, bell, settings, trophy, bookmark
     case plus, check, x, navigation, arrowUpRight
     case alertCircle, cloudOff, search, refreshCw
 
@@ -101,6 +101,8 @@ enum Lucide {
         case .plus:
             return [.line(x1: 12, y1: 5, x2: 12, y2: 19),
                     .line(x1: 5, y1: 12, x2: 19, y2: 12)]
+        case .bookmark:
+            return [.path("m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z")]
         case .check:
             return [.path("M20 6 9 17 4 12")]
         case .x:

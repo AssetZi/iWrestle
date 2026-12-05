@@ -42,7 +42,7 @@ final class CrossPromoTests: XCTestCase {
     /// "3" stands in for Matlas, the app organizers see more often.
     private func backgroundLaunch(_ apps: [PromotedApp]? = nil, now: Date = .now) -> CrossPromo {
         CrossPromo(apps: apps ?? self.apps, defaults: defaults, now: { now },
-                   fetchIcon: false, organizerAppID: "3")
+                   fetchIcon: false, organizerAppID: "3", reminderAppID: "2")
     }
 
     func testOrganizersSeeTheOrganizerAppEveryOtherTurn() {
@@ -176,7 +176,37 @@ final class CrossPromoTests: XCTestCase {
     /// one starts a new row there.
     func testCampaignTokensPerPlacement() {
         XCTAssertEqual(PromoCampaign.allCases.map(\.rawValue),
-                       ["iWrestle-list", "iWrestle-detail", "iWrestle-empty", "iWrestle-filtered", "iWrestle-settings"])
+                       ["iWrestle-list", "iWrestle-detail", "iWrestle-empty", "iWrestle-filtered",
+                        "iWrestle-settings", "iWrestle-reminder"])
         XCTAssertEqual(AppLinks.appStoreProviderToken, "125547798")
+    }
+
+    // MARK: - Reminder-opened detail
+
+    /// "2" stands in for Weight Wingman. The session shows "1", but a
+    /// detail opened from a reminder shows Weight Wingman with its own line.
+    func testReminderPlacementIsTheReminderAppOnItsOwnCampaign() {
+        let promo = launch()
+        XCTAssertEqual(promo.current?.app.id, "1")
+        let reminder = promo.reminderPlacement()
+        XCTAssertEqual(reminder?.placement.app.id, "2")
+        XCTAssertEqual(reminder?.placement.tagline, PromotedApp.reminderTagline)
+        XCTAssertEqual(reminder?.campaign, .reminder)
+    }
+
+    func testReminderFallsBackToTheSessionsAppWhenTheReminderAppIsDismissed() {
+        let promo = launch()
+        promo.dismiss(appID: "2")
+        XCTAssertEqual(promo.current?.app.id, "1", "dismissing the reminder app leaves the session's app")
+        let reminder = promo.reminderPlacement()
+        XCTAssertEqual(reminder?.placement, promo.current)
+        XCTAssertEqual(reminder?.campaign, .detail)
+    }
+
+    func testReminderShowsNothingWhenEverythingIsDismissed() {
+        let promo = launch()
+        promo.dismiss(appID: "2")
+        promo.dismiss()
+        XCTAssertNil(promo.reminderPlacement())
     }
 }

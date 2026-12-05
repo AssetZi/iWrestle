@@ -7,12 +7,16 @@
 
 import SwiftUI
 import MapKit
+import CloudKit
 
 struct HomeView: View {
     @Environment(CloudKitManager.self) var ck
     @Environment(LocationManager.self) var lm
     @Environment(LogoManager.self) var logos
+    @Environment(SavedEvents.self) private var saved
     @Binding var path: NavigationPath
+    /// A reminder tap's event, handed over by RootView.
+    @Binding var reminderToOpen: String?
     @Environment(\.tabBarInset) private var tabBarInset
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -40,6 +44,10 @@ struct HomeView: View {
     /// fetch shows none: it is usually no network, where the App Store card
     /// a tap opens can't load, and those taps would muddy both campaigns.
     @State private var emptyCampaign: PromoCampaign?
+    /// The save being fetched so it can open; its row shows a spinner.
+    @State private var openingSaved: String?
+    @State private var openTask: Task<Void, Never>?
+    @State private var openFailure: SavedOpenFailure?
 
     enum ViewMode { case list, map }
 
@@ -78,6 +86,8 @@ struct HomeView: View {
                 switch route {
                 case .eventDetail(let event):
                     EventDetailView(event: event)
+                case .reminderEvent(let event):
+                    EventDetailView(event: event, fromReminder: true)
                 default:
                     EmptyView()
                 }
@@ -109,6 +119,19 @@ struct HomeView: View {
                 viewState = .loading
                 reload()
             }
+            // RootView has already switched to this tab.
+            .onChange(of: reminderToOpen, initial: true) { _, recordName in
+                guard let recordName else { return }
+                reminderToOpen = nil
+                openSaved(recordName, fromReminder: true)
+            }
+            .alert(openFailure?.title ?? "", isPresented: Binding(
+                get: { openFailure != nil }, set: { if !$0 { openFailure = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(openFailure?.message ?? "")
+            }
             .sheet(isPresented: $showFilter) {
                 EventsFilterView(filters: filters, currentCount: loadedCount, searchState: loadState) { applied in
                     filters = applied
@@ -131,7 +154,10 @@ struct HomeView: View {
         case .loaded(let list):
             switch viewMode {
             case .list:
-                EventsListView(list: list, userLocation: distanceOrigin)
+                EventsListView(list: list, userLocation: distanceOrigin,
+                               saved: saved.upcoming, openingSaved: openingSaved) {
+                    openSaved($0.recordName, fromReminder: false)
+                }
                     .refreshable { await reload().value }
                     .transition(.opacity)
             case .map:
@@ -145,6 +171,16 @@ struct HomeView: View {
                 } else {
                     viewState = .loading
                     reload()
+                }
+            }
+            // Saves stay reachable when the feed has nothing to show.
+            .safeAreaInset(edge: .top) {
+                if !saved.upcoming.isEmpty {
+                    SavedSection(saved: saved.upcoming, openingSaved: openingSaved) {
+                        openSaved($0.recordName, fromReminder: false)
+                    }
+                    .padding(.horizontal, Theme.gutter)
+                    .padding(.top, 6)
                 }
             }
             // Nothing nearby is a dead end, so offer something else to try.
@@ -177,6 +213,56 @@ struct HomeView: View {
     private var loadedCount: Int? {
         if case .loaded(let list) = viewState { return list.events.count }
         return nil
+    }
+
+    // MARK: - Saved events
+
+    /// Looks a saved event up and opens it. From a reminder it replaces
+    /// whatever was pushed, so Back lands on the list, and it cancels a
+    /// row tap still loading. `SavedEvents` decides what the lookup means
+    /// for the save.
+    private func openSaved(_ recordName: String, fromReminder: Bool) {
+        if fromReminder {
+            openTask?.cancel()
+        } else if openTask != nil {
+            return
+        }
+        openingSaved = recordName
+        openTask = Task {
+            let lookup: Result<SavedEventLookup?, Error>
+            do {
+                lookup = .success(try await lookUpSaved(recordName))
+            } catch {
+                lookup = .failure(error)
+            }
+            // A reminder tap took over; its own task finishes the job.
+            guard !Task.isCancelled else { return }
+            openingSaved = nil
+            openTask = nil
+            switch saved.resolveOpen(recordName: recordName, lookup: lookup) {
+            case .open(let event):
+                if fromReminder {
+                    path = NavigationPath([AppRoute.reminderEvent(event)])
+                } else {
+                    path.append(AppRoute.eventDetail(event))
+                }
+            case .removed:
+                openFailure = .removed
+            case .offline:
+                openFailure = .offline
+            }
+        }
+    }
+
+    private func lookUpSaved(_ recordName: String) async throws -> SavedEventLookup? {
+        #if DEBUG
+        if MockEvents.isEnabled {
+            let event = (MockEvents.nearby + MockEvents.mine).first { $0.id.recordName == recordName }
+            return event.map(SavedEventLookup.same) ?? .gone
+        }
+        #endif
+        guard let save = saved.saved.first(where: { $0.recordName == recordName }) else { return .gone }
+        return try await ck.lookUp([save])[recordName]
     }
 
     // MARK: - Loading
@@ -271,6 +357,25 @@ struct HomeView: View {
             if !events.isEmpty { return events }
         }
         return []
+    }
+}
+
+/// Why a saved event could not open.
+enum SavedOpenFailure {
+    case offline, removed
+
+    var title: String {
+        switch self {
+        case .offline: "Couldn't open this event"
+        case .removed: "This event is no longer listed"
+        }
+    }
+
+    var message: String {
+        switch self {
+        case .offline: "Check your connection and try again."
+        case .removed: "It may have been cancelled. It was removed from Saved."
+        }
     }
 }
 

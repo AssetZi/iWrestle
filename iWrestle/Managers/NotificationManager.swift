@@ -51,6 +51,30 @@ final class NotificationManager {
         }
     }
 
+    func authorizationStatus() async -> UNAuthorizationStatus {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+    }
+
+    // MARK: - Saved-event reminders
+
+    /// Adds or replaces the night-before reminder for a save. Does nothing
+    /// once 7 PM the night before has passed, and iOS drops the request
+    /// when notifications are off.
+    func scheduleReminder(for event: SavedEvent) {
+        guard let request = SavedEventReminder.request(for: event) else { return }
+        // Added now, not in a Task, so an unsave right after removes it
+        // rather than racing it.
+        UNUserNotificationCenter.current().add(request) { [log] error in
+            if let error { log.error("Could not schedule reminder: \(error.localizedDescription)") }
+        }
+    }
+
+    func cancelReminders(ids: [String]) {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: ids)
+        center.removeDeliveredNotifications(withIdentifiers: ids)
+    }
+
     func openAppSettings() {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         if UIApplication.shared.canOpenURL(url) {
@@ -116,7 +140,7 @@ final class NotificationManager {
         }
     }
 
-    private static func isAuthorized(_ status: UNAuthorizationStatus) -> Bool {
+    static func isAuthorized(_ status: UNAuthorizationStatus) -> Bool {
         status == .authorized || status == .provisional
     }
 }

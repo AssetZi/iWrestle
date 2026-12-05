@@ -11,6 +11,9 @@ import CloudKit
 
 enum AppRoute: Hashable {
     case eventDetail(Event)
+    /// The detail screen opened from a night-before reminder, which shows
+    /// the reminder promo.
+    case reminderEvent(Event)
     case dashboard
     case editEvent(CKRecord.ID)
 }

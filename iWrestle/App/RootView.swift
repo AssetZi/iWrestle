@@ -14,6 +14,11 @@ enum AppTab: Hashable {
 struct RootView: View {
     @Environment(LocationManager.self) var locationManager
     @Environment(NotificationManager.self) var nm
+    @Environment(NotificationRouter.self) private var router
+    @Environment(CloudKitManager.self) private var ck
+    @Environment(SavedEvents.self) private var saved
+    /// A reminder tap's record name, for HomeView to open.
+    @State private var reminderToOpen: String?
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab: AppTab = .events
     @State private var homePath = NavigationPath()
@@ -30,7 +35,7 @@ struct RootView: View {
     var body: some View {
         ZStack {
             // Both tabs stay alive so switching never refetches or loses scroll.
-            HomeView(path: $homePath)
+            HomeView(path: $homePath, reminderToOpen: $reminderToOpen)
                 .opacity(selectedTab == .events ? 1 : 0)
                 .allowsHitTesting(selectedTab == .events)
                 .accessibilityHidden(selectedTab != .events)
@@ -53,14 +58,27 @@ struct RootView: View {
         .animation(Motion.normal, value: tabBarHidden)
         .onAppear(perform: locationManager.requestUserLocaiton)
         .task { await nm.requestPermission() }
+        .task { await reconcileSaves() }
         // Keyed on the fix: the first render has no location yet.
         .task(id: locationManager.userCoordinates?.latitude) {
             guard let location = locationManager.userLocation else { return }
             await nm.refreshWeeklyDigest(location: location)
         }
+        // Every notification lands on the Events tab. RootView is the one
+        // place that reads the tap; a reminder's event goes to HomeView.
+        .onChange(of: router.pending, initial: true) { _, tap in
+            guard let tap else { return }
+            router.pending = nil
+            selectedTab = .events
+            switch tap {
+            case .digest: homePath = NavigationPath()
+            case .savedEvent(let recordName): reminderToOpen = recordName
+            }
+        }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .active:
+                Task { await reconcileSaves() }
                 guard let location = locationManager.userLocation ?? LocationManager.lastKnownLocation else { return }
                 Task { await nm.refreshWeeklyDigest(location: location) }
             case .background:
@@ -69,6 +87,24 @@ struct RootView: View {
                 break
             }
         }
+    }
+}
+
+extension RootView {
+    /// Checks upcoming saves against CloudKit, at most every few hours, so
+    /// a reminder follows its event when the pipeline moves or removes it.
+    /// Offline leaves everything as it was.
+    fileprivate func reconcileSaves() async {
+        #if DEBUG
+        if MockEvents.isEnabled { return }
+        #endif
+        let upcoming = saved.upcoming
+        guard !upcoming.isEmpty, saved.beginReconcile() else { return }
+        guard let lookups = try? await ck.lookUp(upcoming) else {
+            saved.reconcileFailed()
+            return
+        }
+        saved.reconcile(lookups)
     }
 }
 

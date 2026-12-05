@@ -25,6 +25,39 @@ struct PromoSlot: View {
     }
 }
 
+/// The slot on a detail screen opened from a night-before reminder: Weight
+/// Wingman on its own campaign, or the session's app once that is
+/// dismissed (`CrossPromo.reminderPlacement()`). Read once when the screen
+/// appears, so dismissing one app never slides another in under the thumb.
+struct ReminderPromoSlot: View {
+    @Environment(CrossPromo.self) private var promo
+    @State private var shown: CrossPromo.ReminderPlacement?
+    @State private var resolved = false
+
+    var body: some View {
+        // A VStack, not a Group: a Group with no children drops `.task`,
+        // so the slot never filled.
+        VStack(spacing: 0) {
+            if let shown {
+                PromotedAppBanner(placement: shown.placement,
+                                  iconURL: shown.campaign == .reminder ? promo.reminderIconURL : promo.iconURL,
+                                  campaign: shown.campaign) {
+                    withAnimation(Motion.normal) {
+                        promo.dismiss(appID: shown.placement.app.id)
+                        self.shown = nil
+                    }
+                }
+            }
+        }
+        .task {
+            guard !resolved else { return }
+            resolved = true
+            shown = promo.reminderPlacement()
+            if shown?.campaign == .reminder { await promo.loadReminderIcon() }
+        }
+    }
+}
+
 struct PromotedAppBanner: View {
     let placement: CrossPromo.Placement
     let iconURL: URL?

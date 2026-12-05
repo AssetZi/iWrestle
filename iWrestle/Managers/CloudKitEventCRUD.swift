@@ -9,6 +9,32 @@ import Foundation
 import CloudKit
 import CoreLocation
 
+/// One record fetched by ID, as an event. Apart from the fetch so the
+/// gone-versus-unreachable rule can be tested without a container.
+nonisolated enum FetchedEvent {
+    /// The record exists but is missing a field the app needs.
+    struct Unreadable: Error {}
+    /// CloudKit's answer had no entry for the record.
+    struct Missing: Error {}
+
+    /// Nil only when the record no longer exists. Throws for anything
+    /// else, unreadable records included, so neither "offline" nor a
+    /// data bug is ever taken for "deleted".
+    static func decode(_ result: Result<CKRecord, Error>?) throws -> Event? {
+        switch result {
+        case .success(let record):
+            guard let event = Event(safeRecord: record) else { throw Unreadable() }
+            return event
+        case .failure(let error as CKError) where error.code == .unknownItem:
+            return nil
+        case .failure(let error):
+            throw error
+        case nil:
+            throw Missing()
+        }
+    }
+}
+
 /// How many events a screen is willing to load at once.
 ///
 /// The directory is national, so these are about what a phone can render
@@ -152,6 +178,52 @@ extension CloudKitManager {
         let results = try await database.records(for: [id], desiredKeys: [Event.Field.flyer])
         guard let result = results[id] else { return nil }
         return (try result.get()[Event.Field.flyer] as? CKAsset)?.fileURL
+    }
+
+    /// Where each save's event is now. The pipeline replaces a record
+    /// (new record name, old one deleted) whenever an event changes or its
+    /// date moves, so a missing record is looked for again by its exact
+    /// name near the saved date before it counts as gone. Saves that can't
+    /// be read are left out, so the caller leaves them alone. Throws when
+    /// CloudKit can't be reached.
+    func lookUp(_ saves: [SavedEvent]) async throws -> [String: SavedEventLookup] {
+        guard !saves.isEmpty else { return [:] }
+        let database = CKContainer.default().publicCloudDatabase
+        let ids = saves.map { CKRecord.ID(recordName: $0.recordName) }
+        let results = try await database.records(for: ids, desiredKeys: Event.Field.listKeys)
+
+        var lookups: [String: SavedEventLookup] = [:]
+        for save in saves {
+            let found: Event?
+            do {
+                found = try FetchedEvent.decode(results[CKRecord.ID(recordName: save.recordName)])
+            } catch {
+                continue
+            }
+            if let found {
+                lookups[save.recordName] = .same(found)
+            } else if let moved = try await findReplacement(for: save) {
+                lookups[save.recordName] = .moved(moved)
+            } else {
+                lookups[save.recordName] = .gone
+            }
+        }
+        return lookups
+    }
+
+    /// The one event with the save's exact name within
+    /// `SavedEventLookup.searchWindow` of its date, or nil if there are
+    /// none or several.
+    private func findReplacement(for save: SavedEvent) async throws -> Event? {
+        let window = SavedEventLookup.searchWindow
+        let predicates = [
+            NSPredicate(format: "%K == %@", Event.Field.name, save.name),
+            NSPredicate(format: "date >= %@ AND date < %@",
+                        save.date.addingTimeInterval(-window) as NSDate,
+                        save.date.addingTimeInterval(window) as NSDate),
+        ]
+        let matches = try await fetchEvents(predicates: predicates, limit: 2)
+        return matches.count == 1 ? matches[0] : nil
     }
 
     func updateEvent(_ event: Event, newFlyer: URL?, newLogo: URL?) async throws {
