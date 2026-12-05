@@ -129,8 +129,8 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
 
     /// Resolves the user's city for the "Events near {city}." title.
     func reverseGeocodeCity(_ location: CLLocation?) async {
-        guard let location else { return }
-        let city = await CityLookup.city(for: location)
+        // A failed lookup leaves the last city in place.
+        guard let location, let city = await CityLookup.city(for: location) else { return }
         await MainActor.run {
             // Location may have been turned off while the lookup ran.
             if isPermissionDenied != true { userCity = city }
