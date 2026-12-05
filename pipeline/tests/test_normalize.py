@@ -224,3 +224,36 @@ def test_a_ruling_frees_only_its_own_pair(monkeypatch, tmp_path):
     collect_cli.annotate_from_ledger(event)
     assert event["review"]["status"] == schema.STATUS_SKIP
     assert event["review"]["notes"][-1] == f"possible duplicate of {other}"
+
+
+def test_a_ruling_also_drops_the_nearby_note(monkeypatch, tmp_path):
+    from iwpipe import distinct
+
+    event, boys = _powerade(monkeypatch, tmp_path)
+    distinct.add(event["sourceKey"], boys)
+    other = "trackwrestling:canonsburg-open:2026-12-27"
+    # About 4 km north of the gym: past "same event", inside "check for duplicate".
+    up_the_road = {"latitude": event["location"]["latitude"] + 0.036, "longitude": event["location"]["longitude"]}
+    ledger.record(other, "production", "R3", "Canonsburg Open", day="2026-12-27", location=up_the_road)
+    collect_cli.annotate_from_ledger(event)
+    assert any(n.startswith(f"same day a few km from {other}") for n in event["review"]["notes"])
+
+    event["review"]["notes"] = []
+    distinct.add(event["sourceKey"], other)
+    collect_cli.annotate_from_ledger(event)
+    assert not any(n.startswith("same day a few km") for n in event["review"]["notes"])
+
+
+def test_a_damaged_distinct_file_stops_collect_before_the_scrape(monkeypatch, tmp_path, capsys):
+    from iwpipe import distinct
+
+    monkeypatch.setattr(distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    distinct.DISTINCT_PATH.write_text("[[")
+
+    def no_scrape(*args, **kwargs):
+        raise AssertionError("scraped with a damaged distinct.json")
+
+    monkeypatch.setattr(collect_cli, "make_session", no_scrape)
+    monkeypatch.setattr(sys, "argv", ["collect.py", "--source", "pywrestling"])
+    assert collect_cli.main() == 1
+    assert "is not valid JSON" in capsys.readouterr().out

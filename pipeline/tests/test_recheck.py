@@ -105,3 +105,30 @@ def test_a_newly_excluded_event_is_set_aside_and_an_approved_one_is_left_alone(m
     assert after[FLO]["review"]["status"] == schema.STATUS_SKIP
     assert after[FLO]["review"]["notes"] == ["excluded: same-date duplicate"]
     assert after[PYW]["review"]["status"] == schema.STATUS_APPROVED
+
+
+def test_a_pair_ruled_distinct_is_freed_by_recheck(tmp_path, monkeypatch):
+    from iwpipe import distinct
+
+    monkeypatch.setattr(distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    ledger.record(FLO, "development", "R1", "Everett Tournament", day="2026-12-12",
+                  location={"latitude": 40.01, "longitude": -78.37})
+    distinct.add(PYW, FLO)
+    event = _event(PYW, "Bloody Run Brawl", schema.STATUS_SKIP, [f"possible duplicate of {FLO}"])
+    after = _run(tmp_path, monkeypatch, [event])[PYW]
+    assert after["review"]["status"] == schema.STATUS_PENDING
+    assert after["review"]["notes"] == []
+
+
+def test_a_damaged_distinct_file_stops_recheck_before_it_writes(tmp_path, monkeypatch, capsys):
+    from iwpipe import distinct
+
+    monkeypatch.setattr(distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    distinct.DISTINCT_PATH.write_text("[[")
+    path = tmp_path / "events.pywrestling.20261005.json"
+    schema.dump(path, "pywrestling", [_event(PYW, "Bloody Run Brawl", schema.STATUS_SKIP, [f"possible duplicate of {FLO}"])])
+    written = path.read_text()
+    monkeypatch.setattr(sys, "argv", ["recheck.py", str(path)])
+    assert recheck_cli.main() == 1
+    assert "is not valid JSON" in capsys.readouterr().out
+    assert path.read_text() == written
