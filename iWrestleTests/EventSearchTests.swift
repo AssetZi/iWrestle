@@ -38,13 +38,14 @@ final class EventSearchTests: XCTestCase {
         XCTAssertTrue(predicates[1].predicateFormat.hasPrefix("date >= "))
     }
 
-    /// CloudKit tokens are whole words: "Rumb" finds nothing. The last of
-    /// several words is left out of the query and matched on the phone.
+    /// CloudKit tokens are whole words: "Rumb" finds nothing. Every word is
+    /// tried first; the fallback leaves a half-typed last word to the phone.
     func testTheLastOfSeveralWordsStaysOffTheQuery() {
-        XCTAssertEqual(EventSearch.cloudKitText(for: "Rumble"), "Rumble")
-        XCTAssertEqual(EventSearch.cloudKitText(for: "Rise of the Knig"), "Rise of the")
+        XCTAssertEqual(EventSearch.cloudKitTexts(for: "Rumble"), ["Rumble"])
+        // Every word first, so a finished "Marys" narrows the query.
+        XCTAssertEqual(EventSearch.cloudKitTexts(for: "Rise of the Knig"), ["Rise of the Knig", "Rise of the"])
         // As typed, so CloudKit's tokenizer decides what an apostrophe does.
-        XCTAssertEqual(EventSearch.cloudKitText(for: "St. Mary's Duals"), "St. Mary's")
+        XCTAssertEqual(EventSearch.cloudKitTexts(for: "St. Mary's Duals"), ["St. Mary's Duals", "St. Mary's"])
         XCTAssertTrue(EventSearch.isSingleWord("Rumb"))
         XCTAssertFalse(EventSearch.isSingleWord("River Rumb"))
     }

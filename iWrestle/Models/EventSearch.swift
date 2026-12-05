@@ -36,13 +36,15 @@ nonisolated enum EventSearch {
             .map(String.init)
     }
 
-    /// The text CloudKit tokenizes, as typed so its own word rules apply
-    /// ("Mary's" stays one word). Its tokens match whole words only, so
-    /// with two or more words the last, which may still be half typed, is
-    /// left to `nameMatches`. A single word has to go as is.
-    static func cloudKitText(for query: String) -> String {
+    /// The texts CloudKit is asked for, in order, as typed so its own word
+    /// rules apply ("Mary's" stays one word). Its tokens match whole words
+    /// only, so every word goes first; if that finds no name, the last word
+    /// may be half typed, and the second text leaves it to `nameMatches`.
+    static func cloudKitTexts(for query: String) -> [String] {
         let typed = query.split(whereSeparator: \.isWhitespace)
-        return (typed.count > 1 ? typed.dropLast() : typed[...]).joined(separator: " ")
+        let all = typed.joined(separator: " ")
+        guard typed.count > 1 else { return [all] }
+        return [all, typed.dropLast().joined(separator: " ")]
     }
 
     /// Whether the query is one word, which CloudKit can only match whole.

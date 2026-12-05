@@ -14,12 +14,13 @@ struct EventSearchView: View {
     @Environment(LogoManager.self) private var logos
 
     @State private var text = ""
-    /// Bumped by Try again so the same text searches again.
+    /// Bumped by Try again and by the keyboard's Search key, so the text
+    /// in the field is searched even if a keystroke didn't restart it.
     @State private var attempt = 0
     @State private var phase: Phase = .idle
-    /// The last CloudKit answer, so finishing the last word or coming back
-    /// from a result filters again instead of fetching again.
-    @State private var fetched: Fetched?
+    /// CloudKit answers by text for this visit, so a fallback, a return
+    /// from a result or a retyped word filters again instead of fetching.
+    @State private var fetched: [String: [Event]] = [:]
     @State private var didFocus = false
     @FocusState private var fieldFocused: Bool
 
@@ -27,7 +28,9 @@ struct EventSearchView: View {
         case idle
         case searching
         case results(Results)
-        case empty(query: String)
+        /// `capped`: CloudKit's answer hit the ceiling, so a match may exist
+        /// past it.
+        case empty(query: String, capped: Bool)
         case failed
     }
 
@@ -36,12 +39,6 @@ struct EventSearchView: View {
         let groups: [(day: Date, events: [Event])]
         /// CloudKit hit `EventSearch.ceiling`, so later events may be missing.
         let capped: Bool
-    }
-
-    private struct Fetched {
-        let cloudKitText: String
-        let attempt: Int
-        let matches: [Event]
     }
 
     private struct SearchKey: Equatable {
@@ -86,6 +83,7 @@ struct EventSearchView: View {
                 .textInputAutocapitalization(.words)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
+                .onSubmit { attempt += 1 }
                 .focused($fieldFocused)
                 .tint(Theme.gold)
             if !text.isEmpty {
@@ -118,14 +116,21 @@ struct EventSearchView: View {
             GoldSpinner(size: 20)
         case .results(let results):
             resultsList(results)
-        case .empty(let query):
-            message(EventSearch.isSingleWord(query)
-                    ? "No event names have the word \"\(query)\". Search matches whole words, so finish the word."
-                    : "No upcoming events with \"\(query)\" in the name.")
+        case .empty(let query, let capped):
+            if capped {
+                message("Too many events mention \"\(query)\" to show them all. Add another word from the name.")
+            } else if EventSearch.isSingleWord(query) {
+                message("No upcoming event names have the word \"\(query)\". Search matches whole words, so check the spelling or finish the word.")
+            } else {
+                message("No upcoming events with \"\(query)\" in the name.")
+            }
         case .failed:
             VStack(spacing: 14) {
                 message("Couldn't search. Check your connection and try again.")
-                SecondaryButton(title: "Try again") { attempt += 1 }
+                SecondaryButton(title: "Try again") {
+                    fetched = [:]
+                    attempt += 1
+                }
             }
         }
     }
@@ -175,28 +180,34 @@ struct EventSearchView: View {
             phase = .idle
             return
         }
-        let cloudKitText = EventSearch.cloudKitText(for: query)
-        let matches: [Event]
-        if let fetched, fetched.cloudKitText == cloudKitText, fetched.attempt == attempt {
-            matches = fetched.matches
-        } else {
-            do { try await Task.sleep(for: EventSearch.debounce) } catch { return }
-            if case .results = phase {} else { phase = .searching }
-            do {
-                matches = try await fetch(cloudKitText)
-            } catch {
+        var found: [Event] = []
+        var capped = false
+        for cloudKitText in EventSearch.cloudKitTexts(for: query) {
+            let matches: [Event]
+            if let cached = fetched[cloudKitText] {
+                matches = cached
+            } else {
+                do { try await Task.sleep(for: EventSearch.debounce) } catch { return }
+                // No stale results under new text while CloudKit answers.
+                phase = .searching
+                do {
+                    matches = try await fetch(cloudKitText)
+                } catch {
+                    guard !Task.isCancelled else { return }
+                    phase = .failed
+                    return
+                }
                 guard !Task.isCancelled else { return }
-                phase = .failed
-                return
+                fetched[cloudKitText] = matches
             }
-            guard !Task.isCancelled else { return }
-            fetched = Fetched(cloudKitText: cloudKitText, attempt: attempt, matches: matches)
+            found = EventSearch.results(from: matches, query: query)
+            capped = matches.count >= EventSearch.ceiling
+            if !found.isEmpty { break }
         }
 
-        let found = EventSearch.results(from: matches, query: query)
         phase = found.isEmpty
-            ? .empty(query: query)
-            : .results(Results(groups: found.groupedByDay(), capped: matches.count >= EventSearch.ceiling))
+            ? .empty(query: query, capped: capped)
+            : .results(Results(groups: found.groupedByDay(), capped: capped))
         await logos.load(found)
     }
 
