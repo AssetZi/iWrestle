@@ -20,11 +20,32 @@ struct EventFilters: Hashable {
 
     var isDefault: Bool { self == .default }
 
+    /// The filters a search actually uses. Distance is ignored while
+    /// searching from a state: miles from its centre mean nothing to the
+    /// family. The badge, the load and the filter sheet all go through this.
+    func effective(searchState: USState?) -> EventFilters {
+        var effective = self
+        if searchState != nil { effective.distance = .any }
+        return effective
+    }
+
+    /// How far from a picked state's centre a filtered search reaches. Wide
+    /// enough to cover most of a big state from its middle.
+    static let stateRadiusMiles: Double = 500
+
     /// Nil when a distance filter is requested without a user location.
-    func predicates(userLocation: CLLocation?) -> [NSPredicate]? {
+    /// With `searchState` (location off) the distance choice is ignored and
+    /// the search stays within `stateRadiusMiles` of the state's centre.
+    func predicates(userLocation: CLLocation?, searchState: USState? = nil) -> [NSPredicate]? {
         var predicates: [NSPredicate] = []
 
-        if distance != .any {
+        if let searchState {
+            predicates.append(NSPredicate(
+                format: "distanceToLocation:fromLocation:(location, %@) < %f",
+                searchState.center,
+                Self.stateRadiusMiles.milesToMeters
+            ))
+        } else if distance != .any {
             guard let userLocation else { return nil }
             predicates.append(NSPredicate(
                 format: "distanceToLocation:fromLocation:(location, %@) < %f",
