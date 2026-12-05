@@ -3174,6 +3174,11 @@
     "name": "Cliff Keen Independence Invitational",
     "reason": "invitational"
   },
+  "trackwrestling:colosseum-classic-2026-day-1:2026-12-04": {
+    "at": "2026-12-05T13:26:35+00:00",
+    "name": "Colosseum Classic 2026 Day 1",
+    "reason": "same-date duplicate of flowrestling:2026-colosseum-classic:2026-12-04"
+  },
   "trackwrestling:cvywa-south-valley-asso-duals-27:2027-01-23": {
     "at": "2026-09-22T11:20:56+00:00",
     "name": "CVYWA South Valley Asso Duals 27",
