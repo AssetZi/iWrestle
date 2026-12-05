@@ -110,6 +110,7 @@ def test_twins_get_their_own_asset_folders(tmp_path, monkeypatch):
 
 def test_ledger_notes_use_the_final_key(tmp_path, monkeypatch):
     monkeypatch.setattr(ledger, "LEDGER_PATH", tmp_path / "pushed.json")
+    monkeypatch.setattr("iwpipe.distinct.DISTINCT_PATH", tmp_path / "distinct.json")
     ledger.record("flowrestling:interstate-classic:2026-10-17:2gPX", "production", "R", "Interstate Classic", day="2026-10-17")
     event = raw(sourceKey="flowrestling:interstate-classic:2026-10-17:2gPX", date="2026-10-17T16:00:00Z")
     event["source"] = "flowrestling"
@@ -125,6 +126,7 @@ def test_a_corrected_name_survives_collect_and_clears_the_year_flag(monkeypatch,
     monkeypatch.setattr(ledger, "LEDGER_PATH", tmp_path / "pushed.json")
     monkeypatch.setattr(exclusions, "EXCLUDED_PATH", tmp_path / "excluded.json")
     monkeypatch.setattr(renames, "RENAMED_PATH", tmp_path / "renamed.json")
+    monkeypatch.setattr("iwpipe.distinct.DISTINCT_PATH", tmp_path / "distinct.json")
     renames.RENAMED_PATH.write_text('{"%s": "2027 BGS Brawl #1 - Concord NH"}' % key)
 
     event = schema.blank_event("flowrestling")

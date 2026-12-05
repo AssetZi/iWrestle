@@ -196,10 +196,12 @@ dated 2027). Put the source key and the corrected name in
 `data/renamed.json` (committed): every collect then uses that name, drops
 the `name says ...` flag, and keeps the same key, so it stays one record.
 
-Two listings a few kilometres and a day or two apart are treated as one
-event: collect sets the second aside and triage keeps one. When they are
-two events, add the pair of keys to `data/distinct.json` (committed), and
-collect, recheck and triage leave both alone.
+Two listings from different sources within two kilometres and two days of
+each other are treated as one event, and collect sets the second aside.
+Triage settles a pair on the same date by keeping one; a pair on different
+dates waits for a person. When they are two events, add the pair of keys to
+`data/distinct.json` (committed), and collect, recheck and triage leave
+both alone.
 
 ## Duplicates
 

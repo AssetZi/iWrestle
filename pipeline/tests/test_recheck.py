@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bin"))
 
 import recheck as recheck_cli  # noqa: E402
 
-from iwpipe import exclusions, ledger, renames, schema  # noqa: E402
+from iwpipe import distinct, exclusions, ledger, renames, schema  # noqa: E402
 
 FLO = "flowrestling:everett-tournament:2026-12-12"
 PYW = "pywrestling:bloody-run-brawl:2026-12-12"
@@ -19,6 +19,7 @@ def _temp_data(monkeypatch, tmp_path):
     monkeypatch.setattr(ledger, "LEDGER_PATH", tmp_path / "pushed.json")
     monkeypatch.setattr(exclusions, "EXCLUDED_PATH", tmp_path / "excluded.json")
     monkeypatch.setattr(renames, "RENAMED_PATH", tmp_path / "renamed.json")
+    monkeypatch.setattr(distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
 
 
 def _event(key, name, status, notes):
@@ -108,9 +109,6 @@ def test_a_newly_excluded_event_is_set_aside_and_an_approved_one_is_left_alone(m
 
 
 def test_a_pair_ruled_distinct_is_freed_by_recheck(tmp_path, monkeypatch):
-    from iwpipe import distinct
-
-    monkeypatch.setattr(distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
     ledger.record(FLO, "development", "R1", "Everett Tournament", day="2026-12-12",
                   location={"latitude": 40.01, "longitude": -78.37})
     distinct.add(PYW, FLO)
@@ -121,9 +119,6 @@ def test_a_pair_ruled_distinct_is_freed_by_recheck(tmp_path, monkeypatch):
 
 
 def test_a_damaged_distinct_file_stops_recheck_before_it_writes(tmp_path, monkeypatch, capsys):
-    from iwpipe import distinct
-
-    monkeypatch.setattr(distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
     distinct.DISTINCT_PATH.write_text("[[")
     path = tmp_path / "events.pywrestling.20261005.json"
     schema.dump(path, "pywrestling", [_event(PYW, "Bloody Run Brawl", schema.STATUS_SKIP, [f"possible duplicate of {FLO}"])])
