@@ -17,6 +17,25 @@ import CoreLocation
 /// `Event.Field.listKeys`). The logo, about 9 KB, follows through
 /// `LogoManager`; the flyer, ~20 KB on average and up to 5 MB, only when
 /// the detail screen asks. Counting fetches no fields at all.
+/// One record fetched by ID, as an event. Apart from the fetch so the
+/// gone-versus-unreachable rule can be tested without a container.
+nonisolated enum FetchedEvent {
+    /// Nil when the record no longer exists (or no longer decodes); throws
+    /// any other error, so "offline" is never taken for "deleted".
+    static func decode(_ result: Result<CKRecord, Error>?) throws -> Event? {
+        switch result {
+        case .success(let record):
+            return Event(safeRecord: record)
+        case .failure(let error as CKError) where error.code == .unknownItem:
+            return nil
+        case .failure(let error):
+            throw error
+        case nil:
+            return nil
+        }
+    }
+}
+
 nonisolated enum FetchLimits {
     /// Home: a month within 250 miles. Dense in the Northeast, never near
     /// this on a normal weekend.
@@ -161,15 +180,7 @@ extension CloudKitManager {
         let database = CKContainer.default().publicCloudDatabase
         let id = CKRecord.ID(recordName: recordName)
         let results = try await database.records(for: [id], desiredKeys: Event.Field.listKeys)
-        guard let result = results[id] else { return nil }
-        switch result {
-        case .success(let record):
-            return Event(safeRecord: record)
-        case .failure(let error as CKError) where error.code == .unknownItem:
-            return nil
-        case .failure(let error):
-            throw error
-        }
+        return try FetchedEvent.decode(results[id])
     }
 
     func updateEvent(_ event: Event, newFlyer: URL?, newLogo: URL?) async throws {

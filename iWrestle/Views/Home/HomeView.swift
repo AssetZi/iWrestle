@@ -176,25 +176,30 @@ struct HomeView: View {
     // MARK: - Saved events
 
     /// Fetches a saved event and opens it. From a reminder it replaces
-    /// whatever was pushed, so Back lands on the list. Offline keeps the
-    /// save; an event that is gone is unsaved.
+    /// whatever was pushed, so Back lands on the list, and it goes ahead
+    /// even if a row tap is still loading. `SavedEvents` decides what a
+    /// missing or unreachable event means for the save.
     private func openSaved(_ recordName: String, fromReminder: Bool) {
-        guard openingSaved == nil else { return }
+        guard fromReminder || openingSaved == nil else { return }
         openingSaved = recordName
         Task {
-            defer { openingSaved = nil }
+            defer { if openingSaved == recordName { openingSaved = nil } }
+            let fetched: Result<Event?, Error>
             do {
-                guard let event = try await fetchSaved(recordName) else {
-                    saved.unsave(recordName: recordName)
-                    openFailure = .removed
-                    return
-                }
+                fetched = .success(try await fetchSaved(recordName))
+            } catch {
+                fetched = .failure(error)
+            }
+            switch saved.resolveOpen(recordName: recordName, fetched: fetched) {
+            case .open(let event):
                 if fromReminder {
                     path = NavigationPath([AppRoute.reminderEvent(event)])
                 } else {
                     path.append(AppRoute.eventDetail(event))
                 }
-            } catch {
+            case .removed:
+                openFailure = .removed
+            case .offline:
                 openFailure = .offline
             }
         }

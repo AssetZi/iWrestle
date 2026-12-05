@@ -62,12 +62,10 @@ final class NotificationManager {
     /// when notifications are off.
     func scheduleReminder(for event: SavedEvent) {
         guard let request = SavedEventReminder.request(for: event) else { return }
-        Task {
-            do {
-                try await UNUserNotificationCenter.current().add(request)
-            } catch {
-                log.error("Could not schedule reminder: \(error.localizedDescription)")
-            }
+        // Added now, not in a Task, so an unsave right after removes it
+        // rather than racing it.
+        UNUserNotificationCenter.current().add(request) { [log] error in
+            if let error { log.error("Could not schedule reminder: \(error.localizedDescription)") }
         }
     }
 
@@ -142,7 +140,7 @@ final class NotificationManager {
         }
     }
 
-    private static func isAuthorized(_ status: UNAuthorizationStatus) -> Bool {
+    static func isAuthorized(_ status: UNAuthorizationStatus) -> Bool {
         status == .authorized || status == .provisional
     }
 }

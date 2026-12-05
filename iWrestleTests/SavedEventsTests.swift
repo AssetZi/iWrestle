@@ -8,6 +8,7 @@
 //
 
 import XCTest
+import CloudKit
 @testable import iWrestle
 
 final class SavedEventsTests: XCTestCase {
@@ -32,7 +33,9 @@ final class SavedEventsTests: XCTestCase {
 
     private func store(now: Date? = nil) -> SavedEvents {
         let at = now ?? self.now
-        return SavedEvents(defaults: defaults, now: { at },
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        return SavedEvents(defaults: defaults, now: { at }, calendar: utc,
                            schedule: { [unowned self] in scheduled.append($0.recordName) },
                            cancel: { [unowned self] in cancelled.append(contentsOf: $0) })
     }
@@ -74,6 +77,75 @@ final class SavedEventsTests: XCTestCase {
         XCTAssertFalse(s.isSaved("e0"))
         XCTAssertTrue(s.isSaved("new"))
         XCTAssertEqual(cancelled, [SavedEventReminder.identifier(recordName: "e0")])
+    }
+
+    /// Saving this weekend's event with 50 later saves must keep it.
+    func testTheCapNeverDropsTheSaveJustMade() {
+        let s = store()
+        for i in 0..<SavedEvents.limit {
+            s.save(saved("e\(i)", daysFromNow: Double(i + 10)))
+        }
+        s.save(saved("soon", daysFromNow: 2))
+        XCTAssertTrue(s.isSaved("soon"))
+        XCTAssertFalse(s.isSaved("e0"))
+        XCTAssertEqual(scheduled.last, "soon")
+    }
+
+    func testRefreshMovesAMovedEventsReminder() {
+        let s = store()
+        s.save(saved("a", daysFromNow: 3))
+        scheduled = []
+        var moved = saved("a", daysFromNow: 10)
+        moved.name = "Event a (new date)"
+        s.refresh(moved)
+        XCTAssertEqual(s.saved.first?.date, moved.date)
+        XCTAssertEqual(scheduled, ["a"])
+        XCTAssertEqual(store().saved.first?.date, moved.date, "persisted")
+
+        s.refresh(moved)
+        XCTAssertEqual(scheduled, ["a"], "an unchanged snapshot schedules nothing")
+        s.refresh(saved("not-saved", daysFromNow: 4))
+        XCTAssertFalse(s.isSaved("not-saved"))
+    }
+
+    // MARK: - Opening a save
+
+    private func liveEvent() -> Event {
+        Event(safeRecord: TestRecords.event(name: "Interstate Classic"))!
+    }
+
+    func testOpeningAnEventThatIsGoneUnsavesIt() {
+        let s = store()
+        s.save(saved("a", daysFromNow: 3))
+        XCTAssertEqual(s.resolveOpen(recordName: "a", fetched: .success(nil)), .removed)
+        XCTAssertFalse(s.isSaved("a"))
+    }
+
+    func testOpeningWhileOfflineKeepsTheSave() {
+        let s = store()
+        s.save(saved("a", daysFromNow: 3))
+        let offline = CKError(.networkUnavailable)
+        XCTAssertEqual(s.resolveOpen(recordName: "a", fetched: .failure(offline)), .offline)
+        XCTAssertTrue(s.isSaved("a"))
+        XCTAssertTrue(cancelled.isEmpty)
+    }
+
+    func testOpeningAFoundEventRefreshesTheSnapshot() {
+        let s = store()
+        let event = liveEvent()
+        let name = event.id.recordName
+        s.save(SavedEvent(recordName: name, name: "Old name", date: now, type: "Camp", shortAddress: ""))
+        XCTAssertEqual(s.resolveOpen(recordName: name, fetched: .success(event)), .open(event))
+        XCTAssertEqual(s.saved.first?.name, "Interstate Classic")
+    }
+
+    /// The fetch's error mapping: only "unknown item" means gone.
+    func testOnlyAMissingRecordDecodesAsGone() throws {
+        XCTAssertNil(try FetchedEvent.decode(.failure(CKError(.unknownItem))))
+        XCTAssertNil(try FetchedEvent.decode(nil))
+        XCTAssertNotNil(try FetchedEvent.decode(.success(TestRecords.event())))
+        XCTAssertThrowsError(try FetchedEvent.decode(.failure(CKError(.networkUnavailable))))
+        XCTAssertThrowsError(try FetchedEvent.decode(.failure(CKError(.networkFailure))))
     }
 
     func testLaunchPrunesSavesMoreThanADayPast() {

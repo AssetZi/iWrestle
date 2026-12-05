@@ -102,7 +102,11 @@ struct EventDetailView: View {
                 .presentationDetents([.medium, .large])
         }
         .navigationDestination(item: $flyerURL) { PDFQuickLookView(url: $0) }
-        .onAppear { requestReviewIfAppropriate() }
+        .onAppear {
+            requestReviewIfAppropriate()
+            // The organizer may have moved the date since it was saved.
+            saved.refresh(SavedEvent(event))
+        }
     }
 
     // MARK: - Sections
@@ -291,7 +295,7 @@ struct EventDetailView: View {
             guard !saved.isSaved(recordName) else { return }
             withAnimation(Motion.normal) {
                 saved.save(snapshot)
-                showNotificationsHint = !(status == .authorized || status == .provisional || status == .ephemeral)
+                showNotificationsHint = !NotificationManager.isAuthorized(status)
             }
         }
     }

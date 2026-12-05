@@ -48,6 +48,7 @@ final class SavedEvents {
 
     private let defaults: UserDefaults
     private let now: () -> Date
+    private let calendar: Calendar
     private let schedule: (SavedEvent) -> Void
     private let cancel: ([String]) -> Void
     private static let key = "savedEvents.v1"
@@ -61,10 +62,12 @@ final class SavedEvents {
     ///   - cancel: removes reminders by notification identifier.
     init(defaults: UserDefaults = .standard,
          now: @escaping () -> Date = { .now },
+         calendar: Calendar = .current,
          schedule: @escaping (SavedEvent) -> Void,
          cancel: @escaping ([String]) -> Void) {
         self.defaults = defaults
         self.now = now
+        self.calendar = calendar
         self.schedule = schedule
         self.cancel = cancel
         if let data = defaults.data(forKey: Self.key),
@@ -80,20 +83,56 @@ final class SavedEvents {
 
     /// Saves dated today or later, soonest first.
     var upcoming: [SavedEvent] {
-        let today = Calendar.current.startOfDay(for: now())
+        let today = calendar.startOfDay(for: now())
         return saved.filter { $0.date >= today }.sorted { $0.date < $1.date }
     }
 
     func save(_ event: SavedEvent) {
         saved.removeAll { $0.recordName == event.recordName }
-        saved.append(event)
-        if saved.count > Self.limit,
+        // At the cap the earliest other save makes room, never this one.
+        if saved.count >= Self.limit,
            let earliest = saved.min(by: { $0.date < $1.date }) {
             saved.removeAll { $0.recordName == earliest.recordName }
             cancel([SavedEventReminder.identifier(recordName: earliest.recordName)])
         }
+        saved.append(event)
         persist()
-        if isSaved(event.recordName) { schedule(event) }
+        schedule(event)
+    }
+
+    /// Replaces a save's snapshot with the event as it is now, so a moved
+    /// date moves the reminder and the Home row too. Ignores events that
+    /// aren't saved and snapshots that haven't changed.
+    func refresh(_ event: SavedEvent) {
+        guard let index = saved.firstIndex(where: { $0.recordName == event.recordName }),
+              saved[index] != event else { return }
+        saved[index] = event
+        persist()
+        schedule(event)
+    }
+
+    enum OpenOutcome: Equatable {
+        case open(Event)
+        /// The record is gone; the save was removed.
+        case removed
+        /// CloudKit couldn't be reached; the save is kept.
+        case offline
+    }
+
+    /// What opening a save comes to, given the fetch: a deleted event is
+    /// unsaved, an unreachable one is kept, a found one refreshes its
+    /// snapshot.
+    func resolveOpen(recordName: String, fetched: Result<Event?, Error>) -> OpenOutcome {
+        switch fetched {
+        case .success(let event?):
+            refresh(SavedEvent(event))
+            return .open(event)
+        case .success(nil):
+            unsave(recordName: recordName)
+            return .removed
+        case .failure:
+            return .offline
+        }
     }
 
     func unsave(recordName: String) {

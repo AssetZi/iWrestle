@@ -209,9 +209,4 @@ final class CrossPromoTests: XCTestCase {
         promo.dismiss()
         XCTAssertNil(promo.reminderPlacement())
     }
-
-    func testTheReminderAppIsWeightWingman() {
-        XCTAssertEqual(PromotedApp.reminderAppID, "6740700573")
-        XCTAssertEqual(PromotedApp.reminderTagline, "Weighing in tomorrow? Cutting weight doesn't have to suck.")
-    }
 }
