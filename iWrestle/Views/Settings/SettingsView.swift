@@ -53,6 +53,8 @@ struct SettingsView: View {
                     }
                 case .eventDetail(let event), .reminderEvent(let event):
                     EventDetailView(event: event)
+                case .search:
+                    EmptyView()
                 }
             }
             .sheet(isPresented: $showAddSheet) {

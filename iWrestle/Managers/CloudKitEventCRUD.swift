@@ -108,6 +108,15 @@ extension CloudKitManager {
                         desiredKeys: Event.Field.listKeys, decode: Event.init(safeRecord:))
     }
 
+    /// Upcoming events whose name holds every word of `query`, soonest
+    /// first. CloudKit narrows by token across all searchable fields;
+    /// `EventSearch.nameMatches` drops the address and contact matches.
+    func searchEvents(query: String, from start: Date) async throws -> [Event] {
+        let matches = try await fetchEvents(predicates: EventSearch.predicates(for: query, from: start),
+                                            limit: EventSearch.ceiling)
+        return matches.filter { EventSearch.nameMatches($0, query: query) }
+    }
+
     /// How many events match, up to `ceiling`. Asks for no fields, so only
     /// record IDs cross the network: no logos, no flyers.
     func countEvents(predicates: [NSPredicate], ceiling: Int = FetchLimits.filtered) async throws -> Int {
