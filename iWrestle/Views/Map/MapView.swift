@@ -46,8 +46,8 @@ struct MapView: View {
         .locationPicker(isPresented: $showPicker) { mapItem in
             // The picker's Select button is disabled unless fullAddress exists;
             // this guard keeps the invariant true even if that ever changes.
-            if let mapItem, let picked = mapItem.address?.fullAddress {
-                selectedLocation = mapItem.location.coordinate
+            if let mapItem, let picked = mapItem.fullAddress {
+                selectedLocation = mapItem.coordinate
                 address = picked
             }
         }

@@ -41,7 +41,7 @@ fileprivate struct LocationPickerView: View {
 
     @Environment(\.openURL) private var openURL
 
-    private var chosenAddress: String? { chosenMapItem?.address?.fullAddress }
+    private var chosenAddress: String? { chosenMapItem?.fullAddress }
     private var canSelect: Bool { chosenAddress != nil }
     private var selectButtonTitle: String {
         if chosenMapItem == nil { return "Tap a place to select it" }
@@ -122,7 +122,7 @@ fileprivate struct LocationPickerView: View {
         Map(position: $manager.position, selection: $selectedMapItem){
             UserAnnotation()
             ForEach(manager.searchResults, id: \.self) { item in
-                let coord = item.location.coordinate
+                let coord = item.coordinate
                 Marker(item.name ?? "Place", coordinate: coord)
                     .tag(item)
                     .tint(item == chosenMapItem ? Theme.gold : Theme.slate400)
@@ -272,7 +272,7 @@ fileprivate struct LocationPickerView: View {
                     Text(mapItem.name ?? "")
                         .font(.rowTitle)
                         .foregroundStyle(Theme.textPrimary)
-                    Text(mapItem.address?.fullAddress ?? "")
+                    Text(mapItem.fullAddress ?? "")
                         .font(.body12).foregroundStyle(Theme.textTertiary)
                 }
                 Spacer(minLength: 0)
