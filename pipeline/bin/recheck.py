@@ -5,7 +5,8 @@
 
 Collect sets an event aside as a possible duplicate when its look-alike is
 in the ledger. Once a person (or the triage rules) has excluded one of the
-pair, the other is free to go out, but only a new collect used to notice.
+pair, or ruled the pair two events in data/distinct.json, the other is free
+to go out, but only a new collect used to notice.
 This redoes just that step: exclusions, corrected names, where each event
 already is, and look-alikes. It also sets aside dual meets and invitationals,
 rules that read only the name. Listings, assets and miss counts are untouched.
@@ -49,6 +50,9 @@ def main() -> int:
     parser.add_argument("file", type=Path)
     args = parser.parse_args()
 
+    apart = collect_cli.load_rulings()
+    if apart is None:
+        return 1
     payload = schema.load(args.file)
     events = payload["events"]
     before = {e["sourceKey"]: e["review"]["status"] for e in events}
@@ -60,7 +64,7 @@ def main() -> int:
                     collect_cli.flag_dual(event)
                 if "invitational" not in event["review"]["notes"]:
                     collect_cli.flag_invitational(event)
-                collect_cli.annotate_from_ledger(event)
+                collect_cli.annotate_from_ledger(event, apart)
     except ledger.LedgerError as error:
         print(f"{RED}{error}{RESET}")
         return 1

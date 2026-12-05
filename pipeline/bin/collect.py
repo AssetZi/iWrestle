@@ -26,7 +26,7 @@ import _bootstrap  # noqa: F401
 
 import requests
 
-from iwpipe import assets, exclusions, geocode, ledger, level, mapping, netcheck, pdftext, renames, schema
+from iwpipe import assets, distinct, exclusions, geocode, ledger, level, mapping, netcheck, pdftext, renames, schema
 from iwpipe.collectors import COLLECTORS
 from iwpipe.config import DATA_DIR, DEFAULT_CONTACT_EMAIL, INCLUDE_COLLEGE
 from iwpipe.http import make_session
@@ -223,8 +223,22 @@ def attach_assets(event, session, *, site_emails=frozenset(), refresh_assets=Fal
 
 # --- Against the ledger --------------------------------------------------------
 
-def annotate_from_ledger(event) -> None:
-    """Exclusions, where it already is, and look-alikes from other sources."""
+def load_rulings() -> set[frozenset[str]] | None:
+    """data/distinct.json, or None with the reason printed when it is damaged."""
+    try:
+        return distinct.load()
+    except ValueError as error:
+        print(f"{RED}{error}{RESET}")
+        return None
+
+
+def annotate_from_ledger(event, apart: set[frozenset[str]] | None = None) -> None:
+    """Exclusions, where it already is, and look-alikes from other sources.
+
+    apart is the pairs a person ruled to be two events (data/distinct.json),
+    read here when the caller has not read it already. Such a pair is neither
+    set aside nor flagged again.
+    """
     excluded = exclusions.reason_for(event["sourceKey"])
     if excluded:
         event["review"]["status"] = schema.STATUS_SKIP
@@ -242,15 +256,21 @@ def annotate_from_ledger(event) -> None:
         if ledger.contains(event["sourceKey"], environment):
             schema.note(event, f"already in {environment}")
 
+    if apart is None:
+        apart = distinct.load()
+
+    def still_open(keys):
+        return [key for key in keys if frozenset((event["sourceKey"], key)) not in apart]
+
     day = (event.get("date") or "")[:10]
-    duplicates = ledger.find_similar(
+    duplicates = still_open(ledger.find_similar(
         event["sourceKey"], schema.slug(event.get("name", "")), day, event.get("location"),
-    )
+    ))
     if duplicates:
         event["review"]["status"] = schema.STATUS_SKIP
         schema.note(event, "possible duplicate of " + ", ".join(duplicates))
         return
-    nearby = ledger.find_nearby(event["sourceKey"], day, event.get("location"))
+    nearby = still_open(ledger.find_nearby(event["sourceKey"], day, event.get("location")))
     if nearby:
         schema.note(event, "same day a few km from " + ", ".join(nearby) + ", check for duplicate")
 
@@ -268,6 +288,11 @@ def main() -> int:
         help="regenerate logos and flyers even if they exist (after code changes)",
     )
     args = parser.parse_args()
+
+    # Read before the scrape, so a damaged file costs nothing.
+    apart = load_rulings()
+    if apart is None:
+        return 1
 
     session = make_session()
     collector = COLLECTORS[args.source]
@@ -304,7 +329,7 @@ def main() -> int:
     try:
         with ledger.lock():
             for event in events:
-                annotate_from_ledger(event)
+                annotate_from_ledger(event, apart)
 
             seen_keys = {e["sourceKey"] for e in events}
             claimed: set[str] = set()

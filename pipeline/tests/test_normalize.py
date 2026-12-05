@@ -110,6 +110,7 @@ def test_twins_get_their_own_asset_folders(tmp_path, monkeypatch):
 
 def test_ledger_notes_use_the_final_key(tmp_path, monkeypatch):
     monkeypatch.setattr(ledger, "LEDGER_PATH", tmp_path / "pushed.json")
+    monkeypatch.setattr("iwpipe.distinct.DISTINCT_PATH", tmp_path / "distinct.json")
     ledger.record("flowrestling:interstate-classic:2026-10-17:2gPX", "production", "R", "Interstate Classic", day="2026-10-17")
     event = raw(sourceKey="flowrestling:interstate-classic:2026-10-17:2gPX", date="2026-10-17T16:00:00Z")
     event["source"] = "flowrestling"
@@ -125,6 +126,7 @@ def test_a_corrected_name_survives_collect_and_clears_the_year_flag(monkeypatch,
     monkeypatch.setattr(ledger, "LEDGER_PATH", tmp_path / "pushed.json")
     monkeypatch.setattr(exclusions, "EXCLUDED_PATH", tmp_path / "excluded.json")
     monkeypatch.setattr(renames, "RENAMED_PATH", tmp_path / "renamed.json")
+    monkeypatch.setattr("iwpipe.distinct.DISTINCT_PATH", tmp_path / "distinct.json")
     renames.RENAMED_PATH.write_text('{"%s": "2027 BGS Brawl #1 - Concord NH"}' % key)
 
     event = schema.blank_event("flowrestling")
@@ -179,3 +181,81 @@ def test_an_invitational_is_not_geocoded(monkeypatch):
     """It is never pushed, so its address would only spend lookups."""
     monkeypatch.setattr(collect_cli, "locate", lambda event, session: (_ for _ in ()).throw(AssertionError))
     collect_cli.normalize(raw(name="Falcon Invitational"), None, source="pywrestling", today=TODAY)
+
+
+def _powerade(monkeypatch, tmp_path):
+    from iwpipe import distinct, exclusions, renames
+
+    monkeypatch.setattr(ledger, "LEDGER_PATH", tmp_path / "pushed.json")
+    monkeypatch.setattr(exclusions, "EXCLUDED_PATH", tmp_path / "excluded.json")
+    monkeypatch.setattr(renames, "RENAMED_PATH", tmp_path / "renamed.json")
+    monkeypatch.setattr(distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    gym = {"latitude": 40.2504513, "longitude": -80.1946225}
+    boys = "flowrestling:2026-boys-powerade-tournament:2026-12-29"
+    ledger.record(boys, "production", "R", "2026 Boys Powerade Tournament", day="2026-12-29", location=gym)
+    event = schema.blank_event("pywrestling")
+    event.update(sourceKey="pywrestling:powerade-open-tournament:2026-12-27", name="Powerade Open Tournament",
+                 date="2026-12-27T17:00:00Z", location=gym)
+    return event, boys
+
+
+def test_a_look_alike_at_the_same_gym_two_days_later_is_set_aside(monkeypatch, tmp_path):
+    event, boys = _powerade(monkeypatch, tmp_path)
+    collect_cli.annotate_from_ledger(event)
+    assert event["review"]["status"] == schema.STATUS_SKIP
+    assert f"possible duplicate of {boys}" in event["review"]["notes"]
+
+
+def test_a_pair_ruled_distinct_is_not_set_aside_at_collect(monkeypatch, tmp_path):
+    from iwpipe import distinct
+
+    event, boys = _powerade(monkeypatch, tmp_path)
+    distinct.add(event["sourceKey"], boys)
+    collect_cli.annotate_from_ledger(event)
+    assert event["review"]["status"] != schema.STATUS_SKIP
+    assert not any(n.startswith(("possible duplicate", "same day a few km")) for n in event["review"]["notes"])
+
+
+def test_a_ruling_frees_only_its_own_pair(monkeypatch, tmp_path):
+    from iwpipe import distinct
+
+    event, boys = _powerade(monkeypatch, tmp_path)
+    other = "trackwrestling:powerade:2026-12-28"
+    ledger.record(other, "production", "R2", "Powerade", day="2026-12-28", location=event["location"])
+    distinct.add(event["sourceKey"], boys)
+    collect_cli.annotate_from_ledger(event)
+    assert event["review"]["status"] == schema.STATUS_SKIP
+    assert event["review"]["notes"][-1] == f"possible duplicate of {other}"
+
+
+def test_a_ruling_also_drops_the_nearby_note(monkeypatch, tmp_path):
+    from iwpipe import distinct
+
+    event, boys = _powerade(monkeypatch, tmp_path)
+    distinct.add(event["sourceKey"], boys)
+    other = "trackwrestling:canonsburg-open:2026-12-27"
+    # About 4 km north of the gym: past "same event", inside "check for duplicate".
+    up_the_road = {"latitude": event["location"]["latitude"] + 0.036, "longitude": event["location"]["longitude"]}
+    ledger.record(other, "production", "R3", "Canonsburg Open", day="2026-12-27", location=up_the_road)
+    collect_cli.annotate_from_ledger(event)
+    assert any(n.startswith(f"same day a few km from {other}") for n in event["review"]["notes"])
+
+    event["review"]["notes"] = []
+    distinct.add(event["sourceKey"], other)
+    collect_cli.annotate_from_ledger(event)
+    assert not any(n.startswith("same day a few km") for n in event["review"]["notes"])
+
+
+def test_a_damaged_distinct_file_stops_collect_before_the_scrape(monkeypatch, tmp_path, capsys):
+    from iwpipe import distinct
+
+    monkeypatch.setattr(distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    distinct.DISTINCT_PATH.write_text("[[")
+
+    def no_scrape(*args, **kwargs):
+        raise AssertionError("scraped with a damaged distinct.json")
+
+    monkeypatch.setattr(collect_cli, "make_session", no_scrape)
+    monkeypatch.setattr(sys, "argv", ["collect.py", "--source", "pywrestling"])
+    assert collect_cli.main() == 1
+    assert "is not valid JSON" in capsys.readouterr().out
