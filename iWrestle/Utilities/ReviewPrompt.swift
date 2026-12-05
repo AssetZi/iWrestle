@@ -15,6 +15,13 @@ nonisolated enum ReviewPrompt {
     /// How long a save's own animation gets before the system sheet covers it.
     static let delayAfterSave: Duration = .seconds(1.2)
 
+    /// Whether a save may be followed by the request. Not the save that just
+    /// showed the notification permission sheet, and not one that shows the
+    /// "turn on notifications" hint, so the family sees one thing at a time.
+    static func followsSave(askedPermission: Bool, notificationsOn: Bool) -> Bool {
+        !askedPermission && notificationsOn
+    }
+
     /// `lastAsked` is seconds since 1970, as `@AppStorage` keeps it.
     static func isDue(lastAsked: TimeInterval, now: Date = .now) -> Bool {
         now.timeIntervalSince1970 - lastAsked >= interval

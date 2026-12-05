@@ -2,7 +2,7 @@
 //  ReviewPromptTests.swift
 //  iWrestleTests
 //
-//  The 30-day gap between rating requests.
+//  The 30-day gap between rating requests, and which saves may ask.
 //
 
 import XCTest
@@ -23,5 +23,12 @@ final class ReviewPromptTests: XCTestCase {
 
     func testDueAtThirtyDays() {
         XCTAssertTrue(ReviewPrompt.isDue(lastAsked: now.timeIntervalSince1970 - 30 * day, now: now))
+    }
+
+    func testSaveAsksOnlyWithNotificationsOnAndNoPermissionSheet() {
+        XCTAssertTrue(ReviewPrompt.followsSave(askedPermission: false, notificationsOn: true))
+        XCTAssertFalse(ReviewPrompt.followsSave(askedPermission: true, notificationsOn: true))
+        XCTAssertFalse(ReviewPrompt.followsSave(askedPermission: false, notificationsOn: false))
+        XCTAssertFalse(ReviewPrompt.followsSave(askedPermission: true, notificationsOn: false))
     }
 }

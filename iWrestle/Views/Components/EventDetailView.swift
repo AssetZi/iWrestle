@@ -118,7 +118,10 @@ struct EventDetailView: View {
             try? await Task.sleep(for: ReviewPrompt.delayAfterSave)
             guard !Task.isCancelled else { return }
             askAfterSave = false
-            if isSaved { requestReviewIfDue() }
+            // Asking with the app in the background, or under the share
+            // sheet or flyer, would spend the 30 days on a sheet nobody sees.
+            guard isSaved, scenePhase == .active, sharePayload == nil, flyerURL == nil else { return }
+            requestReviewIfDue()
         }
         .onAppear {
             // The organizer may have moved the date since it was saved.
@@ -305,7 +308,6 @@ struct EventDetailView: View {
         let snapshot = SavedEvent(event)
         Task {
             var status = await nm.authorizationStatus()
-            // One system sheet per save. The first save's is the permission ask.
             let askedPermission = status == .notDetermined
             if askedPermission {
                 await nm.requestPermission()
@@ -317,8 +319,9 @@ struct EventDetailView: View {
                 saved.save(snapshot)
                 showNotificationsHint = !NotificationManager.isAuthorized(status)
             }
-            // Not on top of the "turn on notifications" hint either.
-            askAfterSave = !askedPermission && NotificationManager.isAuthorized(status)
+            askAfterSave = ReviewPrompt.followsSave(
+                askedPermission: askedPermission,
+                notificationsOn: NotificationManager.isAuthorized(status))
         }
     }
 
