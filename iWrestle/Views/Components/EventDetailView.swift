@@ -8,6 +8,7 @@
 import SwiftUI
 import MapKit
 import StoreKit
+import CloudKit
 
 struct EventDetailView: View {
     @Environment(\.openURL) private var openURL
@@ -15,9 +16,14 @@ struct EventDetailView: View {
     @Environment(LocationManager.self) private var lm
     @Environment(CloudKitManager.self) private var ck
     @Environment(LogoManager.self) private var logos
+    @Environment(SavedEvents.self) private var saved
+    @Environment(NotificationManager.self) private var nm
     @AppStorage("eventDetailViewCount") private var eventDetailViewCount = 0
     @AppStorage("lastReviewRequestDate") private var lastReviewRequestDate = Date.distantPast.timeIntervalSince1970
     let event: Event
+    /// Opened from the night-before reminder: the promo slot shows the
+    /// reminder app instead of the session's.
+    var fromReminder = false
 
     @State private var sharePayload: SharePayload?
     @State private var isPreparingShare = false
@@ -26,6 +32,8 @@ struct EventDetailView: View {
     @State private var flyerURL: URL?
     @State private var isLoadingFlyer = false
     @State private var flyerFailed = false
+    /// Shown under the header after a save made with notifications off.
+    @State private var showNotificationsHint = false
 
     private var parts: AddressParts { AddressParts(event.address) }
 
@@ -34,6 +42,7 @@ struct EventDetailView: View {
             HStack {
                 BackButton()
                 Spacer()
+                SaveToggle(isSaved: isSaved, action: toggleSave)
                 Button(action: prepareShare) {
                     IconButtonLabel(icon: .share, size: 38, iconSize: 16)
                         .overlay { if isPreparingShare { GoldSpinner(size: 16) } }
@@ -49,6 +58,7 @@ struct EventDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     header
+                    if showNotificationsHint && isSaved { notificationsHint }
                     ChipFlow(spacing: 6) {
                         ForEach(event.ageGroups, id: \.self) { AgePill(text: $0) }
                     }
@@ -69,8 +79,14 @@ struct EventDetailView: View {
                     contact
                     // Below everything about the event, so it never competes
                     // with Register or Maps.
-                    PromoSlot(campaign: .detail)
-                        .padding(.top, 8)
+                    Group {
+                        if fromReminder {
+                            ReminderPromoSlot()
+                        } else {
+                            PromoSlot(campaign: .detail)
+                        }
+                    }
+                    .padding(.top, 8)
                 }
                 .padding(.horizontal, Theme.gutter)
                 .padding(.top, 8)
@@ -90,6 +106,30 @@ struct EventDetailView: View {
     }
 
     // MARK: - Sections
+
+    private var isSaved: Bool { saved.isSaved(event.id.recordName) }
+
+    private var notificationsHint: some View {
+        Button(action: nm.openAppSettings) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                LucideIcon(.bell, size: 13)
+                    .foregroundStyle(Theme.gold)
+                Text("Saved. Turn on notifications to get a reminder the night before.")
+                    .font(.body12)
+                    .foregroundStyle(Theme.textSecondary)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 11)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(SurfaceButtonStyle(scale: 1))
+        .cardContainer()
+        .accessibilityHint("Opens Settings")
+        .transition(.opacity)
+    }
 
     private var header: some View {
         HStack(spacing: 14) {
@@ -231,6 +271,31 @@ struct EventDetailView: View {
         sharePayload = SharePayload(items: [ShareURLItem(url: pdf, subject: event.name)])
     }
 
+    /// Saves never wait on the network or the permission answer. The first
+    /// save asks for notifications if the family hasn't been asked yet.
+    private func toggleSave() {
+        let recordName = event.id.recordName
+        if isSaved {
+            saved.unsave(recordName: recordName)
+            showNotificationsHint = false
+            return
+        }
+        let snapshot = SavedEvent(event)
+        Task {
+            var status = await nm.authorizationStatus()
+            if status == .notDetermined {
+                await nm.requestPermission()
+                status = await nm.authorizationStatus()
+            }
+            // The permission sheet takes a moment; save once, after it.
+            guard !saved.isSaved(recordName) else { return }
+            withAnimation(Motion.normal) {
+                saved.save(snapshot)
+                showNotificationsHint = !(status == .authorized || status == .provisional || status == .ephemeral)
+            }
+        }
+    }
+
     private func openFlyer() {
         if let flyer = event.flyer {
             flyerURL = flyer
@@ -266,6 +331,32 @@ struct EventDetailView: View {
         lastReviewRequestDate = Date().timeIntervalSince1970
         eventDetailViewCount = 0
         requestReview()
+    }
+}
+
+/// "Save" / "Saved" pill in the detail header. Gold once saved.
+private struct SaveToggle: View {
+    let isSaved: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                LucideIcon(.bookmark, size: 14, strokeWidth: isSaved ? 2.25 : 1.75)
+                Text(isSaved ? "Saved" : "Save")
+                    .font(.body12Medium)
+            }
+            .foregroundStyle(isSaved ? Theme.onAccent : Theme.textSecondary)
+            .padding(.horizontal, 13)
+            .frame(height: 38)
+            .background(Capsule().fill(isSaved ? Theme.gold : Theme.slate950))
+            .overlay(Capsule().strokeBorder(isSaved ? .clear : Theme.borderSubtle, lineWidth: 1))
+            .contentShape(Capsule())
+        }
+        .buttonStyle(PressableButtonStyle())
+        .sensoryFeedback(.selection, trigger: isSaved)
+        .accessibilityLabel(isSaved ? "Saved" : "Save event")
+        .accessibilityHint(isSaved ? "Removes it and its reminder" : "Reminds you the night before")
     }
 }
 

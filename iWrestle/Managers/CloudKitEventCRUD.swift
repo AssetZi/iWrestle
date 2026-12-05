@@ -154,6 +154,24 @@ extension CloudKitManager {
         return (try result.get()[Event.Field.flyer] as? CKAsset)?.fileURL
     }
 
+    /// One event by record name, with the list fields (no logo or flyer).
+    /// Nil when the record no longer exists; throws when CloudKit can't be
+    /// reached, so "offline" is not taken for "deleted".
+    func fetchEvent(recordName: String) async throws -> Event? {
+        let database = CKContainer.default().publicCloudDatabase
+        let id = CKRecord.ID(recordName: recordName)
+        let results = try await database.records(for: [id], desiredKeys: Event.Field.listKeys)
+        guard let result = results[id] else { return nil }
+        switch result {
+        case .success(let record):
+            return Event(safeRecord: record)
+        case .failure(let error as CKError) where error.code == .unknownItem:
+            return nil
+        case .failure(let error):
+            throw error
+        }
+    }
+
     func updateEvent(_ event: Event, newFlyer: URL?, newLogo: URL?) async throws {
         let db = CKContainer.default().publicCloudDatabase
         let record = event.record

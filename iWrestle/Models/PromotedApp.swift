@@ -54,6 +54,11 @@ struct PromotedApp: Identifiable, Hashable {
     /// Matlas, the practice planner. Shown to organizers more often; see
     /// `CrossPromo.markOrganizer()`.
     nonisolated static let organizerAppID = "6810665499"
+
+    /// Weight Wingman, shown on a detail screen opened from the night-before
+    /// reminder, when the family is about to weigh in.
+    nonisolated static let reminderAppID = "6740700573"
+    nonisolated static let reminderTagline = "Weighing in tomorrow? Cutting weight doesn't have to suck."
 }
 
 /// Where a banner sits. The raw value is the App Analytics campaign (`ct=`),
@@ -64,4 +69,5 @@ enum PromoCampaign: String, CaseIterable {
     case empty = "iWrestle-empty"
     case filtered = "iWrestle-filtered"
     case settings = "iWrestle-settings"
+    case reminder = "iWrestle-reminder"
 }

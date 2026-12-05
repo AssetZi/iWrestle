@@ -14,6 +14,7 @@ enum AppTab: Hashable {
 struct RootView: View {
     @Environment(LocationManager.self) var locationManager
     @Environment(NotificationManager.self) var nm
+    @Environment(NotificationRouter.self) private var router
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab: AppTab = .events
     @State private var homePath = NavigationPath()
@@ -57,6 +58,16 @@ struct RootView: View {
         .task(id: locationManager.userCoordinates?.latitude) {
             guard let location = locationManager.userLocation else { return }
             await nm.refreshWeeklyDigest(location: location)
+        }
+        // Every notification lands on the Events tab. HomeView opens the
+        // event for a reminder; the digest just shows the list.
+        .onChange(of: router.pending, initial: true) { _, tap in
+            guard let tap else { return }
+            selectedTab = .events
+            if tap == .digest {
+                homePath = NavigationPath()
+                router.pending = nil
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {

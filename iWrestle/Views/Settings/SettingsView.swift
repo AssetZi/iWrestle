@@ -51,7 +51,7 @@ struct SettingsView: View {
                     if let index = userEvents.firstIndex(where: { $0.id == id }) {
                         UserEventDetailView(ogEvent: $userEvents[index], event: userEvents[index])
                     }
-                case .eventDetail(let event):
+                case .eventDetail(let event), .reminderEvent(let event):
                     EventDetailView(event: event)
                 }
             }

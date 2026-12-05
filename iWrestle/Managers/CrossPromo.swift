@@ -21,11 +21,20 @@ final class CrossPromo {
         let tagline: String
     }
 
+    /// What a detail screen opened from a reminder shows, and the campaign
+    /// its taps count toward.
+    struct ReminderPlacement: Equatable {
+        let placement: Placement
+        let campaign: PromoCampaign
+    }
+
     /// Nil until `activate()`, when every app is dismissed, or after `dismiss()`.
     private(set) var current: Placement?
     /// App Store artwork for `current`, cached across launches so the tile
     /// draws as soon as the app is active, once a lookup has succeeded.
     private(set) var iconURL: URL?
+    /// App Store artwork for the reminder app; see `loadReminderIcon()`.
+    private(set) var reminderIconURL: URL?
 
     static let dismissalPeriod: TimeInterval = 14 * 24 * 60 * 60
 
@@ -36,6 +45,7 @@ final class CrossPromo {
     private let now: () -> Date
     private let fetchIcon: Bool
     private let organizerAppID: String
+    private let reminderAppID: String
     private var activated = false
 
     // Nothing to tear down, and an isolated deinit's executor hop crashes
@@ -46,9 +56,11 @@ final class CrossPromo {
          defaults: UserDefaults = .standard,
          now: @escaping () -> Date = { .now },
          fetchIcon: Bool = true,
-         organizerAppID: String = PromotedApp.organizerAppID) {
+         organizerAppID: String = PromotedApp.organizerAppID,
+         reminderAppID: String = PromotedApp.reminderAppID) {
         self.apps = apps
         self.organizerAppID = organizerAppID
+        self.reminderAppID = reminderAppID
         self.defaults = defaults
         self.now = now
         self.fetchIcon = fetchIcon
@@ -113,8 +125,38 @@ final class CrossPromo {
     /// Hides the current app for `dismissalPeriod` and clears every placement.
     func dismiss() {
         guard let app = current?.app else { return }
-        defaults.set(now().timeIntervalSince1970, forKey: Keys.dismissed(app.id))
-        current = nil
+        dismiss(appID: app.id)
+    }
+
+    /// Hides one app for `dismissalPeriod`, and clears the session's
+    /// placements if it is the session's app.
+    func dismiss(appID: String) {
+        defaults.set(now().timeIntervalSince1970, forKey: Keys.dismissed(appID))
+        if current?.app.id == appID { current = nil }
+    }
+
+    // MARK: - Reminder
+
+    /// The reminder app with its weigh-in line, unless it is dismissed;
+    /// then the session's app on the ordinary detail campaign; else nil.
+    func reminderPlacement() -> ReminderPlacement? {
+        if let app = apps.first(where: { $0.id == reminderAppID }), !isDismissed(app) {
+            return ReminderPlacement(placement: Placement(app: app, tagline: PromotedApp.reminderTagline),
+                                     campaign: .reminder)
+        }
+        return current.map { ReminderPlacement(placement: $0, campaign: .detail) }
+    }
+
+    /// Fills `reminderIconURL` from the cache, then from the App Store.
+    func loadReminderIcon() async {
+        guard reminderIconURL == nil,
+              let app = apps.first(where: { $0.id == reminderAppID }) else { return }
+        if let cached = defaults.string(forKey: Keys.iconURL(app.id)) {
+            reminderIconURL = URL(string: cached)
+            return
+        }
+        guard fetchIcon else { return }
+        await lookupIcon(for: app)
     }
 
     // MARK: - Selection
@@ -164,6 +206,7 @@ final class CrossPromo {
               let artworkURL = URL(string: artwork) else { return }
         defaults.set(artwork, forKey: Keys.iconURL(app.id))
         if current?.app.id == app.id { iconURL = artworkURL }
+        if app.id == reminderAppID { reminderIconURL = artworkURL }
     }
 
     // MARK: - Keys

@@ -7,11 +7,14 @@
 
 import SwiftUI
 import MapKit
+import CloudKit
 
 struct HomeView: View {
     @Environment(CloudKitManager.self) var ck
     @Environment(LocationManager.self) var lm
     @Environment(LogoManager.self) var logos
+    @Environment(SavedEvents.self) private var saved
+    @Environment(NotificationRouter.self) private var router
     @Binding var path: NavigationPath
     @Environment(\.tabBarInset) private var tabBarInset
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -35,6 +38,9 @@ struct HomeView: View {
     /// fetch shows none: it is usually no network, where the App Store card
     /// a tap opens can't load, and those taps would muddy both campaigns.
     @State private var emptyCampaign: PromoCampaign?
+    /// The save being fetched so it can open; its row shows a spinner.
+    @State private var openingSaved: String?
+    @State private var openFailure: SavedOpenFailure?
 
     enum ViewMode { case list, map }
 
@@ -72,6 +78,8 @@ struct HomeView: View {
                 switch route {
                 case .eventDetail(let event):
                     EventDetailView(event: event)
+                case .reminderEvent(let event):
+                    EventDetailView(event: event, fromReminder: true)
                 default:
                     EmptyView()
                 }
@@ -92,6 +100,19 @@ struct HomeView: View {
                 // location does not show after permission was taken away.
                 if denied == true, lm.userLocation == nil { reload() }
             }
+            // RootView has already switched to this tab.
+            .onChange(of: router.pending, initial: true) { _, tap in
+                guard case .savedEvent(let recordName) = tap else { return }
+                router.pending = nil
+                openSaved(recordName, fromReminder: true)
+            }
+            .alert(openFailure?.title ?? "", isPresented: Binding(
+                get: { openFailure != nil }, set: { if !$0 { openFailure = nil } }
+            )) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(openFailure?.message ?? "")
+            }
             .sheet(isPresented: $showFilter) {
                 EventsFilterView(filters: filters, currentCount: loadedCount) { applied in
                     filters = applied
@@ -111,7 +132,10 @@ struct HomeView: View {
         case .loaded(let list):
             switch viewMode {
             case .list:
-                EventsListView(list: list, userLocation: distanceOrigin)
+                EventsListView(list: list, userLocation: distanceOrigin,
+                               saved: saved.upcoming, openingSaved: openingSaved) {
+                    openSaved($0.recordName, fromReminder: false)
+                }
                     .refreshable { await reload().value }
                     .transition(.opacity)
             case .map:
@@ -147,6 +171,42 @@ struct HomeView: View {
     private var loadedCount: Int? {
         if case .loaded(let list) = viewState { return list.events.count }
         return nil
+    }
+
+    // MARK: - Saved events
+
+    /// Fetches a saved event and opens it. From a reminder it replaces
+    /// whatever was pushed, so Back lands on the list. Offline keeps the
+    /// save; an event that is gone is unsaved.
+    private func openSaved(_ recordName: String, fromReminder: Bool) {
+        guard openingSaved == nil else { return }
+        openingSaved = recordName
+        Task {
+            defer { openingSaved = nil }
+            do {
+                guard let event = try await fetchSaved(recordName) else {
+                    saved.unsave(recordName: recordName)
+                    openFailure = .removed
+                    return
+                }
+                if fromReminder {
+                    path = NavigationPath([AppRoute.reminderEvent(event)])
+                } else {
+                    path.append(AppRoute.eventDetail(event))
+                }
+            } catch {
+                openFailure = .offline
+            }
+        }
+    }
+
+    private func fetchSaved(_ recordName: String) async throws -> Event? {
+        #if DEBUG
+        if MockEvents.isEnabled {
+            return (MockEvents.nearby + MockEvents.mine).first { $0.id.recordName == recordName }
+        }
+        #endif
+        return try await ck.fetchEvent(recordName: recordName)
     }
 
     // MARK: - Loading
@@ -231,6 +291,25 @@ struct HomeView: View {
             if !events.isEmpty { return events }
         }
         return []
+    }
+}
+
+/// Why a saved event could not open.
+enum SavedOpenFailure {
+    case offline, removed
+
+    var title: String {
+        switch self {
+        case .offline: "Couldn't open this event"
+        case .removed: "This event is no longer listed"
+        }
+    }
+
+    var message: String {
+        switch self {
+        case .offline: "Check your connection and try again."
+        case .removed: "The organizer took it down, so it was removed from Saved."
+        }
     }
 }
 
