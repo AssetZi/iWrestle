@@ -28,10 +28,12 @@ nonisolated enum EventSearch {
         return collapsed
     }
 
-    /// Lowercased, accent-free words, the way CloudKit tokenizes.
+    /// Lowercased, accent-free words. Apostrophes are dropped rather than
+    /// split on, so "Marys" finds "St. Mary's" and either quote matches.
     static func words(in text: String) -> [String] {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
             .lowercased()
+            .filter { $0 != "'" && $0 != "\u{2019}" }
             .split { !$0.isLetter && !$0.isNumber }
             .map(String.init)
     }

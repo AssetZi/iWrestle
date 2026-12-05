@@ -180,14 +180,18 @@ struct EventSearchView: View {
             phase = .idle
             return
         }
+        let texts = EventSearch.cloudKitTexts(for: query)
+        // One pause per search, not one per CloudKit text.
+        if texts.contains(where: { fetched[$0] == nil }) {
+            do { try await Task.sleep(for: EventSearch.debounce) } catch { return }
+        }
         var found: [Event] = []
         var capped = false
-        for cloudKitText in EventSearch.cloudKitTexts(for: query) {
+        for cloudKitText in texts {
             let matches: [Event]
             if let cached = fetched[cloudKitText] {
                 matches = cached
             } else {
-                do { try await Task.sleep(for: EventSearch.debounce) } catch { return }
                 // No stale results under new text while CloudKit answers.
                 phase = .searching
                 do {

@@ -40,9 +40,9 @@ final class EventSearchTests: XCTestCase {
 
     /// CloudKit tokens are whole words: "Rumb" finds nothing. Every word is
     /// tried first; the fallback leaves a half-typed last word to the phone.
-    func testTheLastOfSeveralWordsStaysOffTheQuery() {
+    func testEveryWordFirstThenWithoutTheLast() {
         XCTAssertEqual(EventSearch.cloudKitTexts(for: "Rumble"), ["Rumble"])
-        // Every word first, so a finished "Marys" narrows the query.
+        // Every word first, so a finished last word narrows the query.
         XCTAssertEqual(EventSearch.cloudKitTexts(for: "Rise of the Knig"), ["Rise of the Knig", "Rise of the"])
         // As typed, so CloudKit's tokenizer decides what an apostrophe does.
         XCTAssertEqual(EventSearch.cloudKitTexts(for: "St. Mary's Duals"), ["St. Mary's Duals", "St. Mary's"])
@@ -56,6 +56,13 @@ final class EventSearchTests: XCTestCase {
                        event("Knights Duals")]
         XCTAssertEqual(EventSearch.results(from: matches, query: "knights").map(\.name),
                        ["Rise Of The Knights", "Knights Duals"])
+    }
+
+    func testApostrophesAreOptional() {
+        let marys = event("St. Mary's Duals")
+        XCTAssertTrue(EventSearch.nameMatches(marys, query: "st marys"))
+        XCTAssertTrue(EventSearch.nameMatches(marys, query: "St Mary\u{2019}s"))
+        XCTAssertEqual(EventSearch.words(in: "Mary's"), ["marys"])
     }
 
     func testNameMustHoldEveryWord() {
