@@ -214,28 +214,15 @@ struct HomeView: View {
                                         lastKnown: LocationManager.lastKnownLocation,
                                         denied: lm.isPermissionDenied == true,
                                         chosenState: lm.chosenState)
-        let searchFrom: CLLocation
-        var searchState: USState?
-        switch origin {
-        case .waiting:
-            return HomeLoad(state: nil)
-        case .needsState:
-            // Nothing is loaded now, so a fix that comes back near the old
-            // one must still load.
-            loadLocation = nil
-            loadState = nil
+        if origin == .waiting { return HomeLoad(state: nil) }
+        // Only a search from a location leaves one behind, so a fix that
+        // arrives after a state's list or the location error always loads.
+        loadLocation = origin.userLocation
+        loadState = origin.searchState
+        guard let searchFrom = origin.searchCentre else {
             return HomeLoad(state: .error(.locationError))
-        case .location(let location):
-            loadLocation = location
-            loadState = nil
-            searchFrom = location
-        case .state(let state):
-            // No location, so a fix of any distance replaces this load.
-            loadLocation = nil
-            loadState = state
-            searchState = state
-            searchFrom = state.center
         }
+        let searchState = origin.searchState
         let requested = filters.effective(searchState: searchState)
         let userLocation = origin.userLocation
 
@@ -314,6 +301,18 @@ nonisolated enum HomeOrigin: Equatable {
     var userLocation: CLLocation? {
         if case .location(let location) = self { return location }
         return nil
+    }
+
+    /// The picked state, when the search goes out from one.
+    var searchState: USState? {
+        if case .state(let state) = self { return state }
+        return nil
+    }
+
+    /// Where the search goes out from; nil when there is nothing to search
+    /// from.
+    var searchCentre: CLLocation? {
+        userLocation ?? searchState?.center
     }
 }
 

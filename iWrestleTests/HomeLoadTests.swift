@@ -166,6 +166,26 @@ final class HomeLoadTests: XCTestCase {
                        .state(pennsylvania))
     }
 
+    /// What a load leaves as "loaded from" decides whether the next fix
+    /// reloads. After the location error or a state's list there is none,
+    /// so a fix that comes back next to the old one still loads.
+    func testAFixAlwaysLoadsAfterTheLocationErrorOrAState() {
+        let needsState = HomeOrigin.resolve(fix: nil, lastKnown: home, denied: true, chosenState: nil)
+        XCTAssertNil(needsState.userLocation)
+        XCTAssertNil(needsState.searchCentre)
+        XCTAssertTrue(HomeReload.isNeeded(for: home, loadedFrom: needsState.userLocation))
+
+        let state = HomeOrigin.state(pennsylvania)
+        XCTAssertEqual(state.searchState, pennsylvania)
+        XCTAssertEqual(state.searchCentre?.coordinate.latitude, pennsylvania.latitude)
+        XCTAssertTrue(HomeReload.isNeeded(for: home, loadedFrom: state.userLocation))
+
+        let location = HomeOrigin.location(home)
+        XCTAssertNil(location.searchState)
+        XCTAssertEqual(location.searchCentre, home)
+        XCTAssertFalse(HomeReload.isNeeded(for: home, loadedFrom: location.userLocation))
+    }
+
     func testNothingYetAndNotDeniedWaits() {
         XCTAssertEqual(HomeOrigin.resolve(fix: nil, lastKnown: nil, denied: false, chosenState: nil), .waiting)
     }

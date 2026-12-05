@@ -135,7 +135,7 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         let city = representations?.cityWithContext ?? item.address?.shortAddress
         await MainActor.run {
             // Location may have been turned off while the lookup ran.
-            if userLocation == location { userCity = city }
+            if isPermissionDenied != true { userCity = city }
         }
     }
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
