@@ -8,6 +8,7 @@
 //  reaches 26.
 //
 
+import Contacts
 import CoreLocation
 import MapKit
 
@@ -41,7 +42,10 @@ extension MKMapItem {
             MKMapItem(location: location,
                       address: MKAddress(fullAddress: address, shortAddress: nil))
         } else {
-            MKMapItem(placemark: MKPlacemark(coordinate: location.coordinate))
+            // The whole address rides in the street field, so Maps shows it
+            // under the name instead of bare coordinates.
+            MKMapItem(placemark: MKPlacemark(coordinate: location.coordinate,
+                                             addressDictionary: [CNPostalAddressStreetKey: address]))
         }
     }
 }
