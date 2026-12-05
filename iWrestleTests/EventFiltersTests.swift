@@ -37,6 +37,14 @@ final class EventFiltersTests: XCTestCase {
         XCTAssertNotNil(EventFilters.default.predicates(userLocation: nil))
     }
 
+    func testAStateIgnoresASavedDistance() throws {
+        let pennsylvania = try XCTUnwrap(USState(code: "PA"))
+        var near = EventFilters.default
+        near.distance = .under50
+        XCTAssertEqual(near.effective(searchState: pennsylvania), .default)
+        XCTAssertEqual(near.effective(searchState: nil), near)
+    }
+
     /// With location off, a filtered search stays near the picked state
     /// instead of reaching the whole country, and a saved distance choice
     /// (which needs a location) doesn't block it.

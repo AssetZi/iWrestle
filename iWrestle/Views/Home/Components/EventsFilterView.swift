@@ -49,8 +49,7 @@ struct EventsFilterView: View {
          onApply: @escaping (EventFilters) -> Void) {
         // HomeView ignores distance while searching from a state; start the
         // draft the same way so the count matches the list on screen.
-        var shown = filters
-        if searchState != nil { shown.distance = .any }
+        let shown = filters.effective(searchState: searchState)
         self.filters = filters
         self.homeIsLoaded = currentCount != nil
         self.searchState = searchState

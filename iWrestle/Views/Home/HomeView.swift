@@ -88,6 +88,9 @@ struct HomeView: View {
                     // running or shown. Restarting it for a fix a few miles
                     // away would throw that work out for the same events.
                     guard HomeReload.isNeeded(for: fix, loadedFrom: loadLocation) else { return }
+                    // A state's list can't stay up under the fix's title
+                    // and miles while the new load runs.
+                    if loadState != nil { viewState = .loading }
                     await reload().value
                 } else if case .loading = viewState {
                     await reload().value
@@ -96,7 +99,8 @@ struct HomeView: View {
             .onChange(of: lm.isPermissionDenied) { _, denied in
                 // Reloads so a search started from the last session's
                 // location does not show after permission was taken away.
-                if denied == true, lm.userLocation == nil {
+                // A list already loaded from the picked state is still right.
+                if denied == true, lm.userLocation == nil, loadState == nil {
                     viewState = .loading
                     reload()
                 }
@@ -164,12 +168,9 @@ struct HomeView: View {
         return lm.userLocation ?? loadLocation
     }
 
-    /// The filters the list on screen was loaded with: distance is ignored
-    /// while searching from a state.
+    /// The filters the list on screen was loaded with.
     private var appliedFilters: EventFilters {
-        var applied = filters
-        if loadState != nil { applied.distance = .any }
-        return applied
+        filters.effective(searchState: loadState)
     }
 
     /// How many events are on screen, or nil when no list is showing.
@@ -213,7 +214,6 @@ struct HomeView: View {
                                         lastKnown: LocationManager.lastKnownLocation,
                                         denied: lm.isPermissionDenied == true,
                                         chosenState: lm.chosenState)
-        var requested = filters
         let searchFrom: CLLocation
         var searchState: USState?
         switch origin {
@@ -232,9 +232,8 @@ struct HomeView: View {
             loadState = state
             searchState = state
             searchFrom = state.center
-            // Miles from a state's centre mean nothing to the family.
-            requested.distance = .any
         }
+        let requested = filters.effective(searchState: searchState)
         let userLocation = origin.userLocation
 
         LaunchTiming.mark("home load started")
