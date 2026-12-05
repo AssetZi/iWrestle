@@ -108,6 +108,8 @@ struct EventDetailView: View {
         }
         .navigationDestination(item: $flyerURL) { PDFQuickLookView(url: $0) }
         .onChange(of: scenePhase) { _, phase in
+            // Leaving the app drops a pending ask after a save.
+            if phase != .active { askAfterSave = false }
             guard phase == .active, leftToRegister else { return }
             leftToRegister = false
             requestReviewIfDue()
@@ -115,12 +117,16 @@ struct EventDetailView: View {
         // Tied to the screen, so backing out before the delay ends drops the ask.
         .task(id: askAfterSave) {
             guard askAfterSave else { return }
-            try? await Task.sleep(for: ReviewPrompt.delayAfterSave)
-            guard !Task.isCancelled else { return }
+            do {
+                try await Task.sleep(for: ReviewPrompt.delayAfterSave)
+            } catch {
+                // Backed out or opened the flyer. Dropped, not put off.
+                askAfterSave = false
+                return
+            }
             askAfterSave = false
-            // Asking with the app in the background, or under the share
-            // sheet or flyer, would spend the 30 days on a sheet nobody sees.
-            guard isSaved, scenePhase == .active, sharePayload == nil, flyerURL == nil else { return }
+            // Not under the share sheet, where nobody would see it.
+            guard isSaved, sharePayload == nil else { return }
             requestReviewIfDue()
         }
         .onAppear {
