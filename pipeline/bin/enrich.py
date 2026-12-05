@@ -26,8 +26,8 @@ from iwpipe.http import make_session
 from iwpipe.term import BOLD, DIM, GREEN, RED, RESET, YELLOW
 
 # Enrichment is optional. Anything that means "cannot enrich right now" (no
-# key, a rejected key, a bad request) exits with this so the routine goes
-# on to review and push without it.
+# key, a rejected key, several requests refused in a row) exits with this so
+# the routine goes on to review and push without it.
 EXIT_UNAVAILABLE = 2
 
 
@@ -54,6 +54,9 @@ def main() -> int:
     counts = {"enriched": 0, "cached": 0, "skipped": 0, "failed": 0}
     usages = []
     contacts_from_ai = 0
+    # Requests refused with 400 or 413 since the last event with a banner that
+    # ended any other way, a cache hit included.
+    rejected_in_a_row = 0
 
     for event in events:
         if args.key and event["sourceKey"] != args.key:
@@ -92,6 +95,7 @@ def main() -> int:
             try:
                 extraction = enrich.BannerExtraction.model_validate(cache[key]["extraction"])
                 counts["cached"] += 1
+                rejected_in_a_row = 0
             except enrich.ValidationError:
                 extraction = None
 
@@ -101,13 +105,21 @@ def main() -> int:
             except anthropic.RateLimitError:
                 schema.note(event, "AI: rate limited, try again later")
                 counts["failed"] += 1
+                rejected_in_a_row = 0
                 print(f"{YELLOW}rate limited{RESET} {label}")
                 continue
             except anthropic.APIStatusError as error:
                 if error.status_code >= 500:
                     schema.note(event, f"AI: server error {error.status_code}")
                     counts["failed"] += 1
+                    rejected_in_a_row = 0
                     print(f"{YELLOW}server error{RESET} {label}")
+                    continue
+                rejected_in_a_row += 1
+                if not enrich.rejection_stops_run(error.status_code, rejected_in_a_row):
+                    schema.note(event, f"AI: request rejected ({error.status_code})")
+                    counts["failed"] += 1
+                    print(f"{YELLOW}rejected{RESET} {label}  ({error.status_code}): {error.message}")
                     continue
                 print(f"{RED}request rejected ({error.status_code}): {error.message}{RESET}")
                 print("enrichment unavailable; the rest of the pipeline continues without it")
@@ -116,14 +128,23 @@ def main() -> int:
             except anthropic.APIConnectionError:
                 schema.note(event, "AI: network error")
                 counts["failed"] += 1
+                rejected_in_a_row = 0
                 print(f"{YELLOW}network error{RESET} {label}")
+                continue
+            except enrich.UnusableBanner:
+                schema.note(event, "AI: banner too large to send")
+                counts["failed"] += 1
+                rejected_in_a_row = 0
+                print(f"{YELLOW}too large{RESET} {label}")
                 continue
             except enrich.ValidationError:
                 schema.note(event, "AI: unparseable result")
                 counts["failed"] += 1
+                rejected_in_a_row = 0
                 print(f"{YELLOW}unparseable{RESET} {label}")
                 continue
 
+            rejected_in_a_row = 0
             usages.append(usage)
             if extraction is None:
                 schema.note(event, "AI: declined to read this banner")

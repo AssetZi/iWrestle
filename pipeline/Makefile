@@ -121,7 +121,7 @@ reconcile:
 # --yes answers the mass-replace question: development is the sandbox and
 # the only cost of re-pushing it is time. Production keeps every prompt.
 # enrich exit code 2 means enrichment is unavailable (no key, rejected
-# key); the chain continues without it. A push that reports failed events
+# key, several requests refused in a row); the chain continues without it. A push that reports failed events
 # does not stop the other sources, but the routine exits 1 at the end so
 # the report says so.
 # pywrestling goes first: it has the flyer and the contact, so when Flo lists

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import io
 import json
 import re
 import time
@@ -17,6 +18,7 @@ from datetime import datetime, timezone
 from typing import Any, Literal
 
 import anthropic
+from PIL import Image
 from pydantic import BaseModel, ValidationError
 
 from . import mapping
@@ -106,6 +108,54 @@ def save_cache(cache: dict[str, Any]) -> None:
 
 # --- Request -------------------------------------------------------------------
 
+# The API refuses an image over 10 MB once base64-encoded (about 7.8 MB raw) or
+# over 8000 px on a side. A flyer page rendered from a scanned PDF can exceed both.
+IMAGE_MAX_BYTES = 5_000_000
+IMAGE_MAX_EDGE = 7900
+# A request tops out at 32 MB. Base64 adds a third, so a PDF at this cap and
+# two images at theirs come to about 29 MB. A larger PDF is left out and its
+# first page still goes as an image.
+PDF_MAX_BYTES = 12_000_000
+# One request refused with 400 or 413 is that event's problem. This many
+# uncached events refused back to back is an account or model problem, and the
+# run stops.
+REJECTIONS_BEFORE_STOP = 3
+
+
+def fit_image(data: bytes, media_type: str) -> tuple[bytes, str] | None:
+    """The image as the API will accept it: untouched when it already fits,
+    otherwise a smaller JPEG. None when it cannot be made to fit. Bytes Pillow
+    cannot read go as they are, and the API has the last word on them."""
+    try:
+        image = Image.open(io.BytesIO(data))
+        image.load()
+    except Exception:
+        return (data, media_type) if len(data) <= IMAGE_MAX_BYTES else None
+    if len(data) <= IMAGE_MAX_BYTES and max(image.size) <= IMAGE_MAX_EDGE:
+        return data, media_type
+    image = image.convert("RGB")
+    edge = min(max(image.size), IMAGE_MAX_EDGE)
+    while edge >= 64:
+        copy = image.copy()
+        copy.thumbnail((edge, edge))
+        buffer = io.BytesIO()
+        copy.save(buffer, "JPEG", quality=85)
+        if buffer.tell() <= IMAGE_MAX_BYTES:
+            return buffer.getvalue(), "image/jpeg"
+        edge = edge * 3 // 4
+    return None
+
+
+def rejection_stops_run(status_code: int, rejected_in_a_row: int) -> bool:
+    """A refused key stops enrichment at once; a refused request only after
+    several events in a row were refused."""
+    return status_code not in (400, 413) or rejected_in_a_row >= REJECTIONS_BEFORE_STOP
+
+
+class UnusableBanner(ValueError):
+    """The banner cannot be made small enough to send."""
+
+
 def build_messages(
     event: dict[str, Any], image_bytes: bytes, media_type: str = "image/jpeg",
     pdf_bytes: bytes | None = None, page_bytes: bytes | None = None,
@@ -127,15 +177,18 @@ def build_messages(
     if event.get("detailText"):
         text += "\n\nText from the event's own web page:\n" + event["detailText"]
 
+    banner = fit_image(image_bytes, media_type)
+    if banner is None:
+        raise UnusableBanner(event.get("sourceKey", ""))
     content: list[dict[str, Any]] = [{"type": "text", "text": "The event banner (for logoSource = banner):"}, {
         "type": "image",
         "source": {
             "type": "base64",
-            "media_type": media_type,
-            "data": base64.standard_b64encode(image_bytes).decode("ascii"),
+            "media_type": banner[1],
+            "data": base64.standard_b64encode(banner[0]).decode("ascii"),
         },
     }]
-    if pdf_bytes:
+    if pdf_bytes and len(pdf_bytes) <= PDF_MAX_BYTES:
         content.append({
             "type": "document",
             "source": {
@@ -145,14 +198,15 @@ def build_messages(
             },
         })
         text = "The organizer's flyer PDF is attached.\n\n" + text
-    if page_bytes:
+    page = fit_image(page_bytes, "image/png") if page_bytes else None
+    if page:
         content.append({"type": "text", "text": "The flyer's first page, as an image (for logoSource = flyer):"})
         content.append({
             "type": "image",
             "source": {
                 "type": "base64",
-                "media_type": "image/png",
-                "data": base64.standard_b64encode(page_bytes).decode("ascii"),
+                "media_type": page[1],
+                "data": base64.standard_b64encode(page[0]).decode("ascii"),
             },
         })
     content.append({"type": "text", "text": text})
@@ -341,4 +395,6 @@ __all__ = [
     "BannerExtraction", "ContactOut", "LogoBBox", "ValidationError",
     "banner_hash", "cache_key", "load_cache", "save_cache", "build_messages",
     "extract", "extract_with_retry", "merge", "record_provenance", "usage_totals",
+    "fit_image", "rejection_stops_run", "UnusableBanner",
+    "IMAGE_MAX_BYTES", "IMAGE_MAX_EDGE", "PDF_MAX_BYTES", "REJECTIONS_BEFORE_STOP",
 ]
