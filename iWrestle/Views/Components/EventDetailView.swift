@@ -13,12 +13,12 @@ import CloudKit
 struct EventDetailView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(LocationManager.self) private var lm
     @Environment(CloudKitManager.self) private var ck
     @Environment(LogoManager.self) private var logos
     @Environment(SavedEvents.self) private var saved
     @Environment(NotificationManager.self) private var nm
-    @AppStorage("eventDetailViewCount") private var eventDetailViewCount = 0
     @AppStorage("lastReviewRequestDate") private var lastReviewRequestDate = Date.distantPast.timeIntervalSince1970
     let event: Event
     /// Opened from the night-before reminder: the promo slot shows the
@@ -34,6 +34,11 @@ struct EventDetailView: View {
     @State private var flyerFailed = false
     /// Shown under the header after a save made with notifications off.
     @State private var showNotificationsHint = false
+    /// Set by a Register tap that left the app; the rating request waits
+    /// for the family to come back.
+    @State private var leftToRegister = false
+    /// Set by a save that may be followed by the rating request.
+    @State private var askAfterSave = false
 
     private var parts: AddressParts { AddressParts(event.address) }
 
@@ -65,7 +70,7 @@ struct EventDetailView: View {
                     switch event.primaryLink {
                     case .register(let url):
                         PrimaryGoldButton(title: "Register for this event", icon: .arrowUpRight) {
-                            openURL(url)
+                            openURL(url) { leftToRegister = $0 }
                         }
                     case .eventPage(let url):
                         SecondaryButton(title: "View event page", icon: .arrowUpRight, fillsWidth: true) {
@@ -102,8 +107,30 @@ struct EventDetailView: View {
                 .presentationDetents([.medium, .large])
         }
         .navigationDestination(item: $flyerURL) { PDFQuickLookView(url: $0) }
+        .onChange(of: scenePhase) { _, phase in
+            // Leaving the app drops a pending ask after a save.
+            if phase != .active { askAfterSave = false }
+            guard phase == .active, leftToRegister else { return }
+            leftToRegister = false
+            requestReviewIfDue()
+        }
+        // Tied to the screen, so backing out before the delay ends drops the ask.
+        .task(id: askAfterSave) {
+            guard askAfterSave else { return }
+            do {
+                try await Task.sleep(for: ReviewPrompt.delayAfterSave)
+            } catch {
+                // Backed out, unsaved, left the app or opened the flyer.
+                // Dropped, not put off.
+                askAfterSave = false
+                return
+            }
+            askAfterSave = false
+            // Not under the share sheet, where nobody would see it.
+            guard isSaved, sharePayload == nil else { return }
+            requestReviewIfDue()
+        }
         .onAppear {
-            requestReviewIfAppropriate()
             // The organizer may have moved the date since it was saved.
             saved.refresh(SavedEvent(event))
         }
@@ -282,12 +309,14 @@ struct EventDetailView: View {
         if isSaved {
             saved.unsave(recordName: recordName)
             showNotificationsHint = false
+            askAfterSave = false
             return
         }
         let snapshot = SavedEvent(event)
         Task {
             var status = await nm.authorizationStatus()
-            if status == .notDetermined {
+            let askedPermission = status == .notDetermined
+            if askedPermission {
                 await nm.requestPermission()
                 status = await nm.authorizationStatus()
             }
@@ -297,6 +326,9 @@ struct EventDetailView: View {
                 saved.save(snapshot)
                 showNotificationsHint = !NotificationManager.isAuthorized(status)
             }
+            askAfterSave = ReviewPrompt.followsSave(
+                askedPermission: askedPermission,
+                notificationsOn: NotificationManager.isAuthorized(status))
         }
     }
 
@@ -327,12 +359,9 @@ struct EventDetailView: View {
         item.openInMaps()
     }
 
-    private func requestReviewIfAppropriate() {
-        eventDetailViewCount += 1
-        let thirtyDaysAgo = Date().addingTimeInterval(-30 * 24 * 60 * 60).timeIntervalSince1970
-        guard eventDetailViewCount >= 3, lastReviewRequestDate < thirtyDaysAgo else { return }
+    private func requestReviewIfDue() {
+        guard ReviewPrompt.isDue(lastAsked: lastReviewRequestDate) else { return }
         lastReviewRequestDate = Date().timeIntervalSince1970
-        eventDetailViewCount = 0
         requestReview()
     }
 }
