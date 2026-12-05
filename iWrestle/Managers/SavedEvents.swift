@@ -36,6 +36,20 @@ extension SavedEvent {
     }
 }
 
+/// Where a saved event is in CloudKit now.
+nonisolated enum SavedEventLookup: Equatable {
+    /// How far from the saved date a replacement record is looked for.
+    static let searchWindow: TimeInterval = 45 * 24 * 60 * 60
+
+    /// The same record.
+    case same(Event)
+    /// The record is gone, and one event with the same name and a nearby
+    /// date has taken its place.
+    case moved(Event)
+    /// Gone, with nothing to take its place.
+    case gone
+}
+
 @Observable
 @MainActor
 final class SavedEvents {
@@ -52,6 +66,9 @@ final class SavedEvents {
     private let schedule: (SavedEvent) -> Void
     private let cancel: ([String]) -> Void
     private static let key = "savedEvents.v1"
+    /// How often saves are checked against CloudKit while the app runs.
+    static let reconcileInterval: TimeInterval = 6 * 60 * 60
+    private var lastReconciled: Date?
 
     // Nothing to tear down, and an isolated deinit's executor hop crashes
     // libmalloc (Xcode 27.0) when a test releases an instance synchronously.
@@ -113,25 +130,62 @@ final class SavedEvents {
 
     enum OpenOutcome: Equatable {
         case open(Event)
-        /// The record is gone; the save was removed.
+        /// The event is gone; the save was removed.
         case removed
         /// CloudKit couldn't be reached; the save is kept.
         case offline
     }
 
-    /// What opening a save comes to, given the fetch: a deleted event is
-    /// unsaved, an unreachable one is kept, a found one refreshes its
-    /// snapshot.
-    func resolveOpen(recordName: String, fetched: Result<Event?, Error>) -> OpenOutcome {
-        switch fetched {
-        case .success(let event?):
+    /// What opening a save comes to. A found event refreshes the snapshot,
+    /// a replaced one moves the save to its new record, a gone one is
+    /// unsaved, and an unreachable or unreadable one is kept.
+    func resolveOpen(recordName: String, lookup: Result<SavedEventLookup?, Error>) -> OpenOutcome {
+        switch lookup {
+        case .success(.same(let event)):
             refresh(SavedEvent(event))
             return .open(event)
-        case .success(nil):
+        case .success(.moved(let event)):
+            replace(recordName: recordName, with: event)
+            return .open(event)
+        case .success(.gone):
             unsave(recordName: recordName)
             return .removed
-        case .failure:
+        case .success(nil), .failure:
             return .offline
+        }
+    }
+
+    /// Whether it's time to check saves against CloudKit again.
+    var needsReconcile: Bool {
+        guard let lastReconciled else { return true }
+        return now().timeIntervalSince(lastReconciled) >= Self.reconcileInterval
+    }
+
+    /// Brings saves in line with CloudKit so reminders follow date moves
+    /// and cancellations even if the event is never opened. Saves missing
+    /// from `lookups` are left alone.
+    func reconcile(_ lookups: [String: SavedEventLookup]) {
+        lastReconciled = now()
+        for (recordName, lookup) in lookups {
+            switch lookup {
+            case .same(let event): refresh(SavedEvent(event))
+            case .moved(let event): replace(recordName: recordName, with: event)
+            case .gone: unsave(recordName: recordName)
+            }
+        }
+    }
+
+    /// Moves a save to the record that replaced it, reminder included.
+    private func replace(recordName: String, with event: Event) {
+        guard isSaved(recordName) else { return }
+        saved.removeAll { $0.recordName == recordName }
+        cancel([SavedEventReminder.identifier(recordName: recordName)])
+        let current = SavedEvent(event)
+        if isSaved(current.recordName) {
+            persist()
+            refresh(current)
+        } else {
+            save(current)
         }
     }
 

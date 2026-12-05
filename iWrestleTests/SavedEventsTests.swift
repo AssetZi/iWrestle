@@ -110,14 +110,14 @@ final class SavedEventsTests: XCTestCase {
 
     // MARK: - Opening a save
 
-    private func liveEvent() -> Event {
-        Event(safeRecord: TestRecords.event(name: "Interstate Classic"))!
+    private func liveEvent(_ name: String = "Interstate Classic") -> Event {
+        Event(safeRecord: TestRecords.event(name: name))!
     }
 
     func testOpeningAnEventThatIsGoneUnsavesIt() {
         let s = store()
         s.save(saved("a", daysFromNow: 3))
-        XCTAssertEqual(s.resolveOpen(recordName: "a", fetched: .success(nil)), .removed)
+        XCTAssertEqual(s.resolveOpen(recordName: "a", lookup: .success(.gone)), .removed)
         XCTAssertFalse(s.isSaved("a"))
     }
 
@@ -125,7 +125,8 @@ final class SavedEventsTests: XCTestCase {
         let s = store()
         s.save(saved("a", daysFromNow: 3))
         let offline = CKError(.networkUnavailable)
-        XCTAssertEqual(s.resolveOpen(recordName: "a", fetched: .failure(offline)), .offline)
+        XCTAssertEqual(s.resolveOpen(recordName: "a", lookup: .failure(offline)), .offline)
+        XCTAssertEqual(s.resolveOpen(recordName: "a", lookup: .success(nil)), .offline, "unreadable")
         XCTAssertTrue(s.isSaved("a"))
         XCTAssertTrue(cancelled.isEmpty)
     }
@@ -135,17 +136,61 @@ final class SavedEventsTests: XCTestCase {
         let event = liveEvent()
         let name = event.id.recordName
         s.save(SavedEvent(recordName: name, name: "Old name", date: now, type: "Camp", shortAddress: ""))
-        XCTAssertEqual(s.resolveOpen(recordName: name, fetched: .success(event)), .open(event))
+        XCTAssertEqual(s.resolveOpen(recordName: name, lookup: .success(.same(event))), .open(event))
         XCTAssertEqual(s.saved.first?.name, "Interstate Classic")
     }
 
-    /// The fetch's error mapping: only "unknown item" means gone.
+    /// The pipeline swaps in a new record when an event changes. The save
+    /// and its reminder follow it.
+    func testOpeningAReplacedEventMovesTheSave() {
+        let s = store()
+        s.save(saved("old-record", daysFromNow: 3))
+        scheduled = []
+        let replacement = liveEvent()
+        XCTAssertEqual(s.resolveOpen(recordName: "old-record", lookup: .success(.moved(replacement))),
+                       .open(replacement))
+        XCTAssertFalse(s.isSaved("old-record"))
+        XCTAssertTrue(s.isSaved(replacement.id.recordName))
+        XCTAssertEqual(cancelled, [SavedEventReminder.identifier(recordName: "old-record")])
+        XCTAssertEqual(scheduled, [replacement.id.recordName])
+    }
+
+    func testReconcileAppliesEveryLookupAndLeavesTheRest() {
+        let s = store()
+        s.save(saved("moved", daysFromNow: 4))
+        s.save(saved("gone", daysFromNow: 5))
+        s.save(saved("unread", daysFromNow: 6))
+        let replacement = liveEvent("Event moved")
+        s.reconcile(["moved": .moved(replacement), "gone": .gone])
+        XCTAssertEqual(Set(s.saved.map(\.recordName)), ["unread", replacement.id.recordName])
+    }
+
+    func testReconcileWaitsSixHoursBeforeTheNextCheck() {
+        var clock = now
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let s = SavedEvents(defaults: defaults, now: { clock }, calendar: utc,
+                            schedule: { _ in }, cancel: { _ in })
+        XCTAssertTrue(s.needsReconcile)
+        s.reconcile([:])
+        XCTAssertFalse(s.needsReconcile)
+        clock.addTimeInterval(SavedEvents.reconcileInterval - 1)
+        XCTAssertFalse(s.needsReconcile)
+        clock.addTimeInterval(1)
+        XCTAssertTrue(s.needsReconcile)
+    }
+
+    /// The fetch's error mapping: only "unknown item" means gone, and a
+    /// record that no longer decodes is a data bug, not a deletion.
     func testOnlyAMissingRecordDecodesAsGone() throws {
         XCTAssertNil(try FetchedEvent.decode(.failure(CKError(.unknownItem))))
         XCTAssertNil(try FetchedEvent.decode(nil))
         XCTAssertNotNil(try FetchedEvent.decode(.success(TestRecords.event())))
         XCTAssertThrowsError(try FetchedEvent.decode(.failure(CKError(.networkUnavailable))))
         XCTAssertThrowsError(try FetchedEvent.decode(.failure(CKError(.networkFailure))))
+        let broken = TestRecords.event()
+        broken[Event.Field.eventContactEmail] = nil
+        XCTAssertThrowsError(try FetchedEvent.decode(.success(broken)))
     }
 
     func testLaunchPrunesSavesMoreThanADayPast() {

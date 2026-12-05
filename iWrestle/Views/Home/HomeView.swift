@@ -14,8 +14,9 @@ struct HomeView: View {
     @Environment(LocationManager.self) var lm
     @Environment(LogoManager.self) var logos
     @Environment(SavedEvents.self) private var saved
-    @Environment(NotificationRouter.self) private var router
     @Binding var path: NavigationPath
+    /// A reminder tap's event, handed over by RootView.
+    @Binding var reminderToOpen: String?
     @Environment(\.tabBarInset) private var tabBarInset
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -40,6 +41,7 @@ struct HomeView: View {
     @State private var emptyCampaign: PromoCampaign?
     /// The save being fetched so it can open; its row shows a spinner.
     @State private var openingSaved: String?
+    @State private var openTask: Task<Void, Never>?
     @State private var openFailure: SavedOpenFailure?
 
     enum ViewMode { case list, map }
@@ -101,9 +103,9 @@ struct HomeView: View {
                 if denied == true, lm.userLocation == nil { reload() }
             }
             // RootView has already switched to this tab.
-            .onChange(of: router.pending, initial: true) { _, tap in
-                guard case .savedEvent(let recordName) = tap else { return }
-                router.pending = nil
+            .onChange(of: reminderToOpen, initial: true) { _, recordName in
+                guard let recordName else { return }
+                reminderToOpen = nil
                 openSaved(recordName, fromReminder: true)
             }
             .alert(openFailure?.title ?? "", isPresented: Binding(
@@ -175,22 +177,29 @@ struct HomeView: View {
 
     // MARK: - Saved events
 
-    /// Fetches a saved event and opens it. From a reminder it replaces
-    /// whatever was pushed, so Back lands on the list, and it goes ahead
-    /// even if a row tap is still loading. `SavedEvents` decides what a
-    /// missing or unreachable event means for the save.
+    /// Looks a saved event up and opens it. From a reminder it replaces
+    /// whatever was pushed, so Back lands on the list, and it cancels a
+    /// row tap still loading. `SavedEvents` decides what the lookup means
+    /// for the save.
     private func openSaved(_ recordName: String, fromReminder: Bool) {
-        guard fromReminder || openingSaved == nil else { return }
+        if fromReminder {
+            openTask?.cancel()
+        } else if openTask != nil {
+            return
+        }
         openingSaved = recordName
-        Task {
-            defer { if openingSaved == recordName { openingSaved = nil } }
-            let fetched: Result<Event?, Error>
+        openTask = Task {
+            let lookup: Result<SavedEventLookup?, Error>
             do {
-                fetched = .success(try await fetchSaved(recordName))
+                lookup = .success(try await lookUpSaved(recordName))
             } catch {
-                fetched = .failure(error)
+                lookup = .failure(error)
             }
-            switch saved.resolveOpen(recordName: recordName, fetched: fetched) {
+            // A reminder tap took over; its own task finishes the job.
+            guard !Task.isCancelled else { return }
+            openingSaved = nil
+            openTask = nil
+            switch saved.resolveOpen(recordName: recordName, lookup: lookup) {
             case .open(let event):
                 if fromReminder {
                     path = NavigationPath([AppRoute.reminderEvent(event)])
@@ -205,13 +214,15 @@ struct HomeView: View {
         }
     }
 
-    private func fetchSaved(_ recordName: String) async throws -> Event? {
+    private func lookUpSaved(_ recordName: String) async throws -> SavedEventLookup? {
         #if DEBUG
         if MockEvents.isEnabled {
-            return (MockEvents.nearby + MockEvents.mine).first { $0.id.recordName == recordName }
+            let event = (MockEvents.nearby + MockEvents.mine).first { $0.id.recordName == recordName }
+            return event.map(SavedEventLookup.same) ?? .gone
         }
         #endif
-        return try await ck.fetchEvent(recordName: recordName)
+        guard let save = saved.saved.first(where: { $0.recordName == recordName }) else { return .gone }
+        return try await ck.lookUp([save])[recordName]
     }
 
     // MARK: - Loading
@@ -313,7 +324,7 @@ enum SavedOpenFailure {
     var message: String {
         switch self {
         case .offline: "Check your connection and try again."
-        case .removed: "The organizer took it down, so it was removed from Saved."
+        case .removed: "It may have been cancelled. It was removed from Saved."
         }
     }
 }
