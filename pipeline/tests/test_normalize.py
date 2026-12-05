@@ -179,3 +179,48 @@ def test_an_invitational_is_not_geocoded(monkeypatch):
     """It is never pushed, so its address would only spend lookups."""
     monkeypatch.setattr(collect_cli, "locate", lambda event, session: (_ for _ in ()).throw(AssertionError))
     collect_cli.normalize(raw(name="Falcon Invitational"), None, source="pywrestling", today=TODAY)
+
+
+def _powerade(monkeypatch, tmp_path):
+    from iwpipe import distinct, exclusions, renames
+
+    monkeypatch.setattr(ledger, "LEDGER_PATH", tmp_path / "pushed.json")
+    monkeypatch.setattr(exclusions, "EXCLUDED_PATH", tmp_path / "excluded.json")
+    monkeypatch.setattr(renames, "RENAMED_PATH", tmp_path / "renamed.json")
+    monkeypatch.setattr(distinct, "DISTINCT_PATH", tmp_path / "distinct.json")
+    gym = {"latitude": 40.2504513, "longitude": -80.1946225}
+    boys = "flowrestling:2026-boys-powerade-tournament:2026-12-29"
+    ledger.record(boys, "production", "R", "2026 Boys Powerade Tournament", day="2026-12-29", location=gym)
+    event = schema.blank_event("pywrestling")
+    event.update(sourceKey="pywrestling:powerade-open-tournament:2026-12-27", name="Powerade Open Tournament",
+                 date="2026-12-27T17:00:00Z", location=gym)
+    return event, boys
+
+
+def test_a_look_alike_at_the_same_gym_two_days_later_is_set_aside(monkeypatch, tmp_path):
+    event, boys = _powerade(monkeypatch, tmp_path)
+    collect_cli.annotate_from_ledger(event)
+    assert event["review"]["status"] == schema.STATUS_SKIP
+    assert f"possible duplicate of {boys}" in event["review"]["notes"]
+
+
+def test_a_pair_ruled_distinct_is_not_set_aside_at_collect(monkeypatch, tmp_path):
+    from iwpipe import distinct
+
+    event, boys = _powerade(monkeypatch, tmp_path)
+    distinct.add(event["sourceKey"], boys)
+    collect_cli.annotate_from_ledger(event)
+    assert event["review"]["status"] != schema.STATUS_SKIP
+    assert not any(n.startswith(("possible duplicate", "same day a few km")) for n in event["review"]["notes"])
+
+
+def test_a_ruling_frees_only_its_own_pair(monkeypatch, tmp_path):
+    from iwpipe import distinct
+
+    event, boys = _powerade(monkeypatch, tmp_path)
+    other = "trackwrestling:powerade:2026-12-28"
+    ledger.record(other, "production", "R2", "Powerade", day="2026-12-28", location=event["location"])
+    distinct.add(event["sourceKey"], boys)
+    collect_cli.annotate_from_ledger(event)
+    assert event["review"]["status"] == schema.STATUS_SKIP
+    assert event["review"]["notes"][-1] == f"possible duplicate of {other}"

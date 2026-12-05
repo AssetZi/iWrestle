@@ -26,7 +26,7 @@ import _bootstrap  # noqa: F401
 
 import requests
 
-from iwpipe import assets, exclusions, geocode, ledger, level, mapping, netcheck, pdftext, renames, schema
+from iwpipe import assets, distinct, exclusions, geocode, ledger, level, mapping, netcheck, pdftext, renames, schema
 from iwpipe.collectors import COLLECTORS
 from iwpipe.config import DATA_DIR, DEFAULT_CONTACT_EMAIL, INCLUDE_COLLEGE
 from iwpipe.http import make_session
@@ -242,15 +242,22 @@ def annotate_from_ledger(event) -> None:
         if ledger.contains(event["sourceKey"], environment):
             schema.note(event, f"already in {environment}")
 
+    # A pair a person ruled to be two events (data/distinct.json) is neither
+    # set aside nor flagged again.
+    apart = distinct.load()
+
+    def still_open(keys):
+        return [key for key in keys if frozenset((event["sourceKey"], key)) not in apart]
+
     day = (event.get("date") or "")[:10]
-    duplicates = ledger.find_similar(
+    duplicates = still_open(ledger.find_similar(
         event["sourceKey"], schema.slug(event.get("name", "")), day, event.get("location"),
-    )
+    ))
     if duplicates:
         event["review"]["status"] = schema.STATUS_SKIP
         schema.note(event, "possible duplicate of " + ", ".join(duplicates))
         return
-    nearby = ledger.find_nearby(event["sourceKey"], day, event.get("location"))
+    nearby = still_open(ledger.find_nearby(event["sourceKey"], day, event.get("location")))
     if nearby:
         schema.note(event, "same day a few km from " + ", ".join(nearby) + ", check for duplicate")
 

@@ -1,10 +1,11 @@
 """Pairs of listings a person has ruled are different events.
 
 Two tournaments on one day a few kilometres apart look like one event
-listed twice, and triage keeps one of them. When they really are two
-events ("PJW Area VII Qualifier" at Chartiers Valley and the WPIAL
-Southern Sectional at South Fayette), the pair goes here and triage
-leaves both alone on every later run.
+listed twice: collect sets the second aside and triage keeps one of
+them. When they really are two events ("PJW Area VII Qualifier" at
+Chartiers Valley and the WPIAL Southern Sectional at South Fayette), the
+pair goes here, and collect, recheck and triage leave both alone on every
+later run.
 """
 from __future__ import annotations
 
@@ -26,13 +27,13 @@ def load() -> set[frozenset[str]]:
     try:
         pairs = json.loads(DISTINCT_PATH.read_text())
     except json.JSONDecodeError as error:
-        raise ValueError(f"{DISTINCT_PATH} is not valid JSON ({error}); fix it before running triage") from error
+        raise ValueError(f"{DISTINCT_PATH} is not valid JSON ({error}); fix it before the next run") from error
     if not isinstance(pairs, list) or not all(
         isinstance(pair, list) and len(pair) == 2 and pair[0] != pair[1]
         and all(isinstance(key, str) for key in pair)
         for pair in pairs
     ):
-        raise ValueError(f"{DISTINCT_PATH} must be a list of [key, key] pairs; fix it before running triage")
+        raise ValueError(f"{DISTINCT_PATH} must be a list of [key, key] pairs; fix it before the next run")
     return {frozenset(pair) for pair in pairs}
 
 
