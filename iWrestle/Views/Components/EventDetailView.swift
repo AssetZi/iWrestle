@@ -37,6 +37,8 @@ struct EventDetailView: View {
     /// Set by a Register tap that left the app; the rating request waits
     /// for the family to come back.
     @State private var leftToRegister = false
+    /// Set by a save that may be followed by the rating request.
+    @State private var askAfterSave = false
 
     private var parts: AddressParts { AddressParts(event.address) }
 
@@ -109,6 +111,14 @@ struct EventDetailView: View {
             guard phase == .active, leftToRegister else { return }
             leftToRegister = false
             requestReviewIfDue()
+        }
+        // Tied to the screen, so backing out before the delay ends drops the ask.
+        .task(id: askAfterSave) {
+            guard askAfterSave else { return }
+            try? await Task.sleep(for: ReviewPrompt.delayAfterSave)
+            guard !Task.isCancelled else { return }
+            askAfterSave = false
+            if isSaved { requestReviewIfDue() }
         }
         .onAppear {
             // The organizer may have moved the date since it was saved.
@@ -289,12 +299,13 @@ struct EventDetailView: View {
         if isSaved {
             saved.unsave(recordName: recordName)
             showNotificationsHint = false
+            askAfterSave = false
             return
         }
         let snapshot = SavedEvent(event)
         Task {
             var status = await nm.authorizationStatus()
-            // One system sheet per save: the first save's is the permission ask.
+            // One system sheet per save. The first save's is the permission ask.
             let askedPermission = status == .notDetermined
             if askedPermission {
                 await nm.requestPermission()
@@ -306,9 +317,8 @@ struct EventDetailView: View {
                 saved.save(snapshot)
                 showNotificationsHint = !NotificationManager.isAuthorized(status)
             }
-            guard !askedPermission else { return }
-            try? await Task.sleep(for: ReviewPrompt.delayAfterSave)
-            if saved.isSaved(recordName) { requestReviewIfDue() }
+            // Not on top of the "turn on notifications" hint either.
+            askAfterSave = !askedPermission && NotificationManager.isAuthorized(status)
         }
     }
 
