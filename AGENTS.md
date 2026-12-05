@@ -50,6 +50,6 @@ Run `/unslop` over anything a person will read: commit messages, PR title and bo
 - Whitespace: `git diff --check`
 - Bundle ID for simulator evidence: `zacherlInvestmentsLLC.iWrestle`
 
-The destination pins `OS=26.0` because a bare `name=iPhone 17` matches every installed iOS 26 and 27 runtime and xcodebuild silently takes the first. 26.0 is the deployment target, so checks run on the oldest OS the app supports. If that runtime is missing, install it or change both lines together.
+The destination pins `OS=26.0` because a bare `name=iPhone 17` matches every installed iOS 26 and 27 runtime and xcodebuild silently takes the first. The deployment target is 17.0, so the app also has to be checked on an older runtime when a change touches MapKit, location, or anything behind `#available`: rerun both lines with `name=iPhone 16,OS=18.6`. If a pinned runtime is missing, install it or change both lines together.
 
 Evidence goes under `.artifacts/` (gitignored). Monthly `/complexity-audit` stays separate from this workflow.

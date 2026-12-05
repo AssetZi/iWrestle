@@ -322,8 +322,7 @@ struct EventDetailView: View {
     }
 
     private func openInMaps() {
-        let item = MKMapItem(location: event.location,
-                             address: MKAddress(fullAddress: event.address, shortAddress: nil))
+        let item = MKMapItem.place(at: event.location, address: event.address)
         item.name = event.name
         item.openInMaps()
     }

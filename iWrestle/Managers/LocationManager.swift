@@ -129,10 +129,8 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
 
     /// Resolves the user's city for the "Events near {city}." title.
     func reverseGeocodeCity(_ location: CLLocation?) async {
-        guard let location, let request = MKReverseGeocodingRequest(location: location) else { return }
-        guard let item = try? await request.mapItems.first else { return }
-        let representations = item.addressRepresentations
-        let city = representations?.cityWithContext ?? item.address?.shortAddress
+        guard let location else { return }
+        let city = await CityLookup.city(for: location)
         await MainActor.run {
             // Location may have been turned off while the lookup ran.
             if isPermissionDenied != true { userCity = city }
@@ -172,7 +170,7 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
     }
     
     func updateMapPosition(_ mapItem: MKMapItem) {
-        let coordinates = mapItem.location.coordinate
+        let coordinates = mapItem.coordinate
         let region = MKCoordinateRegion(center: coordinates, latitudinalMeters: 1000, longitudinalMeters: 1000)
         position = .region(region)
         selectedResult = mapItem
