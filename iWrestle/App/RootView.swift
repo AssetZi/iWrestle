@@ -98,9 +98,12 @@ extension RootView {
         #if DEBUG
         if MockEvents.isEnabled { return }
         #endif
-        guard saved.needsReconcile else { return }
         let upcoming = saved.upcoming
-        guard !upcoming.isEmpty, let lookups = try? await ck.lookUp(upcoming) else { return }
+        guard !upcoming.isEmpty, saved.beginReconcile() else { return }
+        guard let lookups = try? await ck.lookUp(upcoming) else {
+            saved.reconcileFailed()
+            return
+        }
         saved.reconcile(lookups)
     }
 }

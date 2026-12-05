@@ -14,6 +14,8 @@ import CoreLocation
 nonisolated enum FetchedEvent {
     /// The record exists but is missing a field the app needs.
     struct Unreadable: Error {}
+    /// CloudKit's answer had no entry for the record.
+    struct Missing: Error {}
 
     /// Nil only when the record no longer exists. Throws for anything
     /// else, unreadable records included, so neither "offline" nor a
@@ -28,7 +30,7 @@ nonisolated enum FetchedEvent {
         case .failure(let error):
             throw error
         case nil:
-            return nil
+            throw Missing()
         }
     }
 }
@@ -222,16 +224,6 @@ extension CloudKitManager {
         ]
         let matches = try await fetchEvents(predicates: predicates, limit: 2)
         return matches.count == 1 ? matches[0] : nil
-    }
-
-    /// One event by record name, with the list fields (no logo or flyer).
-    /// Nil when the record no longer exists; throws when CloudKit can't be
-    /// reached, so "offline" is not taken for "deleted".
-    func fetchEvent(recordName: String) async throws -> Event? {
-        let database = CKContainer.default().publicCloudDatabase
-        let id = CKRecord.ID(recordName: recordName)
-        let results = try await database.records(for: [id], desiredKeys: Event.Field.listKeys)
-        return try FetchedEvent.decode(results[id])
     }
 
     func updateEvent(_ event: Event, newFlyer: URL?, newLogo: URL?) async throws {

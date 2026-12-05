@@ -149,6 +149,16 @@ struct HomeView: View {
                 viewState = .loading
                 reload()
             }
+            // Saves stay reachable when the feed has nothing to show.
+            .safeAreaInset(edge: .top) {
+                if !saved.upcoming.isEmpty {
+                    SavedSection(saved: saved.upcoming, openingSaved: openingSaved) {
+                        openSaved($0.recordName, fromReminder: false)
+                    }
+                    .padding(.horizontal, Theme.gutter)
+                    .padding(.top, 6)
+                }
+            }
             // Nothing nearby is a dead end, so offer something else to try.
             // Left out at accessibility text sizes, where the message and
             // "Try again" need the whole screen.

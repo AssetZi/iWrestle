@@ -171,20 +171,21 @@ final class SavedEventsTests: XCTestCase {
         utc.timeZone = TimeZone(identifier: "UTC")!
         let s = SavedEvents(defaults: defaults, now: { clock }, calendar: utc,
                             schedule: { _ in }, cancel: { _ in })
-        XCTAssertTrue(s.needsReconcile)
-        s.reconcile([:])
-        XCTAssertFalse(s.needsReconcile)
+        XCTAssertTrue(s.beginReconcile())
+        XCTAssertFalse(s.beginReconcile(), "a second caller at launch doesn't fetch again")
         clock.addTimeInterval(SavedEvents.reconcileInterval - 1)
-        XCTAssertFalse(s.needsReconcile)
+        XCTAssertFalse(s.beginReconcile())
         clock.addTimeInterval(1)
-        XCTAssertTrue(s.needsReconcile)
+        XCTAssertTrue(s.beginReconcile())
+        s.reconcileFailed()
+        XCTAssertTrue(s.beginReconcile(), "an offline check is retried")
     }
 
     /// The fetch's error mapping: only "unknown item" means gone, and a
     /// record that no longer decodes is a data bug, not a deletion.
     func testOnlyAMissingRecordDecodesAsGone() throws {
         XCTAssertNil(try FetchedEvent.decode(.failure(CKError(.unknownItem))))
-        XCTAssertNil(try FetchedEvent.decode(nil))
+        XCTAssertThrowsError(try FetchedEvent.decode(nil), "no answer is not a deletion")
         XCTAssertNotNil(try FetchedEvent.decode(.success(TestRecords.event())))
         XCTAssertThrowsError(try FetchedEvent.decode(.failure(CKError(.networkUnavailable))))
         XCTAssertThrowsError(try FetchedEvent.decode(.failure(CKError(.networkFailure))))

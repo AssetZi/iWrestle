@@ -48,8 +48,8 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
         }
     }
 
-    /// Shows a reminder that arrives while the app is open, instead of
-    /// dropping it.
+    /// Shows notifications that arrive while the app is open as a banner,
+    /// reminders and the Monday digest alike, instead of dropping them.
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
                                             willPresent notification: UNNotification,
                                             withCompletionHandler completionHandler:

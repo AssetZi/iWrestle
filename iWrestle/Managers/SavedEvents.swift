@@ -54,8 +54,8 @@ nonisolated enum SavedEventLookup: Equatable {
 @MainActor
 final class SavedEvents {
     static let limit = 50
-    /// A save stays listed until a day after it starts, so it is still
-    /// there on the day of a two-day event.
+    /// A save is kept for a day after its date, so a reminder or a link
+    /// opened on the day still finds it. Home lists saves from today on.
     static let keepAfterStart: TimeInterval = 24 * 60 * 60
 
     private(set) var saved: [SavedEvent] = []
@@ -155,17 +155,27 @@ final class SavedEvents {
         }
     }
 
-    /// Whether it's time to check saves against CloudKit again.
-    var needsReconcile: Bool {
-        guard let lastReconciled else { return true }
-        return now().timeIntervalSince(lastReconciled) >= Self.reconcileInterval
+    /// Claims the next check against CloudKit, or returns false if one
+    /// ran or started within `reconcileInterval`. Claiming up front stops
+    /// the launch task and the first activation from both fetching.
+    func beginReconcile() -> Bool {
+        if let lastReconciled, now().timeIntervalSince(lastReconciled) < Self.reconcileInterval {
+            return false
+        }
+        lastReconciled = now()
+        return true
+    }
+
+    /// Gives the claim back after a check that couldn't reach CloudKit,
+    /// so the next activation tries again.
+    func reconcileFailed() {
+        lastReconciled = nil
     }
 
     /// Brings saves in line with CloudKit so reminders follow date moves
     /// and cancellations even if the event is never opened. Saves missing
     /// from `lookups` are left alone.
     func reconcile(_ lookups: [String: SavedEventLookup]) {
-        lastReconciled = now()
         for (recordName, lookup) in lookups {
             switch lookup {
             case .same(let event): refresh(SavedEvent(event))

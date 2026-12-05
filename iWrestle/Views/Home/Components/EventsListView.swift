@@ -23,17 +23,8 @@ struct EventsListView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 18) {
                 if !saved.isEmpty {
-                    VStack(alignment: .leading, spacing: 9) {
-                        SectionLabel("Saved")
-                        ForEach(saved) { event in
-                            Button { onOpenSaved(event) } label: {
-                                SavedEventCell(event: event, isOpening: openingSaved == event.recordName)
-                            }
-                            .buttonStyle(SurfaceButtonStyle())
-                            .disabled(openingSaved != nil)
-                        }
-                    }
-                    .entrance()
+                    SavedSection(saved: saved, openingSaved: openingSaved, onOpen: onOpenSaved)
+                        .entrance()
                 }
 
                 if let hero = list.hero {
@@ -75,6 +66,27 @@ struct EventsListView: View {
         PromoSlot(campaign: .list)
             .padding(.top, 6)
             .entrance(delay: 0.2)
+    }
+}
+
+/// The "Saved" heading and a row per upcoming save. Shown above the Home
+/// list, and above "No events found" so saves never depend on the feed.
+struct SavedSection: View {
+    let saved: [SavedEvent]
+    let openingSaved: String?
+    let onOpen: (SavedEvent) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            SectionLabel("Saved")
+            ForEach(saved) { event in
+                Button { onOpen(event) } label: {
+                    SavedEventCell(event: event, isOpening: openingSaved == event.recordName)
+                }
+                .buttonStyle(SurfaceButtonStyle())
+                .disabled(openingSaved != nil)
+            }
+        }
     }
 }
 
