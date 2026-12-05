@@ -64,7 +64,7 @@ fileprivate struct LocationPickerView: View {
                 MapSearchBar()
             }
 
-            if manager.isPermissionDenied == true {
+            if manager.isPermissionDenied == true, !manager.isRestricted {
                 UserPermissionDeniedView()
             }
         }

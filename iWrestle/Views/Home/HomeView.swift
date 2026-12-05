@@ -220,6 +220,9 @@ struct HomeView: View {
         case .waiting:
             return HomeLoad(state: nil)
         case .needsState:
+            // Nothing is loaded now, so a fix that comes back near the old
+            // one must still load.
+            loadLocation = nil
             loadState = nil
             return HomeLoad(state: .error(.locationError))
         case .location(let location):
@@ -342,7 +345,7 @@ enum HomeViewState {
     /// never delivered (`LatestLoad` drops it), so an error shown here is a
     /// real one. Keep this free of side effects: it runs for dropped loads.
     /// `userLocation` is nil when searching from a state; the list is then
-    /// sorted by date alone.
+    /// sorted without distance.
     static func after(_ result: Result<[Event], Error>, userLocation: CLLocation?) -> HomeViewState {
         switch result {
         case .success(let events):

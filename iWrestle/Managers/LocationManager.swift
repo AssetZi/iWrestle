@@ -14,6 +14,10 @@ import Observation
 @Observable
 class LocationManager: NSObject, CLLocationManagerDelegate {
     var isPermissionDenied: Bool?
+    /// Location is off by parental controls or device management, which the
+    /// family can't change in Settings. Counts as denied for the home feed;
+    /// the Add Event map still works without a fix, so it doesn't block.
+    var isRestricted = false
     // map properties
     var currentRegion: MKCoordinateRegion?
     var position: MapCameraPosition = .automatic
@@ -52,6 +56,7 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         guard status != .notDetermined else { return }
         
         let denied = Self.isDenied(status)
+        isRestricted = status == .restricted
         if denied {
             // A fix from before location was turned off is no longer live.
             // Cleared first, so the home feed's reload on denial sees none
@@ -128,7 +133,10 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         guard let item = try? await request.mapItems.first else { return }
         let representations = item.addressRepresentations
         let city = representations?.cityWithContext ?? item.address?.shortAddress
-        await MainActor.run { userCity = city }
+        await MainActor.run {
+            // Location may have been turned off while the lookup ran.
+            if userLocation == location { userCity = city }
+        }
     }
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
         /// handle errors
