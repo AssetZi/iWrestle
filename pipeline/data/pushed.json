@@ -56895,6 +56895,19 @@
     "recordName": "55D04305-E966-4D6B-91DE-A84D71DD9192",
     "sourceKey": "pywrestling:pottsville-wrestling:2027-01-03"
   },
+  "development:pywrestling:powerade-open-tournament:2026-12-27": {
+    "contentHash": "57cd142e800ab8b5",
+    "date": "2026-12-27",
+    "environment": "development",
+    "location": {
+      "latitude": 40.2588173,
+      "longitude": -80.1867206
+    },
+    "name": "Powerade Open Tournament",
+    "pushedAt": "2026-12-05T13:43:56+00:00",
+    "recordName": "12A781FC-8F03-439B-9990-C0DC903BD08E",
+    "sourceKey": "pywrestling:powerade-open-tournament:2026-12-27"
+  },
   "development:pywrestling:preseason-bulldog-brawl:2026-11-22": {
     "contentHash": "1b9a9cb9c5a2d57b",
     "date": "2026-11-22",
@@ -114433,6 +114446,19 @@
     "pushedAt": "2026-12-02T13:55:15+00:00",
     "recordName": "C486FECC-BF80-4324-A3CA-9B3050B3E643",
     "sourceKey": "pywrestling:pottsville-wrestling:2027-01-03"
+  },
+  "production:pywrestling:powerade-open-tournament:2026-12-27": {
+    "contentHash": "57cd142e800ab8b5",
+    "date": "2026-12-27",
+    "environment": "production",
+    "location": {
+      "latitude": 40.2588173,
+      "longitude": -80.1867206
+    },
+    "name": "Powerade Open Tournament",
+    "pushedAt": "2026-12-05T14:15:07+00:00",
+    "recordName": "91D87F61-952A-476D-9F68-475F94FD8E36",
+    "sourceKey": "pywrestling:powerade-open-tournament:2026-12-27"
   },
   "production:pywrestling:preseason-bulldog-brawl:2026-11-22": {
     "contentHash": "1b9a9cb9c5a2d57b",
