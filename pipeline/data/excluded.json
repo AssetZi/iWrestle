@@ -709,6 +709,11 @@
     "name": "Berwick Area Hs @ Wyoming Valley West Hs",
     "reason": "same-date duplicate of flowrestling:berwick-area-hs-wyoming-valley-west-hs:2027-01-07"
   },
+  "flowrestling:best-of-the-west-women-s-invite-2025:2026-12-19": {
+    "at": "2026-12-07T18:39:31+00:00",
+    "name": "Best of the West - Women`s Invite 2025",
+    "reason": "invitational"
+  },
   "flowrestling:beth-center-youth-tournament:2026-11-22": {
     "at": "2026-10-05T16:38:38+00:00",
     "name": "Beth Center Youth Tournament",
@@ -883,6 +888,11 @@
     "at": "2026-11-02T21:18:40+00:00",
     "name": "Coal Cracker Open 2026",
     "reason": "same-date duplicate of pywrestling:coal-cracker-open:2026-12-19"
+  },
+  "flowrestling:cochranton-weston-j-irwin-memorial:2027-01-23": {
+    "at": "2026-12-07T18:39:35+00:00",
+    "name": "Cochranton Weston J Irwin Memorial",
+    "reason": "same-date duplicate of pywrestling:cochranton-weston-j-irwin-memorial:2027-01-23"
   },
   "flowrestling:college-station-a-m-consolidated-college-station:2027-01-20:2vmfhOHSJp8eJ8XX": {
     "at": "2026-09-22T11:20:22+00:00",
@@ -1644,6 +1654,11 @@
     "name": "Manchester Holiday Wrestling Tournament",
     "reason": "same-date duplicate of pywrestling:manchester-holiday-tournament:2026-12-05"
   },
+  "flowrestling:manheim-township-youth-tournament:2027-02-06": {
+    "at": "2026-12-07T18:39:38+00:00",
+    "name": "Manheim Township Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:manheim-township-youth-tournament:2027-02-06"
+  },
   "flowrestling:maria-carrillo-ukiah:2026-12-17:2g9yiP7jQZQabqSh": {
     "at": "2026-10-05T16:03:58+00:00",
     "name": "Maria Carrillo @ Ukiah",
@@ -2173,6 +2188,11 @@
     "at": "2026-10-26T15:45:22+00:00",
     "name": "Prairieville @ West Feliciana",
     "reason": "same-date duplicate of flowrestling:prairieville-west-feliciana:2027-01-13"
+  },
+  "flowrestling:queen-of-the-jungle-invitational-2027:2026-12-11": {
+    "at": "2026-12-07T18:39:32+00:00",
+    "name": "Queen of the Jungle Invitational 2027",
+    "reason": "invitational"
   },
   "flowrestling:queen-of-the-jungle-invitational-2027:2026-12-13": {
     "at": "2026-12-04T02:55:58+00:00",
@@ -2779,6 +2799,11 @@
     "name": "Battle At The Hive",
     "reason": "duplicate of Flo listing, which has the real contact"
   },
+  "pywrestling:bradford-top-dog-tournament:2027-02-06": {
+    "at": "2026-12-07T18:39:45+00:00",
+    "name": "Bradford Top Dog Tournament",
+    "reason": "same-date duplicate of pywrestling:mahanoy-area-gino-capone-memorial:2027-02-06 (shared registration form)"
+  },
   "pywrestling:candy-cane-crunch-challenge:2026-12-06": {
     "at": "2026-11-30T14:57:00+00:00",
     "name": "Candy Cane Crunch Challenge",
@@ -3164,6 +3189,11 @@
     "name": "BW Invite",
     "reason": "invitational"
   },
+  "trackwrestling:charlie-lake-varsity-girls-2026:2026-12-11": {
+    "at": "2026-12-07T18:39:41+00:00",
+    "name": "Charlie Lake - Varsity Girls 2026",
+    "reason": "same-date duplicate of flowrestling:charlie-lake-duals:2026-12-11"
+  },
   "trackwrestling:cliff-keen-independence-girls-invite:2026-11-20": {
     "at": "2026-11-09T15:22:25+00:00",
     "name": "Cliff Keen Independence Girls Invite",
@@ -3203,6 +3233,11 @@
     "at": "2026-10-13T09:49:12+00:00",
     "name": "Delete Delete Delete",
     "reason": "placeholder listing"
+  },
+  "trackwrestling:delete-queen-of-the-jungle-invitational-2027:2026-12-13": {
+    "at": "2026-12-07T18:39:34+00:00",
+    "name": "Delete- Queen of the Jungle Invitational 2027",
+    "reason": "invitational"
   },
   "trackwrestling:delete:2026-11-21": {
     "at": "2026-10-12T16:46:30+00:00",
@@ -3253,6 +3288,11 @@
     "at": "2026-09-22T11:20:13+00:00",
     "name": "Greyhound Open",
     "reason": "college event"
+  },
+  "trackwrestling:h-l-pedersen-ms-wrestling-tournament:2026-12-12": {
+    "at": "2026-12-07T18:39:42+00:00",
+    "name": "H.L. Pedersen MS Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:h-l-pedersen-ms-wrestling-tournament:2026-12-12"
   },
   "trackwrestling:hawks-classic-open:2027-01-10": {
     "at": "2026-10-05T16:04:05+00:00",
@@ -3319,10 +3359,20 @@
     "name": "Mountaineer Women`s Open",
     "reason": "same-date duplicate of flowrestling:gunnison-cowboy-invitational:2027-01-09; college open (Brock 2026-10-05)"
   },
+  "trackwrestling:n-e-district-wrestling-tournament:2026-12-17": {
+    "at": "2026-12-07T18:39:44+00:00",
+    "name": "N.E. District Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:n-e-district-wrestling-tournament:2026-12-17"
+  },
   "trackwrestling:national-middle-school-duals-2026:2026-11-14": {
     "at": "2026-10-26T15:36:04+00:00",
     "name": "National Middle School Duals 2026",
     "reason": "same-date duplicate of flowrestling:national-middle-school-duals-2026:2026-11-14"
+  },
+  "trackwrestling:oac-boys-grade-school-state-duals-2026-27:2026-12-13": {
+    "at": "2026-12-07T18:39:43+00:00",
+    "name": "OAC Boys Grade School State Duals 2026-27",
+    "reason": "same-date duplicate of flowrestling:oac-girls-grade-school-state-duals-2026:2026-12-13"
   },
   "trackwrestling:octorarra-girls-tournament:2027-01-16": {
     "at": "2026-10-05T16:04:06+00:00",
