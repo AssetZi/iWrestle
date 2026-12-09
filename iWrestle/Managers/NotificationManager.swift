@@ -25,6 +25,9 @@ final class NotificationManager {
     /// Last refresh that produced a decision, so launch + first location fix
     /// + foregrounding in quick succession query CloudKit once, not three times.
     private var lastRefresh: Date?
+    /// The picked state behind `lastRefresh`. Picking another one recounts
+    /// at once, so the title names the state now chosen.
+    private var lastRefreshState: USState?
     private var isRefreshing = false
     private static let refreshThrottle: TimeInterval = 15 * 60
     private let log = Logger(subsystem: "zacherlInvestmentsLLC.iWrestle", category: "WeeklyDigest")
@@ -34,10 +37,29 @@ final class NotificationManager {
         refreshAuthorizationStatus()
     }
 
+    /// Shows the system sheet. Called at the first save, which gives the
+    /// family a reason to say yes.
     func requestPermission() async {
+        await request([.alert, .badge, .sound])
+    }
+
+    /// At launch: provisional authorization, so the Monday count reaches
+    /// Notification Center before the family is asked. Shows no sheet, and
+    /// does nothing once the family has answered.
+    func requestQuietPermission() async {
+        guard await authorizationStatus() == .notDetermined else { return }
+        await request([.alert, .badge, .sound, .provisional])
+    }
+
+    /// Whether a save should show the system sheet: never asked, or only
+    /// granted quietly at launch.
+    static func asksOnSave(_ status: UNAuthorizationStatus) -> Bool {
+        status == .notDetermined || status == .provisional
+    }
+
+    private func request(_ options: UNAuthorizationOptions) async {
         do {
-            let granted = try await UNUserNotificationCenter.current()
-                .requestAuthorization(options: [.alert, .badge, .sound])
+            let granted = try await UNUserNotificationCenter.current().requestAuthorization(options: options)
             permissionGranted = granted
         } catch {
             log.error("Notification authorization failed: \(error.localizedDescription)")
@@ -86,8 +108,9 @@ final class NotificationManager {
 
     /// Recounts next week's nearby events and schedules, replaces, or
     /// withdraws the Monday notification. A fetch failure changes nothing.
-    func refreshWeeklyDigest(location: CLLocation, now: Date = .now, force: Bool = false) async {
-        if !force, let lastRefresh, now.timeIntervalSince(lastRefresh) < Self.refreshThrottle { return }
+    func refreshWeeklyDigest(source: WeeklyDigest.Source, now: Date = .now, force: Bool = false) async {
+        if !force, source.state == lastRefreshState, let lastRefresh,
+           now.timeIntervalSince(lastRefresh) < Self.refreshThrottle { return }
         // The first location fix and the return to foreground often land together.
         guard !isRefreshing else { return }
         isRefreshing = true
@@ -99,7 +122,7 @@ final class NotificationManager {
 
         guard let fireDate = WeeklyDigest.nextFireDate(after: now) else { return }
         let window = WeeklyDigest.window(firingAt: fireDate)
-        let predicates = WeeklyDigest.predicates(location: location, window: window)
+        let predicates = WeeklyDigest.predicates(location: source.location, window: window)
 
         let result: Result<Int, Error>
         do {
@@ -108,11 +131,12 @@ final class NotificationManager {
             result = .failure(error)
         }
 
-        switch WeeklyDigest.outcome(for: result, fireDate: fireDate) {
+        switch WeeklyDigest.outcome(for: result, state: source.state, fireDate: fireDate) {
         case .schedule(let request):
             do {
                 try await center.add(request)
                 lastRefresh = now
+                lastRefreshState = source.state
                 log.info("Scheduled weekly digest for \(fireDate): \(request.content.title)")
             } catch {
                 log.error("Could not schedule weekly digest: \(error.localizedDescription)")
@@ -120,6 +144,7 @@ final class NotificationManager {
         case .removePending:
             center.removePendingNotificationRequests(withIdentifiers: [WeeklyDigest.requestIdentifier])
             lastRefresh = now
+            lastRefreshState = source.state
             log.info("No events next week; weekly digest withdrawn")
         case .keepExisting:
             if case .failure(let error) = result {

@@ -2,7 +2,8 @@
 //  WeeklyDigest.swift
 //  iWrestle
 //
-//  The Monday-morning "N Events in your area this Week!" notification,
+//  The Monday-morning "N Events in your area this Week!" notification
+//  ("near {State}" when the family picked a state instead of location),
 //  as pure functions so the date math and zero/failure rules are testable.
 //  NotificationManager does the I/O; this decides what to schedule.
 //
@@ -52,16 +53,38 @@ nonisolated enum WeeklyDigest {
         ]
     }
 
-    static func title(count: Int) -> String {
-        "\(count) \(count == 1 ? "Event" : "Events") in your area this Week!"
+    /// Where the count is taken from. `state` is set when the family keeps
+    /// location off and picked one; the count then runs from its centre.
+    struct Source {
+        let location: CLLocation
+        let state: USState?
+    }
+
+    /// Same order as the home feed (`HomeOrigin.resolve`): the live fix, the
+    /// last known location unless location is denied, the picked state's
+    /// centre. Nil when there is none of them.
+    static func source(fix: CLLocation?, lastKnown: CLLocation?,
+                       denied: Bool, chosenState: USState?) -> Source? {
+        switch HomeOrigin.resolve(fix: fix, lastKnown: lastKnown, denied: denied, chosenState: chosenState) {
+        case .location(let location): Source(location: location, state: nil)
+        case .state(let state): Source(location: state.center, state: state)
+        case .needsState, .waiting: nil
+        }
+    }
+
+    static func title(count: Int, state: USState? = nil) -> String {
+        let events = "\(count) \(count == 1 ? "Event" : "Events")"
+        guard let state else { return "\(events) in your area this Week!" }
+        return "\(events) near \(state.name) this Week!"
     }
 
     /// Nil when there is nothing to announce: a week with no events sends nothing.
-    static func request(count: Int, fireDate: Date, calendar: Calendar = .current) -> UNNotificationRequest? {
+    static func request(count: Int, state: USState? = nil, fireDate: Date,
+                        calendar: Calendar = .current) -> UNNotificationRequest? {
         guard count > 0 else { return nil }
 
         let content = UNMutableNotificationContent()
-        content.title = title(count: count)
+        content.title = title(count: count, state: state)
         content.body = "Check them out today!"
         content.sound = .default
 
@@ -96,12 +119,13 @@ nonisolated enum WeeklyDigest {
         case keepExisting
     }
 
-    static func outcome(for result: Result<Int, Error>, fireDate: Date, calendar: Calendar = .current) -> Outcome {
+    static func outcome(for result: Result<Int, Error>, state: USState? = nil, fireDate: Date,
+                        calendar: Calendar = .current) -> Outcome {
         switch result {
         case .failure:
             return .keepExisting
         case .success(let count):
-            guard let request = request(count: count, fireDate: fireDate, calendar: calendar) else {
+            guard let request = request(count: count, state: state, fireDate: fireDate, calendar: calendar) else {
                 return .removePending
             }
             return .schedule(request)

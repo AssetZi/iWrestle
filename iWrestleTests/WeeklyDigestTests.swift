@@ -65,6 +65,55 @@ final class WeeklyDigestTests: XCTestCase {
         XCTAssertEqual(WeeklyDigest.title(count: 1), "1 Event in your area this Week!")
     }
 
+    func testTitleNamesAPickedState() {
+        let pennsylvania = USState(code: "PA")
+        XCTAssertEqual(WeeklyDigest.title(count: 12, state: pennsylvania), "12 Events near Pennsylvania this Week!")
+        XCTAssertEqual(WeeklyDigest.title(count: 1, state: pennsylvania), "1 Event near Pennsylvania this Week!")
+    }
+
+    func testScheduledRequestFromAStateNamesIt() throws {
+        let fireDate = date(2026, 9, 28, 9)
+        let outcome = WeeklyDigest.outcome(for: .success(3), state: USState(code: "PA"),
+                                           fireDate: fireDate, calendar: calendar)
+        guard case .schedule(let request) = outcome else { return XCTFail("expected a scheduled digest") }
+        XCTAssertEqual(request.content.title, "3 Events near Pennsylvania this Week!")
+        XCTAssertEqual(request.content.body, "Check them out today!")
+    }
+
+    // MARK: - Source
+
+    private let home = CLLocation(latitude: 41.21, longitude: -79.39)
+    private let lastSession = CLLocation(latitude: 40.0, longitude: -75.0)
+    private let pennsylvania = USState(code: "PA")!
+
+    func testALiveFixIsCountedFrom() throws {
+        let source = try XCTUnwrap(WeeklyDigest.source(fix: home, lastKnown: lastSession,
+                                                       denied: false, chosenState: pennsylvania))
+        XCTAssertEqual(source.location, home)
+        XCTAssertNil(source.state)
+    }
+
+    func testTheLastKnownLocationIsCountedFromWithoutAFix() throws {
+        let source = try XCTUnwrap(WeeklyDigest.source(fix: nil, lastKnown: lastSession,
+                                                       denied: false, chosenState: pennsylvania))
+        XCTAssertEqual(source.location, lastSession)
+        XCTAssertNil(source.state)
+    }
+
+    /// Location turned off: the last session's location no longer counts.
+    func testAPickedStateIsCountedFromWhenLocationIsDenied() throws {
+        let source = try XCTUnwrap(WeeklyDigest.source(fix: nil, lastKnown: lastSession,
+                                                       denied: true, chosenState: pennsylvania))
+        XCTAssertEqual(source.state, pennsylvania)
+        XCTAssertEqual(source.location.coordinate.latitude, pennsylvania.latitude)
+        XCTAssertEqual(source.location.coordinate.longitude, pennsylvania.longitude)
+    }
+
+    func testNothingToCountFromSendsNothing() {
+        XCTAssertNil(WeeklyDigest.source(fix: nil, lastKnown: lastSession, denied: true, chosenState: nil))
+        XCTAssertNil(WeeklyDigest.source(fix: nil, lastKnown: nil, denied: false, chosenState: nil))
+    }
+
     func testScheduledRequestFiresOnceAtTheAnnouncedMonday() throws {
         let fireDate = date(2026, 9, 28, 9)
         let request = try XCTUnwrap(WeeklyDigest.request(count: 4, fireDate: fireDate, calendar: calendar))
@@ -91,5 +140,17 @@ final class WeeklyDigestTests: XCTestCase {
         let request = WeeklyDigest.backgroundRefreshRequest(fireDate: date(2026, 9, 28, 9))
         XCTAssertEqual(request.identifier, "zacherlInvestmentsLLC.iWrestle.weeklyEvents")
         XCTAssertEqual(request.earliestBeginDate, date(2026, 9, 27, 18))
+    }
+}
+
+/// Launch grants notifications quietly; the first save still shows the
+/// sheet. A family that already answered is not asked again.
+final class NotificationAskTests: XCTestCase {
+    func testSaveAsksUntilTheFamilyHasAnswered() {
+        XCTAssertTrue(NotificationManager.asksOnSave(.notDetermined))
+        XCTAssertTrue(NotificationManager.asksOnSave(.provisional))
+        XCTAssertFalse(NotificationManager.asksOnSave(.authorized))
+        XCTAssertFalse(NotificationManager.asksOnSave(.denied))
+        XCTAssertFalse(NotificationManager.asksOnSave(.ephemeral))
     }
 }

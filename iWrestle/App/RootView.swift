@@ -57,12 +57,18 @@ struct RootView: View {
         .environment(\.tabBarInset, tabBarHidden ? 0 : AppTabBar.contentHeight)
         .animation(Motion.normal, value: tabBarHidden)
         .onAppear(perform: locationManager.requestUserLocaiton)
-        .task { await nm.requestPermission() }
+        // No sheet at launch: the family is asked at the first save. The
+        // quiet grant lets the Monday count reach Notification Center first.
+        .task {
+            await nm.requestQuietPermission()
+            await refreshDigest()
+        }
         .task { await reconcileSaves() }
-        // Keyed on the fix: the first render has no location yet.
-        .task(id: locationManager.userCoordinates?.latitude) {
-            guard let location = locationManager.userLocation else { return }
-            await nm.refreshWeeklyDigest(location: location)
+        // The first render has no fix yet, and a state can be picked later.
+        .task(id: DigestTrigger(latitude: locationManager.userCoordinates?.latitude,
+                                state: locationManager.chosenState,
+                                denied: locationManager.isPermissionDenied)) {
+            await refreshDigest()
         }
         // Every notification lands on the Events tab. RootView is the one
         // place that reads the tap; a reminder's event goes to HomeView.
@@ -79,8 +85,7 @@ struct RootView: View {
             switch phase {
             case .active:
                 Task { await reconcileSaves() }
-                guard let location = locationManager.userLocation ?? LocationManager.lastKnownLocation else { return }
-                Task { await nm.refreshWeeklyDigest(location: location) }
+                Task { await refreshDigest() }
             case .background:
                 nm.submitBackgroundRefresh()
             default:
@@ -90,7 +95,24 @@ struct RootView: View {
     }
 }
 
+/// What the weekly digest is counted from; a change recounts.
+private struct DigestTrigger: Equatable {
+    let latitude: Double?
+    let state: USState?
+    let denied: Bool?
+}
+
 extension RootView {
+    /// Recounts the Monday notification from the fix, the last known
+    /// location, or the picked state, in the home feed's order.
+    fileprivate func refreshDigest() async {
+        guard let source = WeeklyDigest.source(fix: locationManager.userLocation,
+                                               lastKnown: LocationManager.lastKnownLocation,
+                                               denied: locationManager.isPermissionDenied == true,
+                                               chosenState: locationManager.chosenState) else { return }
+        await nm.refreshWeeklyDigest(source: source)
+    }
+
     /// Checks upcoming saves against CloudKit, at most every few hours, so
     /// a reminder follows its event when the pipeline moves or removes it.
     /// Offline leaves everything as it was.

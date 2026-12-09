@@ -70,8 +70,13 @@ struct iWrestleApp: App {
         // app has not been opened. Re-arm first so next week is covered too.
         .backgroundTask(.appRefresh(WeeklyDigest.backgroundTaskIdentifier)) {
             await nm.submitBackgroundRefresh()
-            guard let location = LocationManager.lastKnownLocation else { return }
-            await nm.refreshWeeklyDigest(location: location, force: true)
+            // No live fix in the background; the saved values stand in.
+            guard let source = WeeklyDigest.source(fix: nil,
+                                                   lastKnown: LocationManager.lastKnownLocation,
+                                                   denied: LocationManager.storedIsDenied,
+                                                   chosenState: LocationManager.storedChosenState)
+            else { return }
+            await nm.refreshWeeklyDigest(source: source, force: true)
         }
     }
 }

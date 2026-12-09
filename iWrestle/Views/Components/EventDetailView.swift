@@ -303,7 +303,8 @@ struct EventDetailView: View {
     }
 
     /// Saves never wait on the network or the permission answer. The first
-    /// save asks for notifications if the family hasn't been asked yet.
+    /// save shows the notification sheet if the family hasn't answered it
+    /// yet, including when launch granted notifications only quietly.
     private func toggleSave() {
         let recordName = event.id.recordName
         if isSaved {
@@ -315,7 +316,7 @@ struct EventDetailView: View {
         let snapshot = SavedEvent(event)
         Task {
             var status = await nm.authorizationStatus()
-            let askedPermission = status == .notDetermined
+            let askedPermission = NotificationManager.asksOnSave(status)
             if askedPermission {
                 await nm.requestPermission()
                 status = await nm.authorizationStatus()
