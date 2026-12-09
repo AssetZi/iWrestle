@@ -22,7 +22,7 @@ struct SupportView: View {
             SectionLabel("Support")
             VStack(spacing: 0) {
                 CardRow(icon: .bell, label: "Notifications") {
-                    GoldSwitch(isOn: nm.permissionGranted) { nm.openAppSettings() }
+                    GoldSwitch(isOn: nm.permissionGranted) { Task { await nm.turnOnFromSettings() } }
                 }
                 .accessibilityElement(children: .combine)
                 HairlineDivider()

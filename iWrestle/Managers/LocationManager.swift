@@ -28,7 +28,8 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
     var userCity: String?
     /// The state a family picked because location is off. The home feed
     /// searches from its centre whenever there is no live fix. Kept apart
-    /// from the last known location, so background work never reads it.
+    /// from the last known location; the weekly digest counts from it only
+    /// when there is no location to count from.
     var chosenState: USState? = LocationManager.storedChosenState {
         didSet { UserDefaults.standard.set(chosenState?.code, forKey: Self.chosenStateKey) }
     }
@@ -56,6 +57,7 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         guard status != .notDetermined else { return }
         
         let denied = Self.isDenied(status)
+        UserDefaults.standard.set(denied, forKey: Self.deniedKey)
         isRestricted = status == .restricted
         if denied {
             // A fix from before location was turned off is no longer live.
@@ -119,11 +121,22 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         status == .denied || status == .restricted
     }
 
+    nonisolated private static let deniedKey = "location.denied"
+
+    /// Whether location was denied when the app last ran, for the background
+    /// refresh, which can't ask CoreLocation. Nonisolated like
+    /// `lastKnownLocation`.
+    nonisolated static var storedIsDenied: Bool {
+        UserDefaults.standard.bool(forKey: deniedKey)
+    }
+
     // MARK: - Chosen state
 
     nonisolated private static let chosenStateKey = "chosenState.code"
 
-    private static var storedChosenState: USState? {
+    /// The picked state as saved. Nonisolated so the background refresh can
+    /// read it off the main actor.
+    nonisolated static var storedChosenState: USState? {
         UserDefaults.standard.string(forKey: chosenStateKey).flatMap { USState(code: $0) }
     }
 
