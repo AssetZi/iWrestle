@@ -582,6 +582,12 @@
     "longitude": -81.379045,
     "matched": "Orlando, Orange County, Florida, United States"
   },
+  "boston college high school, boston, ma": {
+    "confidence": "precise",
+    "latitude": 42.3159498,
+    "longitude": -71.0446686,
+    "matched": "Boston College High School, 150, Westwind Road, Dorchester, Boston, Suffolk County, Massachusetts, 02125, United States"
+  },
   "boston, 400 the fenway, boston, ma 02115": {
     "confidence": "precise",
     "latitude": 42.3462744,
@@ -636,6 +642,12 @@
     "longitude": -75.0611378,
     "matched": "Huntingdon Pike, Sorrelhorse, Lower Moreland Township, Montgomery County, Pennsylvania, 19006, United States"
   },
+  "buckeye senior high school, 3084 columbia road, medina, oh 44256": {
+    "confidence": "precise",
+    "latitude": 41.1889846,
+    "longitude": -81.9252173,
+    "matched": "3084, Columbia Road, York Township, Medina County, Ohio, 44256, United States"
+  },
   "bucks county community college, 275 swamp road, newtown, pa 18940": {
     "confidence": "precise",
     "latitude": 40.2394494,
@@ -653,6 +665,18 @@
     "latitude": 40.860948,
     "longitude": -79.916249,
     "matched": "551, Fairground Hill Road, Lyndora, Butler Township, Butler County, Pennsylvania, 16001, United States"
+  },
+  "c3 sports complex, 200 ellis place, state college, pa 16801": {
+    "confidence": "precise",
+    "latitude": 40.8433453,
+    "longitude": -77.7994864,
+    "matched": "200, Ellis Place, Dale Summit, State College, Centre County, Pennsylvania, 16801, United States"
+  },
+  "campbell county recreation center, 250 shoshone avenue, gillette, wy 82718": {
+    "confidence": "precise",
+    "latitude": 44.2554012,
+    "longitude": -105.5079671,
+    "matched": "Campbell County Recreation Center, 250, Shoshone Avenue, R C Ranch, Gillette, Campbell County, Wyoming, 82718, United States"
   },
   "can": {
     "confidence": "precise",
@@ -907,6 +931,12 @@
     "longitude": -96.4872384,
     "matched": "North Sioux City, Big Sioux Township, Union County, South Dakota, United States"
   },
+  "cochranton jr. sr. high school, 105 2nd street, cochranton, pa 16314": {
+    "confidence": "precise",
+    "latitude": 41.524076,
+    "longitude": -80.051964,
+    "matched": "105, 2nd Street, Cochranton, Crawford County, Pennsylvania, 16314, United States"
+  },
   "cochranton junior-senior high school, 105 2nd street, cochranton, pa 16314": {
     "confidence": "precise",
     "latitude": 41.524076,
@@ -1074,6 +1104,12 @@
     "latitude": 32.7762719,
     "longitude": -96.7968559,
     "matched": "Dallas, Dallas County, Texas, United States"
+  },
+  "davis high school, kaysville, ut": {
+    "confidence": "precise",
+    "latitude": 41.0290201,
+    "longitude": -111.9306489,
+    "matched": "Davis High School, East 550 South, Kaysville, Davis County, Utah, 84037, United States"
   },
   "decorah high school, 100 claiborne drive, decorah, ia 52101": {
     "confidence": "precise",
@@ -1285,6 +1321,12 @@
     "latitude": 42.1023433,
     "longitude": -80.0821498,
     "matched": "Erie High School, 3325, Cherry Street, Erie, Erie County, Pennsylvania, 16508, United States"
+  },
+  "event center at archer, 3801 archer parkway, cheyenne, wy 82009": {
+    "confidence": "precise",
+    "latitude": 41.1504008,
+    "longitude": -104.6545659,
+    "matched": "Event Center at Archer, 3801, Archer Parkway, Cheyenne, Laramie County, Wyoming, 82009, United States"
   },
   "everett area middle & high school, 1 renaissance circle, everett, pa 15537": {
     "confidence": "city",
@@ -1622,6 +1664,12 @@
     "longitude": -77.8877638,
     "matched": "Rocky Point, Pender County, North Carolina, 28457, United States"
   },
+  "heidelberg university, 310 east market street, tiffin, oh 44883": {
+    "confidence": "precise",
+    "latitude": 41.1174868,
+    "longitude": -83.1672619,
+    "matched": "310, East Market Street, Tiffin, Clinton Township, Seneca County, Ohio, 44883, United States"
+  },
   "herndon high school, 700 bennett street, herndon, va 2017": {
     "confidence": "precise",
     "latitude": 38.9879583,
@@ -1687,6 +1735,12 @@
     "latitude": 40.6102386,
     "longitude": -80.267726,
     "matched": "Aliquippa, Beaver County, Pennsylvania, United States"
+  },
+  "hopkinton high school, hopkinton, ma": {
+    "confidence": "precise",
+    "latitude": 42.214262,
+    "longitude": -71.5250158,
+    "matched": "Hopkinton High School, 90, Hayden Rowe Street, Hayden Row, Hopkinton, Middlesex County, Massachusetts, 01748, United States"
   },
   "huntingdon area high school, 2400 cassady avenue, huntingdon, pa 16652": {
     "confidence": "precise",
@@ -1808,6 +1862,12 @@
     "longitude": -111.8229274,
     "matched": "Juab High School, 700 North, Nephi, Juab County, Utah, 84648, United States"
   },
+  "juniata high school, 3931 william penn highway, pa 17059": {
+    "confidence": "precise",
+    "latitude": 40.565889,
+    "longitude": -77.3913154,
+    "matched": "Juniata Senior High School, 3931, William Penn Highway, Mount Pleasant, Mifflintown, Juniata County, Pennsylvania, 17059, United States"
+  },
   "juniata valley high school, 7775 juniata valley pike, alexandria, pa 16611": {
     "confidence": "city",
     "latitude": 40.5564586,
@@ -1825,6 +1885,12 @@
     "latitude": 32.699478,
     "longitude": -117.195992,
     "matched": "Quarters NJ, B Road East, Coronado, San Diego County, California, 92135, United States"
+  },
+  "kellogg high school, 2 jacobs gulch road, kellogg, id 83837": {
+    "confidence": "precise",
+    "latitude": 47.546443,
+    "longitude": -116.13207,
+    "matched": "2, Jacobs Gulch Road, Kellogg, Shoshone County, Idaho, 83837, United States"
   },
   "kennard dale high school, 393 main street, fawn grove pa 17321": {
     "confidence": "precise",
@@ -2048,11 +2114,23 @@
     "longitude": -81.0659582,
     "matched": "3100, Burns Road, Madison, Madison Township, Lake County, Ohio, 44057, United States"
   },
+  "mahanoy area high school, 1 golden bear drive, mahanoy city, pa 17948": {
+    "confidence": "city",
+    "latitude": 40.8125881,
+    "longitude": -76.1416034,
+    "matched": "Mahanoy City, Schuylkill County, Pennsylvania, 17948, United States"
+  },
   "maiden high school, maiden, nc": {
     "confidence": "precise",
     "latitude": 35.5802636,
     "longitude": -81.2261229,
     "matched": "Maiden High School, 600, South E Avenue, Maiden, Catawba County, North Carolina, 28650, United States"
+  },
+  "manheim township high school, arena avenue, lancaster, pa 17601": {
+    "confidence": "precise",
+    "latitude": 40.1054131,
+    "longitude": -76.2988684,
+    "matched": "Arena Avenue, Neffsville, Manheim Township, Lancaster County, Pennsylvania, 17601, United States"
   },
   "maple point middle school": {
     "confidence": "precise",
@@ -2293,6 +2371,12 @@
     "latitude": 36.0817455,
     "longitude": -119.0498811,
     "matched": "Monache High School, 960, North Newcomb Street, Porterville, Tulare County, California, 93257, United States"
+  },
+  "monarch high school, coconut creek, co": {
+    "confidence": "precise",
+    "latitude": 26.2839387,
+    "longitude": -80.1918261,
+    "matched": "Monarch High School, Wiles Road, Coconut Creek, Broward County, Florida, 33073, United States"
   },
   "monroeville convention center, 209 mall plaza boulevard, monroeville, pa 15146": {
     "confidence": "precise",
@@ -2539,6 +2623,12 @@
     "latitude": 40.0680459,
     "longitude": -76.7130511,
     "matched": "Northeastern Middle School, 4855, Board Road, Mount Wolf, York County, Pennsylvania, 17347, United States"
+  },
+  "northern bedford county high school, 152 nbc drive, new enterprise, pa 16664": {
+    "confidence": "precise",
+    "latitude": 40.1703568,
+    "longitude": -78.4069593,
+    "matched": "New Enterprise, South Woodbury Township, Bedford County, Pennsylvania, 16664, United States"
   },
   "northern lebanon high school, 346 school dr, fredericksburg, pa 17026": {
     "confidence": "precise",
@@ -3352,6 +3442,12 @@
     "longitude": -81.7016346,
     "matched": "Orange Park, Clay County, Florida, United States"
   },
+  "st. johnsbury, vt": {
+    "confidence": "city",
+    "latitude": 44.419494,
+    "longitude": -72.0156532,
+    "matched": "Saint Johnsbury, Caledonia County, Vermont, United States"
+  },
   "st. marys area high school, 977 s st marys street st, marys, pa 15857": {
     "confidence": "precise",
     "latitude": 41.4266212,
@@ -3843,6 +3939,12 @@
     "longitude": -83.9007382,
     "matched": "Loganville, Walton County, Georgia, United States"
   },
+  "walsh jesuit high school, 4550 wyoga lake road, cuyahoga falls, oh 44224": {
+    "confidence": "precise",
+    "latitude": 41.1942103,
+    "longitude": -81.494536,
+    "matched": "4550, Wyoga Lake Road, Cuyahoga Falls, Summit County, Ohio, 44224, United States"
+  },
   "wapsie valley high school, 2535 viking avenue, fairbank, ia 50629": {
     "confidence": "city",
     "latitude": 42.639211,
@@ -4011,6 +4113,12 @@
     "longitude": -75.5853813,
     "matched": "William Penn High School, 713, East Basin Road, Penn Acres, Stockton, Wilmington Manor, New Castle County, Delaware, 19720, United States"
   },
+  "williamsburg high school, 810 west walnut street, williamsburg, ia 52361": {
+    "confidence": "precise",
+    "latitude": 41.6636994,
+    "longitude": -92.0189536,
+    "matched": "Williamsburg Junior-Senior High School, 810, West Walnut Street, Williamsburg, Troy Township, Iowa County, Iowa, 52361, United States"
+  },
   "williamson county ag expo park, 4215 long lane, franklin, tn 37064": {
     "confidence": "precise",
     "latitude": 35.8650151,
@@ -4028,6 +4136,12 @@
     "latitude": 41.2422534,
     "longitude": -77.0757569,
     "matched": "Williamsport Area High School, Millionaires Lane, Williamsport, Lycoming County, Pennsylvania, 17702, United States"
+  },
+  "williston high school, 4200 32nd st w, williston, nd 58801": {
+    "confidence": "precise",
+    "latitude": 48.1783027,
+    "longitude": -103.6817212,
+    "matched": "Williston High School CTE/Shop Building, 4200, 32nd Street West, Williston, Williams County, North Dakota, 58801, United States"
   },
   "woodlake high school, woodlake, ca": {
     "confidence": "precise",
