@@ -153,4 +153,12 @@ final class NotificationAskTests: XCTestCase {
         XCTAssertFalse(NotificationManager.asksOnSave(.denied))
         XCTAssertFalse(NotificationManager.asksOnSave(.ephemeral))
     }
+
+    /// The quiet launch grant must not turn the Settings switch on.
+    func testSettingsSwitchIsOnOnlyAfterAYes() {
+        XCTAssertTrue(NotificationManager.showsAsOn(.authorized))
+        XCTAssertFalse(NotificationManager.showsAsOn(.provisional))
+        XCTAssertFalse(NotificationManager.showsAsOn(.notDetermined))
+        XCTAssertFalse(NotificationManager.showsAsOn(.denied))
+    }
 }

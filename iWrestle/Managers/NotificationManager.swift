@@ -19,6 +19,8 @@ final class NotificationManager {
     /// this to `countEvents`, which downloads no assets.
     typealias EventFetch = ([NSPredicate]) async throws -> Int
 
+    /// What the Settings switch shows: on only once the family said yes to
+    /// the sheet. The quiet launch grant leaves it off.
     var permissionGranted: Bool = false
 
     private let fetch: EventFetch
@@ -29,6 +31,8 @@ final class NotificationManager {
     /// at once, so the title names the state now chosen.
     private var lastRefreshState: USState?
     private var isRefreshing = false
+    /// The latest refresh asked for while one was running.
+    private var queuedRefresh: (source: WeeklyDigest.Source, force: Bool)?
     private static let refreshThrottle: TimeInterval = 15 * 60
     private let log = Logger(subsystem: "zacherlInvestmentsLLC.iWrestle", category: "WeeklyDigest")
 
@@ -57,20 +61,35 @@ final class NotificationManager {
         status == .notDetermined || status == .provisional
     }
 
+    /// The Settings switch: shows the sheet when the family hasn't answered
+    /// it yet, otherwise opens the app's page in iOS Settings.
+    func turnOnFromSettings() async {
+        if Self.asksOnSave(await authorizationStatus()) {
+            await requestPermission()
+        } else {
+            openAppSettings()
+        }
+    }
+
     private func request(_ options: UNAuthorizationOptions) async {
         do {
-            let granted = try await UNUserNotificationCenter.current().requestAuthorization(options: options)
-            permissionGranted = granted
+            _ = try await UNUserNotificationCenter.current().requestAuthorization(options: options)
         } catch {
             log.error("Notification authorization failed: \(error.localizedDescription)")
         }
+        permissionGranted = Self.showsAsOn(await authorizationStatus())
     }
 
     func refreshAuthorizationStatus() {
         Task {
-            let settings = await UNUserNotificationCenter.current().notificationSettings()
-            permissionGranted = Self.isAuthorized(settings.authorizationStatus)
+            permissionGranted = Self.showsAsOn(await authorizationStatus())
         }
+    }
+
+    /// Provisional is not a yes: notifications only reach Notification
+    /// Center quietly, and the family was never asked.
+    static func showsAsOn(_ status: UNAuthorizationStatus) -> Bool {
+        status == .authorized || status == .ephemeral
     }
 
     func authorizationStatus() async -> UNAuthorizationStatus {
@@ -111,11 +130,25 @@ final class NotificationManager {
     func refreshWeeklyDigest(source: WeeklyDigest.Source, now: Date = .now, force: Bool = false) async {
         if !force, source.state == lastRefreshState, let lastRefresh,
            now.timeIntervalSince(lastRefresh) < Self.refreshThrottle { return }
-        // The first location fix and the return to foreground often land together.
-        guard !isRefreshing else { return }
+        // The first location fix and the return to foreground often land
+        // together. A request made meanwhile (a state just picked, the
+        // launch grant just given) runs once the current one ends; the
+        // throttle then drops it if it would only repeat that one.
+        guard !isRefreshing else {
+            queuedRefresh = (source, force)
+            return
+        }
         isRefreshing = true
-        defer { isRefreshing = false }
+        await refresh(source: source, now: now)
+        isRefreshing = false
 
+        if let queued = queuedRefresh {
+            queuedRefresh = nil
+            await refreshWeeklyDigest(source: queued.source, force: queued.force)
+        }
+    }
+
+    private func refresh(source: WeeklyDigest.Source, now: Date) async {
         let center = UNUserNotificationCenter.current()
         let settings = await center.notificationSettings()
         guard Self.isAuthorized(settings.authorizationStatus) else { return }
