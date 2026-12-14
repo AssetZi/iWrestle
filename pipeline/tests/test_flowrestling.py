@@ -98,10 +98,23 @@ def test_a_not_found_layout_is_an_error_not_an_empty_day():
 
 
 def test_a_day_of_rows_that_cannot_be_read_is_an_error():
-    unreadable = {"type": "table:row", "cells": []}
+    renamed = [{**_row(core, "A"), "type": "table:row-v2"} for core in range(1, 6)]
     with pytest.raises(RuntimeError, match="API has changed"):
-        flowrestling.fetch_day(Session([_page([unreadable] * 5)]), TODAY)
-    assert flowrestling.fetch_day(Session([_page([unreadable])]), TODAY) == []
+        flowrestling.fetch_day(Session([_page(renamed)]), TODAY)
+    assert flowrestling.fetch_day(Session([_page(renamed[:1])]), TODAY) == []
+
+
+def test_a_year_without_an_event_is_an_error():
+    with pytest.raises(RuntimeError, match="API has changed"):
+        flowrestling.enumerate_all(Session(lambda url: _page([])), TODAY)
+
+
+def test_empty_days_are_not_read_as_no_match(monkeypatch):
+    monkeypatch.setattr(flowrestling, "_load_details", lambda: {})
+    matcher = flowrestling.Matcher(Session(lambda url: _page([])))
+    matcher.find("A Classic", "2026-12-19", "PA", "")
+    with pytest.raises(RuntimeError, match="API has changed"):
+        matcher.find("B Classic", "2027-01-09", "PA", "")
 
 
 def test_a_multi_day_event_is_listed_once():

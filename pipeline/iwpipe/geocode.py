@@ -98,9 +98,24 @@ def candidates(address: str) -> list[str]:
     return seen
 
 
+def _graded(address: str, hit: dict[str, Any] | None) -> dict[str, Any] | None:
+    """The hit, called city-level when it is only the town.
+
+    Nominatim types a small town as a hamlet or a suburb, which reads as
+    precise. When the result is named for the address's city, the venue was
+    not found. Applied on the way out, so entries cached earlier are covered.
+    """
+    parts = [part.strip().lower() for part in address.split(",") if part.strip()]
+    if not hit or len(parts) < 3:
+        return hit
+    if (hit.get("matched") or "").split(",")[0].strip().lower() == parts[-2]:
+        return {**hit, "confidence": "city"}
+    return hit
+
+
 def cached(address: str) -> dict[str, Any] | None:
     """What an earlier lookup found, without asking."""
-    return _load_cache().get(_normalize(address))
+    return _graded(address, _load_cache().get(_normalize(address)))
 
 
 def lookup(
@@ -119,7 +134,7 @@ def lookup(
     key = _normalize(address)
     cache = _load_cache()
     if use_cache and key in cache:
-        return cache[key]
+        return _graded(address, cache[key])
 
     if _unavailable:
         return None
@@ -129,6 +144,8 @@ def lookup(
         for query in candidates(address):
             result = _query(session, query)
             if result:
+                if query.count(",") == 1 and address.count(",") > 1:
+                    result["confidence"] = "city"  # asked for the city alone
                 break
     except Unavailable as error:
         _unavailable = True
@@ -140,4 +157,4 @@ def lookup(
 
     cache[key] = result
     _save_cache(cache)
-    return result
+    return _graded(address, result)

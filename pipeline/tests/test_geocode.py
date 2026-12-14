@@ -129,3 +129,19 @@ def test_an_address_nominatim_does_not_know_is_still_cached_as_a_miss(calls):
     calls.answers.extend([FakeResponse([]), FakeResponse([])])
     assert geocode.lookup(None, "Nowhere Gym, Clarion") is None
     assert geocode._load_cache() == {"nowhere gym, clarion": None}
+
+
+def test_finding_only_the_city_is_city_level_whatever_its_type(calls):
+    """Nominatim types a small town as a hamlet, which is not a city type."""
+    town = [{"lat": "35.9", "lon": "-80.8", "type": "hamlet", "display_name": "Somewhere, Iredell County, North Carolina"}]
+    calls.answers.extend([FakeResponse([]), FakeResponse(town)])
+    assert geocode.lookup(None, "North Iredell High School, Olin, NC")["confidence"] == "city"
+
+
+def test_a_cached_town_is_regraded_on_the_way_out(calls):
+    entry = {"latitude": 35.9, "longitude": -80.8, "confidence": "precise", "matched": "Olin, Iredell County, North Carolina"}
+    school = {**entry, "matched": "North Iredell High School, Raceway Drive, Olin"}
+    geocode._save_cache({"north iredell, olin, nc": entry, "north iredell high school, olin, nc": school})
+    assert geocode.cached("North Iredell, Olin, NC")["confidence"] == "city"
+    assert geocode.lookup(None, "North Iredell, Olin, NC")["confidence"] == "city"
+    assert geocode.cached("North Iredell High School, Olin, NC")["confidence"] == "precise"

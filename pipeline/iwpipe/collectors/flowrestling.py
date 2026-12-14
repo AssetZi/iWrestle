@@ -48,7 +48,10 @@ SITE_ID = 2
 PAGE = 100
 # A busy Saturday is 16 pages. A next link that never ends is a fault.
 MAX_PAGES = 100
-UNREADABLE_ROWS = 5
+# An empty day can still link an event or two. This many event links and no
+# event read from them, or this many days with nothing, is a new layout.
+UNREAD_LINKS = 5
+EMPTY_DAYS = 5
 
 DETAIL_ARCHIVE_PATH = DATA_DIR / "flo-details.json"
 
@@ -148,19 +151,17 @@ def fetch_day(session: requests.Session, day: date) -> list[dict[str, Any]]:
         "version": SITE_VERSION, "site_id": SITE_ID, "tz": EVENT_TZ, "limit": PAGE, "offset": 0,
     }
     items: list[dict[str, Any]] = []
-    read = 0
+    linked: set[str] = set()
     for _ in range(MAX_PAGES):
         payload = _get(session, url, params)
         if payload.get("type") != "partial:schedule":
             raise RuntimeError(f"flowrestling: {day} answered {payload.get('type')!r}, not a schedule; the API has changed")
-        rows = list(_nodes(payload, "table:row"))
-        read += len(rows)
-        items.extend(item for item in map(_item, rows) if item)
+        linked.update(CORE_ID.findall(json.dumps(payload)))
+        items.extend(item for item in map(_item, _nodes(payload, "table:row")) if item)
         following = next((link["url"] for link in _nodes(payload, "link") if path in (link.get("url") or "")), None)
         if not following:
-            # One odd row is nothing; a day of them is a new layout.
-            if read >= UNREADABLE_ROWS and not items:
-                raise RuntimeError(f"flowrestling: no event could be read from {read} rows on {day}; the API has changed")
+            if len(linked) >= UNREAD_LINKS and not items:
+                raise RuntimeError(f"flowrestling: {day} links {len(linked)} events but none could be read; the API has changed")
             return items
         url, params = API_HOST + following, None
     raise RuntimeError(f"flowrestling: {day} did not end after {MAX_PAGES} pages")
@@ -173,6 +174,8 @@ def enumerate_all(session: requests.Session, today: date | None = None) -> list[
     for offset in range(30 * MONTHS_AHEAD + 2):
         for item in fetch_day(session, first + timedelta(days=offset)):
             seen.setdefault(item["coreId"], item)
+    if not seen:
+        raise RuntimeError("flowrestling: a whole year without an event; the API has changed")
     return list(seen.values())
 
 
@@ -201,6 +204,8 @@ class Matcher:
     def _on(self, day: date) -> list[dict[str, Any]]:
         if day not in self.days:
             self.days[day] = fetch_day(self.session, day)
+            if len(self.days) >= EMPTY_DAYS and not any(self.days.values()):
+                raise RuntimeError(f"flowrestling: {len(self.days)} days without an event; the API has changed")
         return self.days[day]
 
     def find(self, name: str, day: str, region: str, address: str) -> dict[str, Any] | None:
