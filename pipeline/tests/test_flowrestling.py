@@ -97,9 +97,11 @@ def test_a_not_found_layout_is_an_error_not_an_empty_day():
         flowrestling.fetch_day(Session([{"type": "layout:multiple-sections", "sections": []}]), TODAY)
 
 
-def test_rows_that_cannot_be_read_are_an_error():
+def test_a_day_of_rows_that_cannot_be_read_is_an_error():
+    unreadable = {"type": "table:row", "cells": []}
     with pytest.raises(RuntimeError, match="API has changed"):
-        flowrestling.fetch_day(Session([_page([{"type": "table:row", "cells": []}])]), TODAY)
+        flowrestling.fetch_day(Session([_page([unreadable] * 5)]), TODAY)
+    assert flowrestling.fetch_day(Session([_page([unreadable])]), TODAY) == []
 
 
 def test_a_multi_day_event_is_listed_once():
@@ -107,7 +109,7 @@ def test_a_multi_day_event_is_listed_once():
     assert [i["name"] for i in flowrestling.enumerate_all(session, TODAY)] == ["Two Day Open"]
 
 
-def test_window_drops_past_and_far_future(monkeypatch, tmp_path):
+def test_window_drops_past_and_far_future(monkeypatch):
     now = datetime.now(timezone.utc)
 
     def item(name, days):
@@ -115,7 +117,7 @@ def test_window_drops_past_and_far_future(monkeypatch, tmp_path):
         return flowrestling._item(_row(abs(days), name, start=start))
 
     monkeypatch.setattr(flowrestling, "enumerate_all", lambda s: [item("Past", -5), item("Soon", 30), item("Far", 900)])
-    monkeypatch.setattr(flowrestling, "DETAIL_ARCHIVE_PATH", tmp_path / "none.json")
+    monkeypatch.setattr(flowrestling, "_load_details", lambda: {})
     assert [e["name"] for e in flowrestling.collect(None)] == ["Soon"]
 
 
@@ -172,6 +174,15 @@ def test_an_event_that_moved_drops_its_archived_place():
     assert event["contact"]["email"] == detail["eventContact"]["email"]
 
 
+def test_a_missing_archive_stops_the_run_once_events_are_live(monkeypatch, tmp_path):
+    monkeypatch.setattr(flowrestling, "DETAIL_ARCHIVE_PATH", tmp_path / "none.json")
+    monkeypatch.setattr(flowrestling.ledger, "upcoming_keys", lambda source, today: {"flowrestling:a:2027-01-01"})
+    with pytest.raises(RuntimeError, match="restore it"):
+        flowrestling.collect(None)
+    monkeypatch.setattr(flowrestling.ledger, "upcoming_keys", lambda source, today: set())
+    assert flowrestling._load_details() == {}
+
+
 def test_a_damaged_archive_stops_the_run(monkeypatch, tmp_path):
     archive = tmp_path / "flo-details.json"
     archive.write_text("{")
@@ -182,25 +193,43 @@ def test_a_damaged_archive_stops_the_run(monkeypatch, tmp_path):
 
 # --- Matching a Trackwrestling row ---------------------------------------------------
 
+@pytest.fixture
+def no_archive(monkeypatch):
+    monkeypatch.setattr(flowrestling, "_load_details", lambda: {})
+
+
+@pytest.mark.parametrize("hit, placed", [({"confidence": "precise"}, True), ({"confidence": "city"}, False), (None, False)])
+def test_flo_only_wins_with_a_real_pin(monkeypatch, no_archive, hit, placed):
+    monkeypatch.setattr(flowrestling.geocode, "cached", lambda address: hit)
+    assert flowrestling.Matcher(None).is_placed(flowrestling._item(_row(1, "A Classic"))) is placed
+
+
+def test_an_archived_pin_counts_as_placed(monkeypatch):
+    detail = json.loads(ARCHIVED.read_text())["data"]
+    monkeypatch.setattr(flowrestling, "_load_details", lambda: {"1": detail})
+    item = flowrestling._item(_row(1, "Known", place="Monroeville Convention Center · Monroeville, PA"))
+    assert flowrestling.Matcher(None).is_placed(item)
+
+
 def _find(listed, name, region="PA", address="Gym, 1 Main St, Erie, PA 16501"):
     session = Session(lambda url: _page(listed if "2026-12-19" in url else []))
     return flowrestling.Matcher(session).find(name, "2026-12-19", region, address)
 
 
-def test_match_needs_the_place_and_the_name():
+def test_match_needs_the_place_and_the_name(no_archive):
     listed = [_row(1, "Hurst Classic")]
     assert _find(listed, "2026 Hurst Classic")["coreId"] == "1"
     assert _find(listed, "2026 Hurst Classic", region="IA") is None
     assert _find(listed, "Totally Different Event") is None
 
 
-def test_a_generic_name_only_matches_in_the_same_city():
+def test_a_generic_name_only_matches_in_the_same_city(no_archive):
     listed = [_row(1, "Girls Tournament")]
     assert _find(listed, "Osage JV Girls Tournament", address="Gym, Pittsburgh, PA 15106") is None
     assert _find(listed, "Osage JV Girls Tournament") is not None
 
 
-def test_each_day_is_read_once():
+def test_each_day_is_read_once(no_archive):
     session = Session(lambda url: _page([]))
     matcher = flowrestling.Matcher(session)
     matcher.find("A Classic", "2026-12-19", "PA", "")
@@ -208,7 +237,7 @@ def test_each_day_is_read_once():
     assert len(session.urls) == 3
 
 
-def test_flo_being_down_is_not_read_as_no_match():
+def test_flo_being_down_is_not_read_as_no_match(no_archive):
     with pytest.raises(requests.HTTPError):
         flowrestling.Matcher(Session(lambda url: Response({}, 404))).find("A Classic", "2026-12-19", "PA", "")
 

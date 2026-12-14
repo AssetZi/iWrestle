@@ -66,6 +66,8 @@ def test_rows_flo_already_has_are_dropped(monkeypatch, events):
     pages = iter([html, ""])
     monkeypatch.setattr(t, "_fetch", lambda s, url: next(pages))
     monkeypatch.setattr(flowrestling.Matcher, "find", lambda self, name, day, region, address: {"coreId": "1", "venue": "Gym"} if "Hurst" in name else None)
+    monkeypatch.setattr(flowrestling, "_load_details", lambda: {})
+    monkeypatch.setattr(flowrestling.Matcher, "is_placed", lambda self, item: True)
     kept = t.collect(None, flo_session=object())
     names = [e["name"] for e in kept]
     assert "Hurst Invitational" not in names

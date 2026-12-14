@@ -1,8 +1,8 @@
 """Trackwrestling open tournaments, as a supplement to FloWrestling.
 
-Flo owns Trackwrestling and its search already lists most Track events
-with a contact and a real page, so a Track row is only kept when Flo does
-not know the event. The site also blocks aggressively: anything that
+Flo owns Trackwrestling and its schedule already lists most Track events
+with a real page, so a Track row is only kept when Flo does not know the
+event or cannot place it on the map. The site also blocks aggressively: anything that
 looks like a browser gets a 406, and too many requests from one address
 gets every client a 406 for a while. This collector therefore uses a bare
 client, one session with cookies, a three-second gap between requests,
@@ -182,14 +182,14 @@ def collect(
         if states and event.get("region") and event["region"] not in states:
             continue
         if not fixture and flo is not None:
-            # Flo's version has a real page; let it win, unless Flo lists it
-            # without a venue, which the app cannot place on the map.
+            # Flo's version has a real page; let it win, unless it would be
+            # pinned to a city center or nowhere at all.
             match = flo.find(event["name"], _first_day(event["dateText"]), event.get("region") or "", event["address"])
-            if match and match["venue"]:
+            if match and flo.is_placed(match):
                 continue
             if match:
                 event["sourceUrl"] = flowrestling.event_url(match)
-                note(event, "Flo lists this event without a venue; Track's address used")
+                note(event, "Flo lists this event without a precise place; Track's address used")
             else:
                 note(event, "Track-only event, no organizer contact available")
         events.append(event)

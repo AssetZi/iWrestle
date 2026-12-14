@@ -98,6 +98,11 @@ def candidates(address: str) -> list[str]:
     return seen
 
 
+def cached(address: str) -> dict[str, Any] | None:
+    """What an earlier lookup found, without asking."""
+    return _load_cache().get(_normalize(address))
+
+
 def lookup(
     session: requests.Session, address: str, *, use_cache: bool = True
 ) -> dict[str, Any] | None:

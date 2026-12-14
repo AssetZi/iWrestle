@@ -34,6 +34,7 @@ from typing import Any, Iterator
 
 import requests
 
+from .. import geocode, ledger
 from ..config import DATA_DIR, EVENT_TZ, MONTHS_AHEAD
 from ..schema import blank_event, note
 
@@ -47,6 +48,7 @@ SITE_ID = 2
 PAGE = 100
 # A busy Saturday is 16 pages. A next link that never ends is a fault.
 MAX_PAGES = 100
+UNREADABLE_ROWS = 5
 
 DETAIL_ARCHIVE_PATH = DATA_DIR / "flo-details.json"
 
@@ -138,17 +140,19 @@ def fetch_day(session: requests.Session, day: date) -> list[dict[str, Any]]:
         "version": SITE_VERSION, "site_id": SITE_ID, "tz": EVENT_TZ, "limit": PAGE, "offset": 0,
     }
     items: list[dict[str, Any]] = []
+    read = 0
     for _ in range(MAX_PAGES):
         payload = _get(session, url, params)
         if payload.get("type") != "partial:schedule":
             raise RuntimeError(f"flowrestling: {day} answered {payload.get('type')!r}, not a schedule; the API has changed")
         rows = list(_nodes(payload, "table:row"))
-        found = [item for item in map(_item, rows) if item]
-        if rows and not found:
-            raise RuntimeError(f"flowrestling: no event could be read from {len(rows)} rows on {day}; the API has changed")
-        items.extend(found)
+        read += len(rows)
+        items.extend(item for item in map(_item, rows) if item)
         following = next((link["url"] for link in _nodes(payload, "link") if path in (link.get("url") or "")), None)
         if not following:
+            # One odd row is nothing; a day of them is a new layout.
+            if read >= UNREADABLE_ROWS and not items:
+                raise RuntimeError(f"flowrestling: no event could be read from {read} rows on {day}; the API has changed")
             return items
         url, params = API_HOST + following, None
     raise RuntimeError(f"flowrestling: {day} did not end after {MAX_PAGES} pages")
@@ -175,7 +179,7 @@ class Matcher:
     """Finds the Flo listing for an event another site lists.
 
     Used by the Trackwrestling collector: when Flo has the event, Flo's
-    version wins. Each day's schedule is read once and kept. A failure is
+    version wins if it can be placed on the map. Each day's schedule is read once and kept. A failure is
     raised, not read as "no match": with Flo down on 2026-12-14 that sent
     about 390 Track copies of Flo events to development.
     """
@@ -183,6 +187,7 @@ class Matcher:
     def __init__(self, session: requests.Session):
         self.session = session
         self.days: dict[date, list[dict[str, Any]]] = {}
+        self.details = _load_details()
 
     def _on(self, day: date) -> list[dict[str, Any]]:
         if day not in self.days:
@@ -199,6 +204,18 @@ class Matcher:
                 if abs((start - wanted).days) <= 1 and _same_event(name, region, address, item):
                     return item
         return None
+
+
+    def is_placed(self, item: dict[str, Any]) -> bool:
+        """True when Flo's version has a real pin, not a city center.
+
+        The Flo run comes first and leaves what the geocoder said in the
+        cache. Track prints the street address, so it keeps the rest.
+        """
+        event = _to_event(item, self.details.get(item["coreId"]))
+        if event.get("location"):
+            return True
+        return (geocode.cached(event["address"]) or {}).get("confidence") == "precise"
 
 
 def _same_event(name: str, region: str, address: str, item: dict[str, Any]) -> bool:
@@ -223,10 +240,12 @@ def _same_event(name: str, region: str, address: str, item: dict[str, Any]) -> b
 # --- Archived details ------------------------------------------------------------
 
 def _load_details() -> dict[str, Any]:
-    """The archive by core id. Missing is fine (a fresh clone); damaged is
-    not: going on would push every known event without its contact."""
+    """The archive by core id. Damaged, or missing while events are live,
+    stops the run: going on would push every known event again without its
+    contact and registration link."""
     if not DETAIL_ARCHIVE_PATH.exists():
-        print(f"  flowrestling: no {DETAIL_ARCHIVE_PATH.name}; known events will lose their contacts")
+        if ledger.upcoming_keys(SOURCE, date.today().isoformat()):
+            raise RuntimeError(f"flowrestling: {DETAIL_ARCHIVE_PATH} is missing; restore it before collecting")
         return {}
     return {core: entry.get("data") or {} for core, entry in json.loads(DETAIL_ARCHIVE_PATH.read_text()).items()}
 

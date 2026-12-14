@@ -65,6 +65,25 @@ def load() -> dict[str, Any]:
     return entries
 
 
+_parsed: tuple[Any, dict[str, Any]] | None = None
+
+
+def _view() -> dict[str, Any]:
+    """load() for the readers, parsed again only when the file has changed.
+
+    Collect asks several questions per listing, tens of thousands a run.
+    Read only: a function that changes an entry must load() its own copy.
+    """
+    global _parsed
+    if not LEDGER_PATH.exists():
+        return {}
+    stat = LEDGER_PATH.stat()
+    version = (LEDGER_PATH, stat.st_ino, stat.st_mtime_ns, stat.st_size)
+    if _parsed is None or _parsed[0] != version:
+        _parsed = (version, load())
+    return _parsed[1]
+
+
 def save(entries: dict[str, Any]) -> None:
     """Write the whole file, or none of it: a crash mid-write must not
     leave a half file behind that the next run would read as empty."""
@@ -106,7 +125,7 @@ def entry_key(source_key: str, environment: str) -> str:
 
 
 def contains(source_key: str, environment: str) -> bool:
-    return entry_key(source_key, environment) in load()
+    return entry_key(source_key, environment) in _view()
 
 
 def record(
@@ -169,7 +188,7 @@ def find_nearby(source_key: str, day: str, location: dict[str, float] | None) ->
         return []
     source = source_key.split(":", 1)[0]
     found = []
-    for entry in load().values():
+    for entry in _view().values():
         other = entry["sourceKey"]
         if other.split(":", 1)[0] == source or not entry.get("location") or not entry.get("date"):
             continue
@@ -189,7 +208,7 @@ def find_similar(source_key: str, name_slug: str, day: str, location: dict[str, 
     """
     matches: list[str] = []
     source = source_key.split(":", 1)[0]
-    for entry in load().values():
+    for entry in _view().values():
         other = entry["sourceKey"]
         if other == source_key or other in matches or _leaving(entry):
             continue
@@ -226,7 +245,7 @@ def _source_of(entry: dict[str, Any]) -> str:
 def upcoming_keys(source: str, today: str) -> set[str]:
     """Distinct source keys this source has pushed for days not yet past."""
     return {
-        entry["sourceKey"] for entry in load().values()
+        entry["sourceKey"] for entry in _view().values()
         if _source_of(entry) == source and entry.get("date") and entry["date"] >= today[:10]
     }
 
@@ -323,7 +342,7 @@ def find_moved(source: str, name_slug: str, day: str, seen_keys: set[str], today
     Last season's edition, already in the past, is a different event.
     """
     found: list[str] = []
-    for entry in load().values():
+    for entry in _view().values():
         key = entry["sourceKey"]
         if key in seen_keys or key in found or _source_of(entry) != source:
             continue
@@ -361,7 +380,7 @@ def find_renamed(
     if not words or not day or day < today[:10]:
         return []
     scored: dict[str, float] = {}
-    for entry in load().values():
+    for entry in _view().values():
         key = entry["sourceKey"]
         if key in seen_keys or _source_of(entry) != source or entry.get("date") != day:
             continue
