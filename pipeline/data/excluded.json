@@ -214,6 +214,11 @@
     "name": "2026 NCWA MEC Conference Duals",
     "reason": "college event"
   },
+  "flowrestling:2026-nighthawk-classic-usaw-ct:2026-12-20": {
+    "at": "2026-12-14T16:50:53+00:00",
+    "name": "2026 Nighthawk Classic (USAW-CT)",
+    "reason": "same-date duplicate of pywrestling:newtown-nighthawk-classic:2026-12-20"
+  },
   "flowrestling:2026-njcaa-gulf-atlantic-district:2027-02-20": {
     "at": "2026-10-26T15:34:26+00:00",
     "name": "2026 NJCAA Gulf Atlantic District",
@@ -2909,10 +2914,160 @@
     "name": "Young Guns & Novice Tournament",
     "reason": "same-date duplicate of flowrestling:2026-north-allegheny-young-guns:2026-12-20"
   },
+  "trackwrestling:10th-annual-beastmode-classic:2026-12-20": {
+    "at": "2026-12-14T16:53:43+00:00",
+    "name": "10th ANNUAL BEASTMODE CLASSIC",
+    "reason": "same-date duplicate of flowrestling:10th-annual-beastmode-classic:2026-12-20"
+  },
   "trackwrestling:10th-annual-r-m-parks:2026-12-04": {
     "at": "2026-11-25T13:42:57+00:00",
     "name": "10th annual R.M. PARKS",
     "reason": "same-date duplicate of flowrestling:10th-annual-r-m-parks:2026-12-04"
+  },
+  "trackwrestling:12th-annual-2026-girls-gator-roll:2026-12-18": {
+    "at": "2026-12-14T16:51:38+00:00",
+    "name": "12th annual 2026 Girls Gator Roll",
+    "reason": "same-date duplicate of flowrestling:12th-annual-2026-girls-gator-roll:2026-12-18"
+  },
+  "trackwrestling:12th-annual-boys-gator-roll-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:38+00:00",
+    "name": "12th annual  Boys Gator Roll 2026",
+    "reason": "same-date duplicate of flowrestling:12th-annual-boys-gator-roll-2026:2026-12-18"
+  },
+  "trackwrestling:12th-veterans-memorial-invitation:2026-12-18": {
+    "at": "2026-12-14T16:51:11+00:00",
+    "name": "12th Veterans Memorial Invitation",
+    "reason": "same-date duplicate of flowrestling:8th-girls-veterans-memorial-invitation:2026-12-18"
+  },
+  "trackwrestling:13th-annual-laker-holiday-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:06+00:00",
+    "name": "13th Annual Laker Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:13th-annual-laker-holiday-tournament:2026-12-19"
+  },
+  "trackwrestling:13th-annual-lone-survivor-boys:2026-12-29": {
+    "at": "2026-12-14T16:55:01+00:00",
+    "name": "13th ANNUAL LONE SURVIVOR (Boys)",
+    "reason": "same-date duplicate of flowrestling:13th-annual-lone-survivor-boys:2026-12-29"
+  },
+  "trackwrestling:13th-annual-lone-survivor-girls:2026-12-29": {
+    "at": "2026-12-14T16:55:01+00:00",
+    "name": "13th ANNUAL LONE SURVIVOR (Girls)",
+    "reason": "same-date duplicate of flowrestling:13th-annual-lone-survivor-girls:2026-12-29"
+  },
+  "trackwrestling:14th-annual-trojan-wrath:2026-12-19": {
+    "at": "2026-12-14T16:52:07+00:00",
+    "name": "14th Annual Trojan Wrath",
+    "reason": "same-date duplicate of flowrestling:14th-annual-trojan-wrath:2026-12-19"
+  },
+  "trackwrestling:15th-annual-ohio-novice-state:2026-12-19": {
+    "at": "2026-12-14T16:52:08+00:00",
+    "name": "15th Annual Ohio Novice State",
+    "reason": "same-date duplicate of flowrestling:2027-ohio-novice-state:2026-12-19"
+  },
+  "trackwrestling:17th-annual-marion-co-dual:2026-12-18": {
+    "at": "2026-12-14T16:51:39+00:00",
+    "name": "17th Annual Marion Co Dual",
+    "reason": "same-date duplicate of flowrestling:17th-annual-marion-co-dual:2026-12-18"
+  },
+  "trackwrestling:19th-annual-jones-brothers-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:09+00:00",
+    "name": "19th Annual Jones Brothers Tournament",
+    "reason": "same-date duplicate of flowrestling:19th-annual-jones-brothers-tournament:2026-12-19"
+  },
+  "trackwrestling:1st-annual-queen-of-the-castle-2026:2026-12-29": {
+    "at": "2026-12-14T16:55:02+00:00",
+    "name": "1st Annual Queen of the Castle 2026",
+    "reason": "same-date duplicate of flowrestling:1st-annual-queen-of-the-castle-2026:2026-12-29"
+  },
+  "trackwrestling:2025-tcnj-pride:2026-12-19": {
+    "at": "2026-12-14T16:52:09+00:00",
+    "name": "2025 TCNJ Pride",
+    "reason": "same-date duplicate of flowrestling:2025-tcnj-pride:2026-12-19"
+  },
+  "trackwrestling:2025-walt-hennebaul-memorial-girls-open:2026-12-22": {
+    "at": "2026-12-14T16:54:23+00:00",
+    "name": "2025 Walt Hennebaul Memorial Girls Open",
+    "reason": "same-date duplicate of flowrestling:2025-walt-hennebaul-memorial-girls-open:2026-12-22"
+  },
+  "trackwrestling:2026-27-oac-divisional-girls-district:2026-12-20": {
+    "at": "2026-12-14T16:53:48+00:00",
+    "name": "2026-27 OAC Divisional & Girls District",
+    "reason": "same-date duplicate of flowrestling:2026-27-oac-divisional-girls-district:2026-12-20"
+  },
+  "trackwrestling:2026-7-9th-jv-sparkman-rudolph-rumble:2026-12-19": {
+    "at": "2026-12-14T16:52:10+00:00",
+    "name": "2026 7-9th & JV Sparkman Rudolph Rumble",
+    "reason": "same-date duplicate of flowrestling:2026-7-9th-jv-sparkman-rudolph-rumble:2026-12-19"
+  },
+  "trackwrestling:2026-aau-officials-zebra-classic:2026-12-20": {
+    "at": "2026-12-14T16:53:44+00:00",
+    "name": "2026 AAU Officials Zebra Classic",
+    "reason": "same-date duplicate of flowrestling:2026-aau-officials-zebra-classic:2026-12-20"
+  },
+  "trackwrestling:2026-adam-janet-tournament:2026-12-30": {
+    "at": "2026-12-14T16:55:18+00:00",
+    "name": "2026 Adam Janet Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-adam-janet-tournament:2026-12-30"
+  },
+  "trackwrestling:2026-al-garrison-duals:2026-12-19": {
+    "at": "2026-12-14T16:52:11+00:00",
+    "name": "2026 Al Garrison Duals",
+    "reason": "same-date duplicate of flowrestling:2026-al-garrison-duals:2026-12-19"
+  },
+  "trackwrestling:2026-atomic-winter-girls:2026-12-19": {
+    "at": "2026-12-14T16:52:11+00:00",
+    "name": "2026 Atomic Winter - Girls",
+    "reason": "same-date duplicate of flowrestling:2026-atomic-winter-girls:2026-12-19"
+  },
+  "trackwrestling:2026-atomic-winter-jv:2026-12-19": {
+    "at": "2026-12-14T16:52:12+00:00",
+    "name": "2026 Atomic Winter - JV",
+    "reason": "same-date duplicate of flowrestling:2026-atomic-winter-girls:2026-12-19"
+  },
+  "trackwrestling:2026-battle-for-the-paddle:2026-12-19": {
+    "at": "2026-12-14T16:52:13+00:00",
+    "name": "2026 Battle For The Paddle",
+    "reason": "same-date duplicate of flowrestling:2026-battle-for-the-paddle:2026-12-19"
+  },
+  "trackwrestling:2026-battle-in-big-horns-jv-best-of-best:2026-12-19": {
+    "at": "2026-12-14T16:52:04+00:00",
+    "name": "2026 Battle in Big Horns JV/Best of Best",
+    "reason": "same-date duplicate of flowrestling:2026-battle-in-big-horns-jv-best-of-best:2026-12-19"
+  },
+  "trackwrestling:2026-battle-in-the-big-horns-girls:2026-12-18": {
+    "at": "2026-12-14T16:51:12+00:00",
+    "name": "2026 Battle in the Big Horns Girls",
+    "reason": "same-date duplicate of flowrestling:2026-battle-in-the-big-horns:2026-12-18"
+  },
+  "trackwrestling:2026-battle-in-the-big-horns:2026-12-18": {
+    "at": "2026-12-14T16:51:11+00:00",
+    "name": "2026 Battle in the Big Horns",
+    "reason": "same-date duplicate of flowrestling:2026-battle-in-the-big-horns:2026-12-18"
+  },
+  "trackwrestling:2026-beauty-the-beast-girls:2026-12-18": {
+    "at": "2026-12-14T16:51:40+00:00",
+    "name": "2026 Beauty & The Beast Girls",
+    "reason": "same-date duplicate of flowrestling:2026-beauty-the-beast-girls:2026-12-18"
+  },
+  "trackwrestling:2026-beauty-the-beast-jv-boys:2026-12-18": {
+    "at": "2026-12-14T16:51:40+00:00",
+    "name": "2026 Beauty & The Beast JV Boys",
+    "reason": "same-date duplicate of flowrestling:2026-beauty-the-beast-jv-boys:2026-12-18"
+  },
+  "trackwrestling:2026-betty-martinez-memorial:2026-12-27": {
+    "at": "2026-12-14T16:54:38+00:00",
+    "name": "2026 Betty Martinez Memorial",
+    "reason": "same-date duplicate of flowrestling:2026-betty-martinez-memorial:2026-12-27"
+  },
+  "trackwrestling:2026-bott-coronation-day-welcome-to-2027:2026-12-27": {
+    "at": "2026-12-14T16:54:39+00:00",
+    "name": "2026 BOTT: Coronation Day `Welcome to 2027`",
+    "reason": "same-date duplicate of pywrestling:coronation-day-tournament:2026-12-27"
+  },
+  "trackwrestling:2026-boys-patriot-smack-down-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:13+00:00",
+    "name": "2026 BOYS PATRIOT SMACK DOWN TOURNAMENT",
+    "reason": "same-date duplicate of flowrestling:2026-boys-patriot-smackdown-tournament:2026-12-19"
   },
   "trackwrestling:2026-buc-brawl-girls-division:2026-11-21": {
     "at": "2026-09-22T11:11:29+00:00",
@@ -2934,15 +3089,165 @@
     "name": "2026 C.H. Necessary Women`s Invitational",
     "reason": "invitational"
   },
+  "trackwrestling:2026-calhoun-county-youth-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:41+00:00",
+    "name": "2026 Calhoun County Youth tournament",
+    "reason": "same-date duplicate of flowrestling:2026-calhoun-county-youth-tournament:2026-12-18"
+  },
+  "trackwrestling:2026-cardinal-girls-mega-duals:2026-12-30": {
+    "at": "2026-12-14T16:55:19+00:00",
+    "name": "2026 Cardinal Girls Mega Duals",
+    "reason": "same-date duplicate of flowrestling:2026-cardinal-girls-mega-duals:2026-12-30"
+  },
+  "trackwrestling:2026-cns-girls-wrestling-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:42+00:00",
+    "name": "2026 CNS Girls Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-cns-girls-wrestling-tournament:2026-12-18"
+  },
   "trackwrestling:2026-cougar-open:2026-12-13": {
     "at": "2026-09-22T11:20:12+00:00",
     "name": "2026 Cougar Open",
     "reason": "college event"
   },
+  "trackwrestling:2026-crain-kia-mustang-christmas-classic-boys:2026-12-21": {
+    "at": "2026-12-14T16:54:17+00:00",
+    "name": "2026 Crain Kia Mustang Christmas Classic - BOYS",
+    "reason": "same-date duplicate of flowrestling:2026-mustang-christmas-classic-boys:2026-12-21"
+  },
+  "trackwrestling:2026-crain-kia-mustang-christmas-classic-girls:2026-12-21": {
+    "at": "2026-12-14T16:54:18+00:00",
+    "name": "2026 Crain Kia Mustang Christmas Classic - GIRLS",
+    "reason": "same-date duplicate of flowrestling:2026-mustang-christmas-classic-boys:2026-12-21"
+  },
+  "trackwrestling:2026-dan-gable-museum-battle-of-waterloo-boys:2026-12-18": {
+    "at": "2026-12-14T16:51:13+00:00",
+    "name": "2026 Dan Gable Museum Battle of Waterloo - Boys",
+    "reason": "same-date duplicate of flowrestling:2026-dan-gable-museum-battle-of-waterloo-boys:2026-12-18"
+  },
+  "trackwrestling:2026-dan-gable-museum-battle-of-waterloo-girls:2026-12-17": {
+    "at": "2026-12-14T16:51:03+00:00",
+    "name": "2026 Dan Gable Museum Battle of Waterloo - Girls",
+    "reason": "same-date duplicate of flowrestling:battle-of-waterloo-girls:2026-12-17"
+  },
+  "trackwrestling:2026-defiance-tri-state-border-war:2026-12-29": {
+    "at": "2026-12-14T16:55:03+00:00",
+    "name": "2026 Defiance Tri-State Border War",
+    "reason": "same-date duplicate of flowrestling:2026-defiance-tri-state-border-war:2026-12-29"
+  },
+  "trackwrestling:2026-denny-d-andrea-mustang-classic:2026-12-27": {
+    "at": "2026-12-14T16:54:39+00:00",
+    "name": "2026 Denny D` Andrea Mustang Classic",
+    "reason": "same-date duplicate of flowrestling:2026-denny-d-andrea-mustang-classic:2026-12-27"
+  },
+  "trackwrestling:2026-desert-storm-classic:2026-12-18": {
+    "at": "2026-12-14T16:51:13+00:00",
+    "name": "2026 Desert Storm Classic",
+    "reason": "same-date duplicate of flowrestling:2026-desert-storm-classic:2026-12-18"
+  },
+  "trackwrestling:2026-doc-hess-duals:2026-12-18": {
+    "at": "2026-12-14T16:51:43+00:00",
+    "name": "2026 Doc Hess Duals",
+    "reason": "same-date duplicate of flowrestling:2026-doc-hess-duals:2026-12-18"
+  },
+  "trackwrestling:2026-drew-esquivel-memorial-duals-full:2026-12-19": {
+    "at": "2026-12-14T16:52:14+00:00",
+    "name": "2026 Drew Esquivel Memorial Duals (FULL)",
+    "reason": "same-date duplicate of flowrestling:2026-drew-esquivel-memorial-duals-full:2026-12-19"
+  },
+  "trackwrestling:2026-eagle-s-nest-varsity-boys:2026-12-19": {
+    "at": "2026-12-14T16:52:15+00:00",
+    "name": "2026 Eagle`s Nest - Varsity Boys",
+    "reason": "same-date duplicate of flowrestling:2026-eagle-s-nest-varsity-boys:2026-12-19"
+  },
+  "trackwrestling:2026-eagles-nest-jv-boys:2026-12-18": {
+    "at": "2026-12-14T16:51:43+00:00",
+    "name": "2026 Eagles Nest - JV Boys",
+    "reason": "same-date duplicate of flowrestling:2026-eagles-nest-jv-boys:2026-12-18"
+  },
+  "trackwrestling:2026-eagles-nest-jv-girls:2026-12-18": {
+    "at": "2026-12-14T16:51:44+00:00",
+    "name": "2026 Eagles Nest - JV Girls",
+    "reason": "same-date duplicate of flowrestling:2026-eagles-nest-jv-girls:2026-12-18"
+  },
+  "trackwrestling:2026-eagles-nest-varsity-girls:2026-12-19": {
+    "at": "2026-12-14T16:52:15+00:00",
+    "name": "2026 Eagles Nest - Varsity Girls",
+    "reason": "same-date duplicate of flowrestling:2026-eagles-nest-varsity-girls:2026-12-19"
+  },
   "trackwrestling:2026-east-brunswick-bear-invitational:2026-12-28": {
     "at": "2026-10-05T16:03:52+00:00",
     "name": "2026 East Brunswick Bear Invitational",
     "reason": "invitational"
+  },
+  "trackwrestling:2026-east-buchanan-girls-duals:2026-12-19": {
+    "at": "2026-12-14T16:52:16+00:00",
+    "name": "2026 East Buchanan Girls Duals",
+    "reason": "same-date duplicate of flowrestling:2026-east-buchanan-girls-duals:2026-12-19"
+  },
+  "trackwrestling:2026-east-valley-winter-clash-boys:2026-12-21": {
+    "at": "2026-12-14T16:54:18+00:00",
+    "name": "2026 East Valley Winter Clash - Boys",
+    "reason": "same-date duplicate of flowrestling:2026-east-valley-winter-clash-boys:2026-12-21"
+  },
+  "trackwrestling:2026-east-valley-winter-clash-girls:2026-12-21": {
+    "at": "2026-12-14T16:54:19+00:00",
+    "name": "2026 East Valley Winter Clash - Girls",
+    "reason": "same-date duplicate of flowrestling:2026-east-valley-winter-clash-boys:2026-12-21"
+  },
+  "trackwrestling:2026-eastside-legends-classic:2026-12-19": {
+    "at": "2026-12-14T16:52:17+00:00",
+    "name": "2026 Eastside Legends Classic",
+    "reason": "same-date duplicate of flowrestling:2026-eastside-legends-classic:2026-12-19"
+  },
+  "trackwrestling:2026-eastwood-scramble-boys:2026-12-18": {
+    "at": "2026-12-14T16:51:14+00:00",
+    "name": "2026 Eastwood Scramble BOYS",
+    "reason": "same-date duplicate of flowrestling:2025-eastwood-scramble-girls:2026-12-18"
+  },
+  "trackwrestling:2026-eb-memorial-at-mallard-creek:2026-12-18": {
+    "at": "2026-12-14T16:51:15+00:00",
+    "name": "2026 EB Memorial at Mallard Creek",
+    "reason": "same-date duplicate of flowrestling:2026-eb-memorial-at-mallard-creek:2026-12-18"
+  },
+  "trackwrestling:2026-eb-memorial-women-at-mallard-creek:2026-12-18": {
+    "at": "2026-12-14T16:51:45+00:00",
+    "name": "2026 EB Memorial WOMEN at Mallard Creek",
+    "reason": "same-date duplicate of flowrestling:2026-eb-memorial-women-at-mallard-creek:2026-12-18"
+  },
+  "trackwrestling:2026-edwardsville-open:2026-12-19": {
+    "at": "2026-12-14T16:52:17+00:00",
+    "name": "2026 Edwardsville Open",
+    "reason": "same-date duplicate of flowrestling:2026-edwardsville-open:2026-12-19"
+  },
+  "trackwrestling:2026-fab-50-duals:2026-12-19": {
+    "at": "2026-12-14T16:52:18+00:00",
+    "name": "2026 Fab 50 Duals",
+    "reason": "same-date duplicate of flowrestling:2026-fab-50-duals:2026-12-19"
+  },
+  "trackwrestling:2026-frank-giampaolo-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:19+00:00",
+    "name": "2026 FRANK GIAMPAOLO TOURNAMENT",
+    "reason": "same-date duplicate of flowrestling:2026-frank-giampaolo-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-freeman-winter-classic:2026-12-30": {
+    "at": "2026-12-14T16:55:19+00:00",
+    "name": "2026 Freeman Winter Classic",
+    "reason": "same-date duplicate of flowrestling:2026-freeman-winter-classic:2026-12-30"
+  },
+  "trackwrestling:2026-garden-state-duals:2026-12-23": {
+    "at": "2026-12-14T16:54:33+00:00",
+    "name": "2026 Garden State Duals",
+    "reason": "same-date duplicate of flowrestling:2026-garden-state-duals:2026-12-23"
+  },
+  "trackwrestling:2026-gator-beast:2026-12-19": {
+    "at": "2026-12-14T16:52:19+00:00",
+    "name": "2026 Gator Beast",
+    "reason": "same-date duplicate of flowrestling:2026-gator-beast:2026-12-19"
+  },
+  "trackwrestling:2026-girls-calhoun-county-youth:2026-12-18": {
+    "at": "2026-12-14T16:51:45+00:00",
+    "name": "2026 Girls Calhoun County Youth",
+    "reason": "same-date duplicate of flowrestling:2026-calhoun-county-youth-tournament:2026-12-18"
   },
   "trackwrestling:2026-girls-dan-gable-donnybrook:2026-12-03": {
     "at": "2026-11-30T11:23:07+00:00",
@@ -2954,10 +3259,25 @@
     "name": "2026 Girls Garden State Duals",
     "reason": "same-date duplicate of flowrestling:2026-girls-garden-state-duals:2026-12-23"
   },
+  "trackwrestling:2026-girls-patriot-smack-down-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:20+00:00",
+    "name": "2026 GIRLS PATRIOT SMACK DOWN TOURNAMENT",
+    "reason": "same-date duplicate of flowrestling:2026-boys-patriot-smackdown-tournament:2026-12-19"
+  },
   "trackwrestling:2026-girls-seminole-county-scuffle:2026-12-02": {
     "at": "2026-10-26T15:36:04+00:00",
     "name": "2026 Girls Seminole County Scuffle",
     "reason": "same-date duplicate of flowrestling:2026-seminole-county-scuffle:2026-12-02"
+  },
+  "trackwrestling:2026-girls-territory-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:46+00:00",
+    "name": "2026 Girls Territory Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-girls-territory-tournament:2026-12-18"
+  },
+  "trackwrestling:2026-graham-morin-memorial-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:21+00:00",
+    "name": "2026 Graham Morin Memorial Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-graham-morin-memorial-tournament:2026-12-19"
   },
   "trackwrestling:2026-griffin-open-mens:2026-11-21": {
     "at": "2026-09-22T11:11:30+00:00",
@@ -2979,6 +3299,11 @@
     "name": "2026 Gulf Shores Scuffle",
     "reason": "duplicate of flowrestling:2026-gulf-shores-scuffle:2026-12-29"
   },
+  "trackwrestling:2026-hths-htms-jack-burton-memorial:2026-12-22": {
+    "at": "2026-12-14T16:54:24+00:00",
+    "name": "2026 HTHS/HTMS Jack Burton Memorial",
+    "reason": "same-date duplicate of flowrestling:2026-hths-htms-jack-burton-memorial:2026-12-22"
+  },
   "trackwrestling:2026-iiaag-boys-all-island-tournament:2026-12-20": {
     "at": "2026-09-22T11:20:54+00:00",
     "name": "2026 IIAAG Boys All Island Tournament",
@@ -2988,6 +3313,21 @@
     "at": "2026-09-22T11:20:55+00:00",
     "name": "2026 IIAAG Girls All Island Tournament",
     "reason": "duplicate of flowrestling:2026-iiaag-girls-all-island-tournament:2026-12-20"
+  },
+  "trackwrestling:2026-j-v-desert-storm-classic:2026-12-18": {
+    "at": "2026-12-14T16:51:15+00:00",
+    "name": "2026 J.V. Desert Storm Classic",
+    "reason": "same-date duplicate of flowrestling:2026-desert-storm-classic:2026-12-18"
+  },
+  "trackwrestling:2026-john-and-betty-vogeding:2026-12-19": {
+    "at": "2026-12-14T16:52:22+00:00",
+    "name": "2026 John and Betty Vogeding",
+    "reason": "same-date duplicate of flowrestling:2026-john-and-betty-vogeding:2026-12-19"
+  },
+  "trackwrestling:2026-jv-birdville-bash:2026-12-19": {
+    "at": "2026-12-14T16:52:22+00:00",
+    "name": "2026 JV Birdville Bash",
+    "reason": "same-date duplicate of flowrestling:2026-jv-birdville-bash:2026-12-19"
   },
   "trackwrestling:2026-jv-f-i-g-h-t:2026-12-04": {
     "at": "2026-10-26T15:36:05+00:00",
@@ -2999,6 +3339,31 @@
     "name": "2026 KC Stampede (Girls)",
     "reason": "same-date duplicate of flowrestling:kc-stampede:2026-12-17"
   },
+  "trackwrestling:2026-king-of-the-castle:2026-12-19": {
+    "at": "2026-12-14T16:52:23+00:00",
+    "name": "2026 King of the Castle",
+    "reason": "same-date duplicate of flowrestling:2026-king-of-the-castle:2026-12-19"
+  },
+  "trackwrestling:2026-knockout-christmas-classic:2026-12-18": {
+    "at": "2026-12-14T16:51:16+00:00",
+    "name": "2026 Knockout Christmas Classic..",
+    "reason": "same-date duplicate of flowrestling:2026-knockout-christmas-classic:2026-12-18"
+  },
+  "trackwrestling:2026-knockout-girls-christmas-classic:2026-12-18": {
+    "at": "2026-12-14T16:51:17+00:00",
+    "name": "2026 Knockout Girls Christmas Classic",
+    "reason": "same-date duplicate of flowrestling:2026-knockout-christmas-classic:2026-12-18"
+  },
+  "trackwrestling:2026-knockout-youth-christmas-classic:2026-12-18": {
+    "at": "2026-12-14T16:51:47+00:00",
+    "name": "2026 Knockout Youth Christmas Classic",
+    "reason": "same-date duplicate of flowrestling:2026-knockout-christmas-classic:2026-12-18"
+  },
+  "trackwrestling:2026-knoxville-boys-jv-tournament:2026-12-14": {
+    "at": "2026-12-14T16:50:56+00:00",
+    "name": "2026 Knoxville Boys JV Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-knoxville-boys-jv-tournament:2026-12-14"
+  },
   "trackwrestling:2026-l-i-t-jv-by-utah-army-national-guard:2026-12-04": {
     "at": "2026-11-30T11:23:08+00:00",
     "name": "2026 L.I.T. JV by Utah Army National Guard",
@@ -3009,10 +3374,160 @@
     "name": "2026 L.I.T. Varsity by Utah Army National Guard",
     "reason": "same-date duplicate of flowrestling:2026-l-i-t-varsity-by-utah-army-national-guard:2026-12-04"
   },
+  "trackwrestling:2026-ladies-powerhouse-classic-at-weir:2026-12-22": {
+    "at": "2026-12-14T16:54:25+00:00",
+    "name": "2026 Ladies Powerhouse Classic at Weir",
+    "reason": "same-date duplicate of flowrestling:2026-ladies-powerhouse-classic-at-weir:2026-12-22"
+  },
+  "trackwrestling:2026-larry-owings-girls-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:48+00:00",
+    "name": "2026 Larry Owings Girls Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-larry-owings-girls-tournament:2026-12-18"
+  },
+  "trackwrestling:2026-liberty-classic:2026-12-18": {
+    "at": "2026-12-14T16:51:18+00:00",
+    "name": "2026 Liberty Classic",
+    "reason": "same-date duplicate of flowrestling:2026-liberty-classic:2026-12-18"
+  },
+  "trackwrestling:2026-little-hawkeye-conf-middle-school:2026-12-17": {
+    "at": "2026-12-14T16:51:04+00:00",
+    "name": "2026 Little Hawkeye Conf. Middle School",
+    "reason": "same-date duplicate of flowrestling:2026-little-hawkeye-conf-middle-school:2026-12-17"
+  },
+  "trackwrestling:2026-lovelock-mustangs-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:24+00:00",
+    "name": "2026 Lovelock Mustangs Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-lovelock-mustangs-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-lrhs-jv-scramble:2026-12-21": {
+    "at": "2026-12-14T16:54:20+00:00",
+    "name": "2026 LRHS JV Scramble",
+    "reason": "same-date duplicate of flowrestling:2026-lrhs-jv-scramble:2026-12-21"
+  },
+  "trackwrestling:2026-lwl-varsity-championships:2026-12-19": {
+    "at": "2026-12-14T16:52:24+00:00",
+    "name": "2026 LWL Varsity Championships",
+    "reason": "same-date duplicate of flowrestling:2026-lwl-varsity-championships:2026-12-19"
+  },
+  "trackwrestling:2026-mead-holiday-classic-jv-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:25+00:00",
+    "name": "2026 Mead Holiday Classic JV tournament",
+    "reason": "same-date duplicate of flowrestling:2026-mead-holiday-classic-jv-tournament:2026-12-19"
+  },
   "trackwrestling:2026-michigan-state-open:2026-11-07": {
     "at": "2026-09-22T11:11:28+00:00",
     "name": "2026 Michigan State Open",
     "reason": "college open"
+  },
+  "trackwrestling:2026-midlands-championships:2026-12-29": {
+    "at": "2026-12-14T16:55:03+00:00",
+    "name": "2026 Midlands Championships",
+    "reason": "same-date duplicate of flowrestling:2026-midlands-championships:2026-12-29"
+  },
+  "trackwrestling:2026-minnesota-christmas-tourney:2026-12-18": {
+    "at": "2026-12-14T16:51:19+00:00",
+    "name": "2026 Minnesota Christmas Tourney",
+    "reason": "same-date duplicate of flowrestling:mn-christmas-tournament:2026-12-18"
+  },
+  "trackwrestling:2026-myhouse-trojan-wars-hs:2026-12-28": {
+    "at": "2026-12-14T16:54:48+00:00",
+    "name": "2026 MyHOUSE Trojan Wars HS",
+    "reason": "same-date duplicate of flowrestling:2026-myhouse-trojan-wars-hs:2026-12-28"
+  },
+  "trackwrestling:2026-myhouse-trojan-wars-jv:2026-12-29": {
+    "at": "2026-12-14T16:55:09+00:00",
+    "name": "2026 MyHOUSE Trojan Wars JV",
+    "reason": "same-date duplicate of flowrestling:2026-myhouse-trojan-wars-jv:2026-12-29"
+  },
+  "trackwrestling:2026-myhouse-trojan-wars-ms:2026-12-28": {
+    "at": "2026-12-14T16:54:49+00:00",
+    "name": "2026 MyHOUSE Trojan Wars MS",
+    "reason": "same-date duplicate of flowrestling:2026-myhouse-trojan-wars-hs:2026-12-28"
+  },
+  "trackwrestling:2026-naperville-reindeer-rumble:2026-12-27": {
+    "at": "2026-12-14T16:54:40+00:00",
+    "name": "2026 Naperville Reindeer Rumble",
+    "reason": "same-date duplicate of flowrestling:2026-naperville-reindeer-rumble:2026-12-27"
+  },
+  "trackwrestling:2026-nbc-dual-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:27+00:00",
+    "name": "2026 NBC Dual Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-nbc-dual-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-ncct-women-s:2026-12-18": {
+    "at": "2026-12-14T16:51:20+00:00",
+    "name": "2026 NCCT - Women`s",
+    "reason": "same-date duplicate of flowrestling:2026-ncct:2026-12-18"
+  },
+  "trackwrestling:2026-ncct:2026-12-18": {
+    "at": "2026-12-14T16:51:19+00:00",
+    "name": "2026 NCCT",
+    "reason": "same-date duplicate of flowrestling:2026-ncct:2026-12-18"
+  },
+  "trackwrestling:2026-nd-middle-school-state-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:28+00:00",
+    "name": "2026 ND Middle School State Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-nd-middle-school-state-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-northern-peaks-wrestling-tournament:2026-12-30": {
+    "at": "2026-12-14T16:55:20+00:00",
+    "name": "2026 Northern Peaks Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-northern-peaks-wrestling-tournament:2026-12-30"
+  },
+  "trackwrestling:2026-otis-weatherly-duals-girls:2026-12-19": {
+    "at": "2026-12-14T16:52:29+00:00",
+    "name": "2026 Otis Weatherly Duals-Girls",
+    "reason": "same-date duplicate of flowrestling:2026-otis-weatherly-duals-girls:2026-12-19"
+  },
+  "trackwrestling:2026-otis-weatherly-duals:2026-12-19": {
+    "at": "2026-12-14T16:52:28+00:00",
+    "name": "2026 Otis Weatherly Duals",
+    "reason": "same-date duplicate of flowrestling:2026-otis-weatherly-duals-girls:2026-12-19"
+  },
+  "trackwrestling:2026-overbrook-girls-winter-open:2026-12-28": {
+    "at": "2026-12-14T16:54:56+00:00",
+    "name": "2026 Overbrook Girls Winter Open",
+    "reason": "same-date duplicate of flowrestling:2026-overbrook-girls-winter-open:2026-12-28"
+  },
+  "trackwrestling:2026-overbrook-holiday-tournament:2026-12-29": {
+    "at": "2026-12-14T16:55:10+00:00",
+    "name": "2026 Overbrook Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-overbrook-holiday-tournament:2026-12-29"
+  },
+  "trackwrestling:2026-pella-youth-wrestling-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:49+00:00",
+    "name": "2026 Pella Youth Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-pella-youth-wrestling-tournament:2026-12-18"
+  },
+  "trackwrestling:2026-penn-hills-holiday-tournament:2026-12-28": {
+    "at": "2026-12-14T16:54:57+00:00",
+    "name": "2026 Penn Hills Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-penn-hills-holiday-tournament:2026-12-28"
+  },
+  "trackwrestling:2026-powerhouse-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:30+00:00",
+    "name": "2026 PowerHouse Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-powerhouse-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-powerhouse-wrestling-girls:2026-12-19": {
+    "at": "2026-12-14T16:52:30+00:00",
+    "name": "2026 Powerhouse Wrestling ( Girls )",
+    "reason": "same-date duplicate of flowrestling:2026-powerhouse-wrestling-girls:2026-12-19"
+  },
+  "trackwrestling:2026-queen-bee-jamboree:2026-12-20": {
+    "at": "2026-12-14T16:53:45+00:00",
+    "name": "2026 Queen Bee Jamboree",
+    "reason": "same-date duplicate of flowrestling:2026-queen-bee-jamboree:2026-12-20"
+  },
+  "trackwrestling:2026-queensbury-holiday-tournament:2026-12-29": {
+    "at": "2026-12-14T16:55:11+00:00",
+    "name": "2026 Queensbury Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-queensbury-holiday-tournament:2026-12-29"
+  },
+  "trackwrestling:2026-queensbury-jv-holiday-tournament:2026-12-28": {
+    "at": "2026-12-14T16:54:57+00:00",
+    "name": "2026 Queensbury JV Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-queensbury-jv-holiday-tournament:2026-12-28"
   },
   "trackwrestling:2026-rahway-holiday-tournament:2026-12-28": {
     "at": "2026-10-05T16:04:05+00:00",
@@ -3024,6 +3539,36 @@
     "name": "2026 Ridge JV Tournament",
     "reason": "same-date duplicate of flowrestling:2026-ridge-jv-tournament:2026-12-20"
   },
+  "trackwrestling:2026-rogers-holiday-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:31+00:00",
+    "name": "2026 Rogers Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-rogers-holiday-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-rustburg-holiday-havoc:2026-12-19": {
+    "at": "2026-12-14T16:52:32+00:00",
+    "name": "2026 Rustburg Holiday Havoc",
+    "reason": "same-date duplicate of flowrestling:2026-rustburg-holiday-havoc:2026-12-19"
+  },
+  "trackwrestling:2026-sand-devil-classic:2026-12-18": {
+    "at": "2026-12-14T16:51:21+00:00",
+    "name": "2026 Sand Devil Classic",
+    "reason": "same-date duplicate of flowrestling:2026-sand-devil-classic:2026-12-18"
+  },
+  "trackwrestling:2026-santa-showdown:2026-12-27": {
+    "at": "2026-12-14T16:54:41+00:00",
+    "name": "2026 SANTA SHOWDOWN",
+    "reason": "same-date duplicate of flowrestling:2026-santa-showdown:2026-12-27"
+  },
+  "trackwrestling:2026-sep-youth-holiday-classic:2026-12-20": {
+    "at": "2026-12-14T16:53:45+00:00",
+    "name": "2026 SEP Youth Holiday Classic",
+    "reason": "same-date duplicate of flowrestling:2026-sep-youth-holiday-classic:2026-12-20"
+  },
+  "trackwrestling:2026-she-devil-classic:2026-12-18": {
+    "at": "2026-12-14T16:51:22+00:00",
+    "name": "2026 She Devil Classic",
+    "reason": "same-date duplicate of flowrestling:2026-sand-devil-classic:2026-12-18"
+  },
   "trackwrestling:2026-sierra-nevada-classic-hs-boys:2026-12-29": {
     "at": "2026-10-12T16:46:31+00:00",
     "name": "2026 Sierra Nevada Classic - HS BOYS",
@@ -3034,20 +3579,140 @@
     "name": "2026 Sierra Nevada Classic - HS GIRLS",
     "reason": "same-date duplicate of flowrestling:sierra-nevada:2026-12-29"
   },
+  "trackwrestling:2026-skyhawks-girls-dual-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:32+00:00",
+    "name": "2026 SkyHawks Girls Dual Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-skyhawks-girls-dual-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-southmoreland-holiday-classic:2026-12-28": {
+    "at": "2026-12-14T16:54:49+00:00",
+    "name": "2026 Southmoreland Holiday Classic",
+    "reason": "same-date duplicate of flowrestling:2026-southmoreland-holiday-classic:2026-12-28"
+  },
+  "trackwrestling:2026-sparkman-girls-rudolph-rumble:2026-12-19": {
+    "at": "2026-12-14T16:52:33+00:00",
+    "name": "2026 Sparkman Girls Rudolph Rumble",
+    "reason": "same-date duplicate of flowrestling:2026-sparkman-girls-rudolph-rumble:2026-12-19"
+  },
   "trackwrestling:2026-spartan-invitational:2026-11-07": {
     "at": "2026-10-05T16:03:52+00:00",
     "name": "2026 Spartan Invitational",
     "reason": "invitational"
+  },
+  "trackwrestling:2026-starmont-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:34+00:00",
+    "name": "2026 Starmont Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-starmont-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-tchs-girls-duals-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:34+00:00",
+    "name": "2026 TCHS Girls Duals Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-tchs-girls-duals-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-tg-christmas-classic-girls:2026-12-19": {
+    "at": "2026-12-14T16:52:35+00:00",
+    "name": "2026 TG Christmas Classic (Girls)",
+    "reason": "same-date duplicate of flowrestling:2026-tg-christmas-classic-girls:2026-12-19"
+  },
+  "trackwrestling:2026-the-knuutila-classic-boys:2026-12-18": {
+    "at": "2026-12-14T16:51:22+00:00",
+    "name": "2026 The Knuutila Classic (Boys)",
+    "reason": "same-date duplicate of flowrestling:2026-the-knuutila-classic-boys:2026-12-18"
+  },
+  "trackwrestling:2026-the-knuutila-classic-girls:2026-12-19": {
+    "at": "2026-12-14T16:52:36+00:00",
+    "name": "2026 The Knuutila Classic (Girls)",
+    "reason": "same-date duplicate of flowrestling:2026-the-knuutila-classic-girls:2026-12-19"
+  },
+  "trackwrestling:2026-tiger-clash:2026-12-19": {
+    "at": "2026-12-14T16:52:36+00:00",
+    "name": "2026 Tiger Clash",
+    "reason": "same-date duplicate of flowrestling:2026-tiger-clash:2026-12-19"
+  },
+  "trackwrestling:2026-tonka-tough-open-novice-girls:2026-12-20": {
+    "at": "2026-12-14T16:53:46+00:00",
+    "name": "2026 TONKA TOUGH OPEN/NOVICE/GIRLS",
+    "reason": "same-date duplicate of flowrestling:2026-tonka-tough-open-novice-girls:2026-12-20"
+  },
+  "trackwrestling:2026-tribe-takedown-classic:2026-12-19": {
+    "at": "2026-12-14T16:52:37+00:00",
+    "name": "2026 Tribe Takedown Classic",
+    "reason": "same-date duplicate of flowrestling:2026-tribe-takedown-classic:2026-12-19"
+  },
+  "trackwrestling:2026-trjc-championships:2026-12-17": {
+    "at": "2026-12-14T16:51:05+00:00",
+    "name": "2026 TRJC Championships",
+    "reason": "same-date duplicate of flowrestling:2026-trjc-championships:2026-12-17"
+  },
+  "trackwrestling:2026-trojan-wrestling-club-tournament:2026-12-20": {
+    "at": "2026-12-14T16:53:47+00:00",
+    "name": "2026 Trojan Wrestling Club Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-trojan-wrestling-club-tournament:2026-12-20"
+  },
+  "trackwrestling:2026-tsbw-battle-at-the-fort-girls:2026-12-28": {
+    "at": "2026-12-14T16:54:58+00:00",
+    "name": "2026 TSBW Battle at the Fort Girls",
+    "reason": "same-date duplicate of flowrestling:2026-tsbw-battle-at-the-fort-girls:2026-12-28"
+  },
+  "trackwrestling:2026-turner-holiday-classic:2026-12-28": {
+    "at": "2026-12-14T16:54:50+00:00",
+    "name": "2026 Turner Holiday Classic",
+    "reason": "same-date duplicate of flowrestling:2026-turner-holiday-classic:2026-12-28"
+  },
+  "trackwrestling:2026-united-southern-bank-tiger-classic:2026-12-23": {
+    "at": "2026-12-14T16:54:33+00:00",
+    "name": "2026 United Southern Bank Tiger Classic",
+    "reason": "same-date duplicate of flowrestling:2026-united-southern-bank-tiger-classic:2026-12-23"
   },
   "trackwrestling:2026-varsity-f-i-g-h-t:2026-12-04": {
     "at": "2026-10-26T15:36:05+00:00",
     "name": "2026 Varsity F.I.G.H.T",
     "reason": "same-date duplicate of flowrestling:2026-jv-f-i-g-h-t:2026-12-04"
   },
+  "trackwrestling:2026-wetzel-classic-girls-varsity:2026-12-30": {
+    "at": "2026-12-14T16:55:21+00:00",
+    "name": "2026 Wetzel Classic Girls Varsity",
+    "reason": "same-date duplicate of flowrestling:2026-wetzel-holiday-classic-girls:2026-12-30"
+  },
+  "trackwrestling:2026-wic-boys-wrestling-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:38+00:00",
+    "name": "2026 WIC Boys Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-wic-boys-wrestling-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-wic-girls-wrestling-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:38+00:00",
+    "name": "2026 WIC Girls Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-wic-girls-wrestling-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-wildcat-wrestling-youth-tourn:2026-12-20": {
+    "at": "2026-12-14T16:53:47+00:00",
+    "name": "2026 Wildcat Wrestling Youth Tourn",
+    "reason": "same-date duplicate of flowrestling:2026-wildcat-wrestling-youth-tourn:2026-12-20"
+  },
+  "trackwrestling:2026-williamsville-south-jv-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:39+00:00",
+    "name": "2026 Williamsville South JV Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-williamsville-south-jv-tournament:2026-12-19"
+  },
+  "trackwrestling:2026-willie-walters-jaye-copp-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:40+00:00",
+    "name": "2026 Willie Walters/Jaye Copp Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-willie-walters-jaye-copp-tournament:2026-12-19"
+  },
   "trackwrestling:2026-worland-ms-invitational:2026-11-14": {
     "at": "2026-10-26T15:34:37+00:00",
     "name": "2026 Worland MS Invitational",
     "reason": "invitational"
+  },
+  "trackwrestling:2026-wwctoc-college:2026-12-20": {
+    "at": "2026-12-14T16:50:52+00:00",
+    "name": "2026 WWCTOC COLLEGE",
+    "reason": "college event"
+  },
+  "trackwrestling:2026-yeti-bash-morris-kids-wc:2026-12-19": {
+    "at": "2026-12-14T16:52:40+00:00",
+    "name": "2026 Yeti Bash/Morris Kids WC",
+    "reason": "same-date duplicate of flowrestling:2026-yeti-bash-morris-kids-wc:2026-12-19"
   },
   "trackwrestling:2027-5a-region-4-region-duals:2027-01-08": {
     "at": "2026-09-22T11:20:48+00:00",
@@ -3074,6 +3739,16 @@
     "name": "2027 For Her Duals",
     "reason": "same-date duplicate of flowrestling:2027-for-her-duals:2027-01-23"
   },
+  "trackwrestling:2027-jo-hi-boys:2027-01-01": {
+    "at": "2026-12-14T16:55:30+00:00",
+    "name": "2027 JO-HI Boys",
+    "reason": "same-date duplicate of flowrestling:2027-jo-hi-boys:2027-01-01"
+  },
+  "trackwrestling:2027-madden-classic:2026-12-19": {
+    "at": "2026-12-14T16:52:41+00:00",
+    "name": "2027 Madden Classic",
+    "reason": "same-date duplicate of flowrestling:2027-madden-classic:2026-12-19"
+  },
   "trackwrestling:2027-puma-classic:2027-01-23": {
     "at": "2026-10-05T16:04:07+00:00",
     "name": "2027 Puma Classic",
@@ -3084,10 +3759,65 @@
     "name": "2027 Virginia Duals  Kids Nationals/Rookie/Girls",
     "reason": "same-date duplicate of flowrestling:2027-virginia-duals-nationals-rookie-girls:2027-01-10"
   },
+  "trackwrestling:20th-annual-jacob-mcmillan:2026-12-19": {
+    "at": "2026-12-14T16:52:42+00:00",
+    "name": "20th Annual Jacob McMillan",
+    "reason": "same-date duplicate of flowrestling:20th-annual-jacob-mcmillan:2026-12-19"
+  },
+  "trackwrestling:20th-annual-jacob-mcmillian-girls:2026-12-19": {
+    "at": "2026-12-14T16:52:42+00:00",
+    "name": "20th Annual Jacob McMillian (GIRLS)",
+    "reason": "same-date duplicate of flowrestling:20th-annual-jacob-mcmillan:2026-12-19"
+  },
   "trackwrestling:24th-annual-cfisd-girls-tournament:2027-01-08": {
     "at": "2026-09-22T11:20:55+00:00",
     "name": "24th  Annual CFISD Girls Tournament",
     "reason": "duplicate of flowrestling:24th-annual-cfisd-girls-tournament:2027-01-08"
+  },
+  "trackwrestling:25th-wetzel-holiday-jv-wrestling-classic:2026-12-28": {
+    "at": "2026-12-14T16:54:51+00:00",
+    "name": "25th Wetzel Holiday JV Wrestling Classic",
+    "reason": "same-date duplicate of flowrestling:25th-wetzel-holiday-jv-wrestling-classic:2026-12-28"
+  },
+  "trackwrestling:25th-wetzel-holiday-varsity-wrestling-classic:2026-12-28": {
+    "at": "2026-12-14T16:54:51+00:00",
+    "name": "25th Wetzel Holiday Varsity Wrestling Classic",
+    "reason": "same-date duplicate of flowrestling:25th-wetzel-holiday-jv-wrestling-classic:2026-12-28"
+  },
+  "trackwrestling:26-27-ngwl-adairsville-beginner:2026-12-20": {
+    "at": "2026-12-14T16:53:49+00:00",
+    "name": "26/27 NGWL Adairsville Beginner",
+    "reason": "same-date duplicate of flowrestling:26-27-ngwl-adairsville-beginner:2026-12-20"
+  },
+  "trackwrestling:26-27-ngwl-adairsville-open:2026-12-19": {
+    "at": "2026-12-14T16:52:43+00:00",
+    "name": "26/27 NGWL Adairsville Open",
+    "reason": "same-date duplicate of flowrestling:26-27-ngwl-adairsville-open:2026-12-19"
+  },
+  "trackwrestling:26-27-tnaau-bison-brawl-dev:2026-12-20": {
+    "at": "2026-12-14T16:53:49+00:00",
+    "name": "26/27 TNAAU Bison Brawl DEV",
+    "reason": "same-date duplicate of flowrestling:26-27-tnaau-bison-brawl-dev:2026-12-20"
+  },
+  "trackwrestling:26-27-tnaau-blackman-christmas-beg:2026-12-27": {
+    "at": "2026-12-14T16:54:41+00:00",
+    "name": "26/27 TNAAU Blackman Christmas BEG",
+    "reason": "same-date duplicate of flowrestling:26-27-tnaau-blackman-christmas-beg:2026-12-27"
+  },
+  "trackwrestling:26-27-tnaau-bradley-beginner:2026-12-20": {
+    "at": "2026-12-14T16:53:50+00:00",
+    "name": "26/27 TNAAU Bradley Beginner",
+    "reason": "same-date duplicate of flowrestling:26-27-tnaau-bradley-beginner:2026-12-20"
+  },
+  "trackwrestling:26-27-tnaau-clinton-beginner:2026-12-19": {
+    "at": "2026-12-14T16:52:44+00:00",
+    "name": "26/27 TNAAU Clinton Beginner",
+    "reason": "same-date duplicate of flowrestling:26-27-tnaau-clinton-beginner:2026-12-19"
+  },
+  "trackwrestling:26-27-tnaau-clinton-open:2026-12-19": {
+    "at": "2026-12-14T16:52:44+00:00",
+    "name": "26/27 TNAAU Clinton OPEN",
+    "reason": "same-date duplicate of flowrestling:26-27-tnaau-clinton-beginner:2026-12-19"
   },
   "trackwrestling:2nd-annual-florence-invitational-boys:2026-12-11": {
     "at": "2026-09-22T11:11:34+00:00",
@@ -3099,10 +3829,110 @@
     "name": "2nd Annual Florence Invitational Girls",
     "reason": "invitational, duplicate of Flo listing"
   },
+  "trackwrestling:2nd-annual-ms-powerhouse-classic-at-weir:2026-12-23": {
+    "at": "2026-12-14T16:54:34+00:00",
+    "name": "2nd Annual MS Powerhouse Classic at Weir",
+    "reason": "same-date duplicate of flowrestling:2nd-annual-ms-powerhouse-classic-at-weir:2026-12-23"
+  },
+  "trackwrestling:30th-annual-doc-hess-men-s-classic:2026-12-19": {
+    "at": "2026-12-14T16:52:45+00:00",
+    "name": "30th Annual Doc Hess Men`s Classic",
+    "reason": "same-date duplicate of flowrestling:30th-annual-doc-hess-subvarsity-classic:2026-12-19"
+  },
+  "trackwrestling:30th-annual-doc-hess-subvarsity-classic:2026-12-19": {
+    "at": "2026-12-14T16:52:46+00:00",
+    "name": "30th annual Doc Hess SubVarsity Classic",
+    "reason": "same-date duplicate of flowrestling:30th-annual-doc-hess-subvarsity-classic:2026-12-19"
+  },
+  "trackwrestling:30th-annual-doc-hess-women-s-classic:2026-12-19": {
+    "at": "2026-12-14T16:52:46+00:00",
+    "name": "30th Annual Doc Hess Women`s Classic",
+    "reason": "same-date duplicate of flowrestling:30th-annual-doc-hess-subvarsity-classic:2026-12-19"
+  },
+  "trackwrestling:36th-annual-cavalier-classic:2026-12-19": {
+    "at": "2026-12-14T16:52:47+00:00",
+    "name": "36th Annual Cavalier Classic",
+    "reason": "same-date duplicate of flowrestling:36th-annual-cavalier-classic:2026-12-19"
+  },
   "trackwrestling:3rd-an-sierra-pacific-girls-invite:2026-11-14": {
     "at": "2026-09-22T11:20:11+00:00",
     "name": "3rd An Sierra Pacific Girls Invite",
     "reason": "invitational"
+  },
+  "trackwrestling:3rd-annual-binger-memorial-girls:2026-12-30": {
+    "at": "2026-12-14T16:55:22+00:00",
+    "name": "3rd Annual Binger Memorial - Girls",
+    "reason": "same-date duplicate of flowrestling:3rd-annual-binger-memorial-girls:2026-12-30"
+  },
+  "trackwrestling:3rd-annual-binger-memorial:2026-12-30": {
+    "at": "2026-12-14T16:55:21+00:00",
+    "name": "3rd Annual Binger Memorial",
+    "reason": "same-date duplicate of flowrestling:3rd-annual-binger-memorial:2026-12-30"
+  },
+  "trackwrestling:3rd-annual-bulldog-duals:2026-12-19": {
+    "at": "2026-12-14T16:52:48+00:00",
+    "name": "3rd Annual Bulldog Duals",
+    "reason": "same-date duplicate of flowrestling:3rd-annual-bulldog-duals:2026-12-19"
+  },
+  "trackwrestling:3rd-annual-calhoun-christmas-classic:2026-12-22": {
+    "at": "2026-12-14T16:54:25+00:00",
+    "name": "3rd Annual Calhoun Christmas Classic",
+    "reason": "same-date duplicate of flowrestling:3rd-annual-calhoun-christmas-classic:2026-12-22"
+  },
+  "trackwrestling:3rd-annual-girls-contest-of-champions:2026-12-31": {
+    "at": "2026-12-14T16:55:29+00:00",
+    "name": "3rd Annual Girls Contest of Champions",
+    "reason": "same-date duplicate of flowrestling:3rd-annual-girls-contest-of-champions:2026-12-31"
+  },
+  "trackwrestling:3rd-annual-queen-of-the-north:2026-12-18": {
+    "at": "2026-12-14T16:51:50+00:00",
+    "name": "3rd Annual Queen of the North",
+    "reason": "same-date duplicate of flowrestling:3rd-annual-queen-of-the-north:2026-12-18"
+  },
+  "trackwrestling:3rd-annual-sheridan-girls-dual-tourn:2026-12-19": {
+    "at": "2026-12-14T16:52:48+00:00",
+    "name": "3rd Annual Sheridan Girls Dual Tourn",
+    "reason": "same-date duplicate of flowrestling:3rd-annual-sheridan-girls-dual-tourn:2026-12-19"
+  },
+  "trackwrestling:47th-annual-midwest-classic:2026-12-19": {
+    "at": "2026-12-14T16:52:04+00:00",
+    "name": "47th Annual Midwest Classic",
+    "reason": "same-date duplicate of flowrestling:47th-annual-midwest-classic:2026-12-19"
+  },
+  "trackwrestling:49th-annual-holiday-classic:2026-12-21": {
+    "at": "2026-12-14T16:54:21+00:00",
+    "name": "49th Annual Holiday Classic",
+    "reason": "same-date duplicate of flowrestling:49th-annual-holiday-classic:2026-12-21"
+  },
+  "trackwrestling:4th-annual-jv-king-of-the-castle-2026:2026-12-30": {
+    "at": "2026-12-14T16:55:23+00:00",
+    "name": "4th Annual JV King of the Castle 2026",
+    "reason": "same-date duplicate of flowrestling:4th-annual-jv-king-of-the-castle-2026:2026-12-30"
+  },
+  "trackwrestling:4th-annual-king-of-the-castle-2026:2026-12-29": {
+    "at": "2026-12-14T16:55:04+00:00",
+    "name": "4th Annual King of the Castle 2026",
+    "reason": "same-date duplicate of flowrestling:4th-annual-king-of-the-castle-2026:2026-12-29"
+  },
+  "trackwrestling:4th-annual-sm-jv-duals:2026-12-30": {
+    "at": "2026-12-14T16:55:23+00:00",
+    "name": "4th Annual SM JV Duals",
+    "reason": "same-date duplicate of flowrestling:4th-annual-sm-jv-duals:2026-12-30"
+  },
+  "trackwrestling:50th-westside-4th-annual-little-jays:2026-12-20": {
+    "at": "2026-12-14T16:53:51+00:00",
+    "name": "50th  Westside 4th Annual Little Jays",
+    "reason": "same-date duplicate of flowrestling:50th-westside-4th-annual-little-jays:2026-12-20"
+  },
+  "trackwrestling:5th-annual-birdville-bash-boys:2026-12-19": {
+    "at": "2026-12-14T16:52:49+00:00",
+    "name": "5th Annual Birdville Bash Boys",
+    "reason": "same-date duplicate of flowrestling:2026-jv-birdville-bash:2026-12-19"
+  },
+  "trackwrestling:5th-annual-birdville-bash-girls:2026-12-19": {
+    "at": "2026-12-14T16:52:50+00:00",
+    "name": "5th Annual Birdville Bash Girls",
+    "reason": "same-date duplicate of flowrestling:2026-jv-birdville-bash:2026-12-19"
   },
   "trackwrestling:5th-annual-coolidge-girls-invitational:2027-01-09": {
     "at": "2026-09-22T11:20:12+00:00",
@@ -3114,10 +3944,40 @@
     "name": "5th Annual Girls Beast of the East",
     "reason": "same-date duplicate of flowrestling:beast-of-the-east:2026-12-17"
   },
+  "trackwrestling:5th-annual-girls-border-brawl:2026-12-19": {
+    "at": "2026-12-14T16:52:51+00:00",
+    "name": "5th Annual Girls` Border Brawl",
+    "reason": "same-date duplicate of flowrestling:5th-annual-girls-border-brawl:2026-12-19"
+  },
   "trackwrestling:5th-annual-n-e-i-w-c:2026-11-22": {
     "at": "2026-10-12T16:46:30+00:00",
     "name": "5th Annual N.E.I.W.C",
     "reason": "same-date duplicate of flowrestling:5th-annual-n-e-i-w-c:2026-11-22"
+  },
+  "trackwrestling:60th-annual-gary-vittorio-classic:2026-12-29": {
+    "at": "2026-12-14T16:55:11+00:00",
+    "name": "60th Annual Gary Vittorio Classic",
+    "reason": "same-date duplicate of flowrestling:60th-annual-gary-vittorio-classic:2026-12-29"
+  },
+  "trackwrestling:68th-john-goles-wrestling-tournament:2026-12-29": {
+    "at": "2026-12-14T16:55:12+00:00",
+    "name": "68th John Goles Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:68th-john-goles-wrestling-tournament:2026-12-29"
+  },
+  "trackwrestling:6th-annual-cardinal-clash-ladies:2026-12-19": {
+    "at": "2026-12-14T16:52:51+00:00",
+    "name": "6th Annual Cardinal Clash Ladies",
+    "reason": "same-date duplicate of flowrestling:6th-annual-cardinal-clash-ladies:2026-12-19"
+  },
+  "trackwrestling:6th-annual-cardinal-clash-mens:2026-12-19": {
+    "at": "2026-12-14T16:52:52+00:00",
+    "name": "6th Annual Cardinal Clash Mens",
+    "reason": "same-date duplicate of flowrestling:6th-annual-cardinal-clash-ladies:2026-12-19"
+  },
+  "trackwrestling:6th-annual-jayson-spencer:2026-12-19": {
+    "at": "2026-12-14T16:52:53+00:00",
+    "name": "6th Annual Jayson Spencer",
+    "reason": "same-date duplicate of flowrestling:6th-annual-jayson-spencer:2026-12-19"
   },
   "trackwrestling:6th-annual-ladies-nye-scuffle:2026-12-30": {
     "at": "2026-10-05T16:04:05+00:00",
@@ -3129,6 +3989,21 @@
     "name": "6th Annual NYE Scuffle",
     "reason": "same-date duplicate of flowrestling:6th-annual-ladies-nye-scuffle:2026-12-30"
   },
+  "trackwrestling:6th-annual-sally-berman-classic:2026-12-23": {
+    "at": "2026-12-14T16:54:35+00:00",
+    "name": "6th Annual Sally Berman Classic",
+    "reason": "same-date duplicate of flowrestling:6th-annual-sally-berman-classic:2026-12-23"
+  },
+  "trackwrestling:71st-annual-berman-holiday-classic:2026-12-22": {
+    "at": "2026-12-14T16:54:26+00:00",
+    "name": "71st Annual Berman Holiday Classic",
+    "reason": "same-date duplicate of flowrestling:71st-annual-berman-holiday-classic:2026-12-22"
+  },
+  "trackwrestling:7th-annual-coach-tommy-legge-memorial:2026-12-22": {
+    "at": "2026-12-14T16:54:23+00:00",
+    "name": "7th Annual Coach Tommy Legge Memorial",
+    "reason": "same-date duplicate of flowrestling:7th-annual-coach-tommy-legge-memorial:2026-12-22"
+  },
   "trackwrestling:8th-annual-ardis-nash-2nd-chance-jv:2026-12-05": {
     "at": "2026-12-04T02:56:09+00:00",
     "name": "8th Annual Ardis Nash 2nd Chance JV",
@@ -3139,25 +4014,140 @@
     "name": "8th Annual Ardis Nash Memorial 2026",
     "reason": "same-date duplicate of flowrestling:8th-annual-ardis-nash-memorial-2026:2026-12-04"
   },
+  "trackwrestling:8th-girls-veterans-memorial-invitation:2026-12-18": {
+    "at": "2026-12-14T16:51:23+00:00",
+    "name": "8th Girls Veterans Memorial Invitation",
+    "reason": "same-date duplicate of flowrestling:8th-girls-veterans-memorial-invitation:2026-12-18"
+  },
   "trackwrestling:915-kick-off-classic-2026:2026-11-08": {
     "at": "2026-10-05T16:04:02+00:00",
     "name": "915 Kick Off Classic 2026",
     "reason": "same-date duplicate of flowrestling:915-kick-off-classic-2026:2026-11-08"
+  },
+  "trackwrestling:9th-annual-bobby-bates-youth-classic:2026-12-20": {
+    "at": "2026-12-14T16:53:51+00:00",
+    "name": "9th Annual Bobby Bates Youth Classic",
+    "reason": "same-date duplicate of flowrestling:9th-annual-bobby-bates-youth-classic:2026-12-20"
   },
   "trackwrestling:a-town-takedown-tourney-testing:2026-12-05": {
     "at": "2026-10-26T16:25:49+00:00",
     "name": "A-Town Takedown Tourney Testing",
     "reason": "test listing"
   },
+  "trackwrestling:aac-girls-wrestling-tournament:2026-12-15": {
+    "at": "2026-12-14T16:50:59+00:00",
+    "name": "AAC Girls Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:aac-girls-wrestling-tournament:2026-12-15"
+  },
+  "trackwrestling:aawl-holiday-tournament:2026-12-20": {
+    "at": "2026-12-14T16:53:52+00:00",
+    "name": "AAWL Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:aawl-holiday-tournament:2026-12-20"
+  },
+  "trackwrestling:abe-s-rumble:2026-12-29": {
+    "at": "2026-12-14T16:55:05+00:00",
+    "name": "ABE`s Rumble",
+    "reason": "same-date duplicate of flowrestling:abe-s-rumble:2026-12-29"
+  },
+  "trackwrestling:abilene-cowboy-rumble:2026-12-20": {
+    "at": "2026-12-14T16:53:53+00:00",
+    "name": "Abilene Cowboy Rumble",
+    "reason": "same-date duplicate of flowrestling:abilene-cowboy-rumble:2026-12-20"
+  },
+  "trackwrestling:abilene-jv-tourney:2026-12-17": {
+    "at": "2026-12-14T16:51:05+00:00",
+    "name": "Abilene JV Tourney",
+    "reason": "same-date duplicate of flowrestling:abilene-jv-tourney:2026-12-17"
+  },
   "trackwrestling:alex-s-test-tournament:2026-12-08": {
     "at": "2026-12-01T18:39:27+00:00",
     "name": "alex`s test tournament",
     "reason": "test listing, not a real event"
   },
+  "trackwrestling:amat-classic:2026-12-19": {
+    "at": "2026-12-14T16:52:53+00:00",
+    "name": "Amat Classic",
+    "reason": "same-date duplicate of flowrestling:amat-classic:2026-12-19"
+  },
+  "trackwrestling:ambush-duals:2026-12-30": {
+    "at": "2026-12-14T16:55:24+00:00",
+    "name": "Ambush Duals",
+    "reason": "same-date duplicate of flowrestling:ambush-duals:2026-12-30"
+  },
+  "trackwrestling:amsterdam-varsity-girls-tourney:2026-12-20": {
+    "at": "2026-12-14T16:53:53+00:00",
+    "name": "Amsterdam Varsity Girls Tourney",
+    "reason": "same-date duplicate of flowrestling:amsterdam-varsity-girls-tourney:2026-12-20"
+  },
+  "trackwrestling:antioch-christi-gross-jv-girls-26:2026-12-19": {
+    "at": "2026-12-14T16:52:54+00:00",
+    "name": "Antioch `Christi Gross` JV Girls `26",
+    "reason": "same-date duplicate of flowrestling:antioch-christi-gross-jv-girls-26:2026-12-19"
+  },
+  "trackwrestling:appalachian-anarchy:2026-12-20": {
+    "at": "2026-12-14T16:53:54+00:00",
+    "name": "Appalachian Anarchy",
+    "reason": "same-date duplicate of flowrestling:appalachian-anarchy:2026-12-20"
+  },
+  "trackwrestling:auburn-youth-wrestling-tournament:2026-12-20": {
+    "at": "2026-12-14T16:53:55+00:00",
+    "name": "Auburn Youth Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:auburn-youth-wrestling-tournament:2026-12-20"
+  },
   "trackwrestling:auggie-invite:2026-11-21": {
     "at": "2026-10-05T16:03:52+00:00",
     "name": "Auggie Invite",
     "reason": "invitational"
+  },
+  "trackwrestling:austin-roberts-memorial-jv-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:50+00:00",
+    "name": "Austin Roberts Memorial JV Tournament",
+    "reason": "same-date duplicate of flowrestling:austin-roberts-memorial-jv-tournament:2026-12-18"
+  },
+  "trackwrestling:austin-roberts-memorial-tournament:2026-12-19": {
+    "at": "2026-12-14T16:52:55+00:00",
+    "name": "Austin Roberts Memorial Tournament",
+    "reason": "same-date duplicate of flowrestling:austin-roberts-memorial-tournament:2026-12-19"
+  },
+  "trackwrestling:battle-at-the-bridge:2026-12-29": {
+    "at": "2026-12-14T16:55:05+00:00",
+    "name": "Battle at the Bridge",
+    "reason": "same-date duplicate of flowrestling:battle-at-the-bridge:2026-12-29"
+  },
+  "trackwrestling:battle-at-the-den:2026-12-19": {
+    "at": "2026-12-14T16:52:55+00:00",
+    "name": "Battle at the Den",
+    "reason": "same-date duplicate of flowrestling:battle-at-the-den:2026-12-19"
+  },
+  "trackwrestling:battle-at-the-katy-trail-boys-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:24+00:00",
+    "name": "Battle At The Katy Trail Boys 2026",
+    "reason": "same-date duplicate of flowrestling:battle-at-the-katy-trail-boys-2026:2026-12-18"
+  },
+  "trackwrestling:battle-at-the-katy-trail-girls-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:24+00:00",
+    "name": "Battle At The Katy Trail Girls 2026",
+    "reason": "same-date duplicate of flowrestling:battle-at-the-katy-trail-boys-2026:2026-12-18"
+  },
+  "trackwrestling:battle-for-the-armor-classic-2026:2026-12-19": {
+    "at": "2026-12-14T16:52:56+00:00",
+    "name": "Battle for the Armor Classic 2026",
+    "reason": "same-date duplicate of flowrestling:battle-for-the-armor-2026:2026-12-19"
+  },
+  "trackwrestling:battle-for-the-balloon-2026:2026-12-19": {
+    "at": "2026-12-14T16:52:57+00:00",
+    "name": "Battle For The Balloon 2026",
+    "reason": "same-date duplicate of flowrestling:battle-for-the-balloon-2026:2026-12-19"
+  },
+  "trackwrestling:battle-in-the-bluegrass:2026-12-17": {
+    "at": "2026-12-14T16:51:06+00:00",
+    "name": "Battle in the Bluegrass",
+    "reason": "same-date duplicate of flowrestling:battle-in-the-bluegrass:2026-12-17"
+  },
+  "trackwrestling:battle-in-the-valley-duals:2026-12-19": {
+    "at": "2026-12-14T16:50:51+00:00",
+    "name": "Battle in the Valley Duals",
+    "reason": "college event"
   },
   "trackwrestling:battle-of-the-braids-virginia:2026-11-01": {
     "at": "2026-09-22T11:11:26+00:00",
@@ -3169,25 +4159,190 @@
     "name": "BCWC Youth Novice/Girls/Open",
     "reason": "duplicate of flowrestling:bcwc-youth-novice-girls-open:2027-01-10"
   },
+  "trackwrestling:bear-brawl-youth:2026-12-20": {
+    "at": "2026-12-14T16:53:55+00:00",
+    "name": "Bear Brawl Youth",
+    "reason": "same-date duplicate of flowrestling:bear-brawl-youth:2026-12-20"
+  },
+  "trackwrestling:beast-of-the-beach-girls:2026-12-19": {
+    "at": "2026-12-14T16:52:57+00:00",
+    "name": "BEAST OF THE BEACH-GIRLS",
+    "reason": "same-date duplicate of flowrestling:beast-of-the-beach-girls:2026-12-19"
+  },
+  "trackwrestling:beast-of-the-beach:2026-12-18": {
+    "at": "2026-12-14T16:51:25+00:00",
+    "name": "BEAST OF THE BEACH",
+    "reason": "same-date duplicate of flowrestling:beast-of-the-beach:2026-12-18"
+  },
+  "trackwrestling:beast-of-the-east-2026:2026-12-19": {
+    "at": "2026-12-14T16:52:05+00:00",
+    "name": "Beast of the East 2026",
+    "reason": "same-date duplicate of flowrestling:beast-of-the-east:2026-12-19"
+  },
+  "trackwrestling:beatrice-wrestling-club-novice-tournament:2026-12-20": {
+    "at": "2026-12-14T16:53:56+00:00",
+    "name": "Beatrice Wrestling Club Novice Tournament",
+    "reason": "same-date duplicate of flowrestling:beatrice-wrestling-club-novice-tournament:2026-12-20"
+  },
   "trackwrestling:beckley-brawl-valhalla-wrestling:2026-11-29": {
     "at": "2026-10-05T16:04:03+00:00",
     "name": "Beckley Brawl - Valhalla Wrestling",
     "reason": "same-date duplicate of flowrestling:beckley-brawl-valhalla-wrestling:2026-11-29"
+  },
+  "trackwrestling:bedford-youth-wrestling:2026-12-18": {
+    "at": "2026-12-14T16:51:51+00:00",
+    "name": "Bedford Youth Wrestling",
+    "reason": "same-date duplicate of flowrestling:bedford-youth-wrestling:2026-12-18"
+  },
+  "trackwrestling:bel-air-jv-tournament:2026-12-30": {
+    "at": "2026-12-14T16:55:25+00:00",
+    "name": "Bel Air JV Tournament",
+    "reason": "same-date duplicate of flowrestling:bel-air-jv-tournament:2026-12-30"
+  },
+  "trackwrestling:belle-of-the-brawl-2026:2026-12-19": {
+    "at": "2026-12-14T16:52:58+00:00",
+    "name": "Belle of the Brawl 2026",
+    "reason": "same-date duplicate of flowrestling:belle-of-the-brawl-2026:2026-12-19"
+  },
+  "trackwrestling:ben-jansky-jv-antioch-12-19:2026-12-19": {
+    "at": "2026-12-14T16:52:59+00:00",
+    "name": "Ben Jansky JV @ Antioch 12/19",
+    "reason": "same-date duplicate of flowrestling:antioch-christi-gross-jv-girls-26:2026-12-19"
+  },
+  "trackwrestling:benton-girls-new-year-s-bash:2026-12-30": {
+    "at": "2026-12-14T16:55:25+00:00",
+    "name": "Benton Girls` New Year`s Bash",
+    "reason": "same-date duplicate of flowrestling:benton-girls-new-year-s-bash:2026-12-30"
+  },
+  "trackwrestling:best-of-the-west-duals:2026-12-18": {
+    "at": "2026-12-14T16:51:52+00:00",
+    "name": "Best of the West - Duals",
+    "reason": "same-date duplicate of flowrestling:best-of-the-west-duals:2026-12-18"
+  },
+  "trackwrestling:best-of-the-west-men-individual:2026-12-19": {
+    "at": "2026-12-14T16:52:59+00:00",
+    "name": "Best of the West - Men individual",
+    "reason": "same-date duplicate of flowrestling:best-of-the-west-men-individual:2026-12-19"
+  },
+  "trackwrestling:bethlehem-holiday-wrestling-classic:2026-12-28": {
+    "at": "2026-12-14T16:54:52+00:00",
+    "name": "Bethlehem Holiday Wrestling Classic",
+    "reason": "same-date duplicate of flowrestling:bethlehem-holiday-wrestling-classic:2026-12-28"
+  },
+  "trackwrestling:bgm-holiday-brawl-hs-girls-26-27:2026-12-22": {
+    "at": "2026-12-14T16:54:27+00:00",
+    "name": "BGM Holiday Brawl (HS Girls) 26-27",
+    "reason": "same-date duplicate of flowrestling:bgm-holiday-brawl-hs-girls-26-27:2026-12-22"
+  },
+  "trackwrestling:bgm-holiday-duals-hs-boys-26-27:2026-12-22": {
+    "at": "2026-12-14T16:54:27+00:00",
+    "name": "BGM Holiday Duals (HS Boys) 26-27",
+    "reason": "same-date duplicate of flowrestling:bgm-holiday-brawl-hs-girls-26-27:2026-12-22"
   },
   "trackwrestling:black-hills-nationals-girls-glam-slam:2026-10-17": {
     "at": "2026-10-05T19:42:59+00:00",
     "name": "Black Hills Nationals Girls Glam Slam",
     "reason": "same-date duplicate of flowrestling:black-hills-nationals-girls-glam-slam:2026-10-17"
   },
+  "trackwrestling:blue-dragon-youth-wrestling-tournament:2026-12-21": {
+    "at": "2026-12-14T16:54:21+00:00",
+    "name": "Blue Dragon Youth Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:blue-dragon-youth-wrestling-tournament:2026-12-21"
+  },
+  "trackwrestling:bobby-bates-girl-s-wrestling-classic:2026-12-19": {
+    "at": "2026-12-14T16:53:00+00:00",
+    "name": "Bobby Bates Girl`s Wrestling Classic",
+    "reason": "same-date duplicate of flowrestling:bobby-bates-girl-s-wrestling-classic:2026-12-19"
+  },
+  "trackwrestling:bobby-bates-wrestling-classic:2026-12-18": {
+    "at": "2026-12-14T16:50:51+00:00",
+    "name": "Bobby Bates Wrestling Classic",
+    "reason": "college event"
+  },
+  "trackwrestling:boy-s-bear-brawl-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:26+00:00",
+    "name": "Boy`s Bear Brawl 2026",
+    "reason": "same-date duplicate of flowrestling:2026-bear-brawl:2026-12-18"
+  },
+  "trackwrestling:brewster-new-year-s-brawl:2026-12-27": {
+    "at": "2026-12-14T16:54:42+00:00",
+    "name": "Brewster New Year`s Brawl",
+    "reason": "same-date duplicate of flowrestling:brewster-new-year-s-brawl:2026-12-27"
+  },
   "trackwrestling:bw-invite:2026-11-21": {
     "at": "2026-11-09T15:22:26+00:00",
     "name": "BW Invite",
     "reason": "invitational"
   },
+  "trackwrestling:carmel-frosh-jv-scramble-12-19-26:2026-12-19": {
+    "at": "2026-12-14T16:53:01+00:00",
+    "name": "Carmel Frosh/JV Scramble 12/19/26",
+    "reason": "same-date duplicate of flowrestling:carmel-frosh-jv-scramble-12-19-26:2026-12-19"
+  },
+  "trackwrestling:carolina-clash-duals:2026-12-28": {
+    "at": "2026-12-14T16:54:53+00:00",
+    "name": "Carolina Clash Duals",
+    "reason": "same-date duplicate of flowrestling:carolina-clash-jv-individual:2026-12-28"
+  },
+  "trackwrestling:carolina-clash-jv-individual:2026-12-28": {
+    "at": "2026-12-14T16:54:59+00:00",
+    "name": "Carolina Clash- JV Individual",
+    "reason": "same-date duplicate of flowrestling:carolina-clash-jv-individual:2026-12-28"
+  },
+  "trackwrestling:cd-youth-wrestling-tournament:2026-12-20": {
+    "at": "2026-12-14T16:53:57+00:00",
+    "name": "CD Youth Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:cd-youth-wrestling-tournament:2026-12-20"
+  },
+  "trackwrestling:central-coast-rumble-in-the-jungle:2026-12-29": {
+    "at": "2026-12-14T16:55:13+00:00",
+    "name": "Central Coast Rumble in the Jungle",
+    "reason": "same-date duplicate of flowrestling:central-coast-rumble-in-the-jungle:2026-12-29"
+  },
+  "trackwrestling:chad-e-ross-memorial-2026-boys:2026-12-30": {
+    "at": "2026-12-14T16:55:26+00:00",
+    "name": "Chad E Ross Memorial 2026-Boys",
+    "reason": "same-date duplicate of flowrestling:chad-e-ross-memorial-2026-boys:2026-12-30"
+  },
+  "trackwrestling:chad-e-ross-memorial-2026-girls:2026-12-30": {
+    "at": "2026-12-14T16:55:27+00:00",
+    "name": "Chad E Ross Memorial 2026-Girls",
+    "reason": "same-date duplicate of flowrestling:chad-e-ross-memorial-2026-boys:2026-12-30"
+  },
+  "trackwrestling:charlie-anthony-memorial-boys:2026-12-19": {
+    "at": "2026-12-14T16:53:02+00:00",
+    "name": "Charlie Anthony Memorial Boys",
+    "reason": "same-date duplicate of flowrestling:charlie-anthony-memorial:2026-12-19"
+  },
+  "trackwrestling:charlie-anthony-memorial-girls:2026-12-19": {
+    "at": "2026-12-14T16:53:03+00:00",
+    "name": "Charlie Anthony Memorial Girls",
+    "reason": "same-date duplicate of flowrestling:charlie-anthony-memorial:2026-12-19"
+  },
+  "trackwrestling:charlie-anthony-memorial:2026-12-19": {
+    "at": "2026-12-14T16:53:01+00:00",
+    "name": "Charlie Anthony Memorial",
+    "reason": "same-date duplicate of flowrestling:charlie-anthony-memorial:2026-12-19"
+  },
   "trackwrestling:charlie-lake-varsity-girls-2026:2026-12-11": {
     "at": "2026-12-07T18:39:41+00:00",
     "name": "Charlie Lake - Varsity Girls 2026",
     "reason": "same-date duplicate of flowrestling:charlie-lake-duals:2026-12-11"
+  },
+  "trackwrestling:chicago-rickover-rumble-varsity-boys-26:2026-12-19": {
+    "at": "2026-12-14T16:53:03+00:00",
+    "name": "Chicago Rickover Rumble Varsity Boys`26",
+    "reason": "same-date duplicate of flowrestling:chicago-rickover-rumble-varsity-boys-26:2026-12-19"
+  },
+  "trackwrestling:christmas-in-the-jungle:2026-12-22": {
+    "at": "2026-12-14T16:54:28+00:00",
+    "name": "Christmas in the Jungle",
+    "reason": "same-date duplicate of flowrestling:christmas-in-the-jungle:2026-12-22"
+  },
+  "trackwrestling:clay-iof:2026-12-27": {
+    "at": "2026-12-14T16:54:43+00:00",
+    "name": "Clay IOF",
+    "reason": "same-date duplicate of flowrestling:clay-iof:2026-12-27"
   },
   "trackwrestling:cliff-keen-independence-girls-invite:2026-11-20": {
     "at": "2026-11-09T15:22:25+00:00",
@@ -3199,15 +4354,95 @@
     "name": "Cliff Keen Independence Invitational",
     "reason": "invitational"
   },
+  "trackwrestling:clinton-christmas-challenge-wrestle-for-the-ring:2026-12-20": {
+    "at": "2026-12-14T16:53:57+00:00",
+    "name": "Clinton Christmas Challenge Wrestle for the Ring",
+    "reason": "same-date duplicate of flowrestling:clinton-christmas-challenge-wrestle-for-the-ring:2026-12-20"
+  },
+  "trackwrestling:clovis-west-jv-elementary-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:04+00:00",
+    "name": "Clovis West JV Elementary 2026",
+    "reason": "same-date duplicate of flowrestling:clovis-west-jv-elementary-2026:2026-12-19"
+  },
+  "trackwrestling:coal-region-open-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:05+00:00",
+    "name": "Coal Region Open 2026",
+    "reason": "same-date duplicate of pywrestling:coal-cracker-open:2026-12-19"
+  },
+  "trackwrestling:coffeyville-boys-jv-mixer-2026:2026-12-14": {
+    "at": "2026-12-14T16:50:56+00:00",
+    "name": "Coffeyville Boys JV Mixer 2026",
+    "reason": "same-date duplicate of flowrestling:coffeyville-boys-jv-mixer-2026:2026-12-14"
+  },
+  "trackwrestling:col-wrestling-2026:2026-12-14": {
+    "at": "2026-12-14T16:50:55+00:00",
+    "name": "COL wrestling 2026",
+    "reason": "same-date duplicate of flowrestling:col-wrestling-2026:2026-12-14"
+  },
+  "trackwrestling:collin-nemet-wrestling-tournament:2026-12-19": {
+    "at": "2026-12-14T16:53:05+00:00",
+    "name": "Collin Nemet Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:collin-nemet-wrestling-tournament:2026-12-19"
+  },
   "trackwrestling:colosseum-classic-2026-day-1:2026-12-04": {
     "at": "2026-12-05T13:26:35+00:00",
     "name": "Colosseum Classic 2026 Day 1",
     "reason": "same-date duplicate of flowrestling:2026-colosseum-classic:2026-12-04"
   },
+  "trackwrestling:conestoga-youth-tournament:2026-12-20": {
+    "at": "2026-12-14T16:53:58+00:00",
+    "name": "Conestoga Youth Tournament",
+    "reason": "same-date duplicate of flowrestling:conestoga-youth-tournament:2026-12-20"
+  },
+  "trackwrestling:coral-park-jv-duals-2:2026-12-15": {
+    "at": "2026-12-14T16:51:00+00:00",
+    "name": "Coral Park JV Duals 2",
+    "reason": "same-date duplicate of flowrestling:coral-park-jv-duals-2:2026-12-15"
+  },
+  "trackwrestling:cossack-clash-2026:2026-12-20": {
+    "at": "2026-12-14T16:53:59+00:00",
+    "name": "Cossack Clash 2026",
+    "reason": "same-date duplicate of flowrestling:cossack-clash-2026:2026-12-20"
+  },
+  "trackwrestling:crash-and-clash-riwc-novice:2026-12-19": {
+    "at": "2026-12-14T16:53:06+00:00",
+    "name": "Crash and Clash RIWC NOVICE",
+    "reason": "same-date duplicate of flowrestling:crash-and-clash-riwc-novice:2026-12-19"
+  },
+  "trackwrestling:crash-and-clash-riwc:2026-12-20": {
+    "at": "2026-12-14T16:53:59+00:00",
+    "name": "Crash and Clash RIWC",
+    "reason": "same-date duplicate of flowrestling:crash-and-clash-riwc:2026-12-20"
+  },
+  "trackwrestling:crawford-county-open:2026-12-27": {
+    "at": "2026-12-14T16:54:43+00:00",
+    "name": "Crawford County Open",
+    "reason": "same-date duplicate of flowrestling:crawford-county-open:2026-12-27"
+  },
+  "trackwrestling:cumberland-kids-open-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:00+00:00",
+    "name": "Cumberland Kids Open 2026",
+    "reason": "same-date duplicate of flowrestling:cumberland-kids-open-2026:2026-12-20"
+  },
+  "trackwrestling:curie-queen-of-the-mayhem:2026-12-19": {
+    "at": "2026-12-14T16:53:07+00:00",
+    "name": "Curie Queen of the Mayhem",
+    "reason": "same-date duplicate of flowrestling:curie-queen-of-the-mayhem:2026-12-19"
+  },
   "trackwrestling:cvywa-south-valley-asso-duals-27:2027-01-23": {
     "at": "2026-09-22T11:20:56+00:00",
     "name": "CVYWA South Valley Asso Duals 27",
     "reason": "duplicate of flowrestling:cvywa-south-valley-asso-duals-27:2027-01-23"
+  },
+  "trackwrestling:cvywa-superstate-showcase-26-tocq:2026-12-20": {
+    "at": "2026-12-14T16:54:01+00:00",
+    "name": "CVYWA Superstate Showcase 26 (TOCQ)",
+    "reason": "same-date duplicate of flowrestling:cvywa-superstate-showcase-26-tocq:2026-12-20"
+  },
+  "trackwrestling:dan-allen-classic:2026-12-29": {
+    "at": "2026-12-14T16:55:13+00:00",
+    "name": "Dan Allen Classic",
+    "reason": "same-date duplicate of flowrestling:dan-allen-classic:2026-12-29"
   },
   "trackwrestling:david-mariola-t-a-b-invitational:2027-01-22": {
     "at": "2026-09-22T11:20:13+00:00",
@@ -3249,6 +4484,36 @@
     "name": "Deliddo/Path of Champions 26",
     "reason": "same-date duplicate of flowrestling:deliddo-path-of-champions-26:2026-12-30"
   },
+  "trackwrestling:denmark-fight-before-christmas-2026-jv:2026-12-18": {
+    "at": "2026-12-14T16:51:52+00:00",
+    "name": "Denmark Fight Before Christmas 2026(JV)",
+    "reason": "same-date duplicate of flowrestling:denmark-fight-before-christmas-2026-jv:2026-12-18"
+  },
+  "trackwrestling:denmark-fight-before-christmas-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:07+00:00",
+    "name": "Denmark Fight Before Christmas 2026",
+    "reason": "same-date duplicate of flowrestling:denmark-fight-before-christmas-2026:2026-12-19"
+  },
+  "trackwrestling:denmark-fight-before-christmas-girls:2026-12-18": {
+    "at": "2026-12-14T16:51:53+00:00",
+    "name": "Denmark Fight Before Christmas Girls",
+    "reason": "same-date duplicate of flowrestling:denmark-fight-before-christmas-2026-jv:2026-12-18"
+  },
+  "trackwrestling:dennis-solis-girls-wrestling-classic:2026-12-19": {
+    "at": "2026-12-14T16:53:08+00:00",
+    "name": "Dennis Solis Girls Wrestling Classic",
+    "reason": "same-date duplicate of flowrestling:dennis-solis-girls-wrestling-classic:2026-12-19"
+  },
+  "trackwrestling:dnh-dual-wrestling-tournament:2026-12-19": {
+    "at": "2026-12-14T16:53:09+00:00",
+    "name": "DNH Dual Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:dnh-dual-wrestling-tournament:2026-12-19"
+  },
+  "trackwrestling:do-not-use:2026-12-27": {
+    "at": "2026-12-14T16:54:44+00:00",
+    "name": "DO NOT USE",
+    "reason": "same-date duplicate of flowrestling:earlham-wrestling-club-boys-tournament:2026-12-27"
+  },
   "trackwrestling:don-duals-2026:2026-11-21": {
     "at": "2026-10-05T16:04:03+00:00",
     "name": "Don Duals 2026",
@@ -3259,50 +4524,300 @@
     "name": "Downey 32 Way",
     "reason": "same-date duplicate of flowrestling:downey-32:2026-12-04"
   },
+  "trackwrestling:durham-jv-tournament-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:09+00:00",
+    "name": "Durham JV Tournament 2026",
+    "reason": "same-date duplicate of flowrestling:durham-jv-tournament-2026:2026-12-19"
+  },
+  "trackwrestling:eagle-point-youth-tournament-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:01+00:00",
+    "name": "Eagle Point Youth Tournament 2026",
+    "reason": "same-date duplicate of flowrestling:eagle-point-youth-tournament-2026:2026-12-20"
+  },
+  "trackwrestling:earlham-wrestling-club-boys-tournament:2026-12-27": {
+    "at": "2026-12-14T16:54:45+00:00",
+    "name": "Earlham Wrestling Club BOYS Tournament",
+    "reason": "same-date duplicate of flowrestling:earlham-wrestling-club-boys-tournament:2026-12-27"
+  },
+  "trackwrestling:earlham-wrestling-club-girls-tournament:2026-12-27": {
+    "at": "2026-12-14T16:54:45+00:00",
+    "name": "Earlham Wrestling Club GIRLS Tournament",
+    "reason": "same-date duplicate of flowrestling:earlham-wrestling-club-boys-tournament:2026-12-27"
+  },
+  "trackwrestling:eastwood-mitch-airing:2026-12-18": {
+    "at": "2026-12-14T16:51:54+00:00",
+    "name": "Eastwood Mitch Airing",
+    "reason": "same-date duplicate of flowrestling:eastwood-mitch-airing:2026-12-18"
+  },
+  "trackwrestling:eastwood-scramble-girls:2026-12-18": {
+    "at": "2026-12-14T16:51:26+00:00",
+    "name": "Eastwood Scramble GIRLS",
+    "reason": "same-date duplicate of flowrestling:2025-eastwood-scramble-girls:2026-12-18"
+  },
+  "trackwrestling:ebf-conference-quad:2026-12-17": {
+    "at": "2026-12-14T16:51:07+00:00",
+    "name": "EBF Conference Quad",
+    "reason": "same-date duplicate of flowrestling:ebf-conference-quad:2026-12-17"
+  },
+  "trackwrestling:eisenhower-cadet-classic:2026-12-19": {
+    "at": "2026-12-14T16:53:10+00:00",
+    "name": "Eisenhower Cadet Classic",
+    "reason": "same-date duplicate of flowrestling:eisenhower-cadet-classic:2026-12-19"
+  },
+  "trackwrestling:eisenhower-rookie-rumble-2026:2026-12-29": {
+    "at": "2026-12-14T16:55:14+00:00",
+    "name": "Eisenhower Rookie Rumble  2026",
+    "reason": "same-date duplicate of flowrestling:eisenhower-rookie-rumble-2026:2026-12-29"
+  },
+  "trackwrestling:eisenhower-varsity-mega-dual-2026:2026-12-23": {
+    "at": "2026-12-14T16:54:35+00:00",
+    "name": "Eisenhower Varsity Mega Dual 2026",
+    "reason": "same-date duplicate of flowrestling:eisenhower-varsity-mega-dual-2026:2026-12-23"
+  },
+  "trackwrestling:el-dorado-wildcat-classic:2026-12-20": {
+    "at": "2026-12-14T16:54:02+00:00",
+    "name": "El Dorado Wildcat Classic",
+    "reason": "same-date duplicate of flowrestling:el-dorado-wildcat-classic:2026-12-20"
+  },
+  "trackwrestling:elgin-beginner-tournament:2026-12-19": {
+    "at": "2026-12-14T16:53:11+00:00",
+    "name": "Elgin Beginner Tournament",
+    "reason": "same-date duplicate of flowrestling:elgin-beginner-tournament:2026-12-19"
+  },
   "trackwrestling:ems-isd-tournament:2026-12-10": {
     "at": "2026-09-22T11:11:33+00:00",
     "name": "EMS-ISD Tournament",
     "reason": "duplicate of Flo listing, same date"
+  },
+  "trackwrestling:ep-holiday-tournament:2026-12-19": {
+    "at": "2026-12-14T16:53:11+00:00",
+    "name": "EP Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:ep-holiday-tournament:2026-12-19"
   },
   "trackwrestling:falcon-duals:2027-01-16": {
     "at": "2026-10-05T16:38:46+00:00",
     "name": "Falcon Duals",
     "reason": "same-date duplicate of flowrestling:falcon-woman-s-individual:2027-01-16 (Brock 2026-10-05)"
   },
+  "trackwrestling:flatwater-fracas-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:27+00:00",
+    "name": "Flatwater Fracas 2026",
+    "reason": "same-date duplicate of flowrestling:flatwater-fracas-2026:2026-12-18"
+  },
+  "trackwrestling:flatwater-fracas-girls-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:28+00:00",
+    "name": "Flatwater Fracas Girls 2026",
+    "reason": "same-date duplicate of flowrestling:flatwater-fracas-2026:2026-12-18"
+  },
+  "trackwrestling:forest-city-ms-wrestling-dec-15:2026-12-15": {
+    "at": "2026-12-14T16:51:00+00:00",
+    "name": "Forest City MS Wrestling Dec 15",
+    "reason": "same-date duplicate of flowrestling:forest-city-ms-wrestling-dec-15:2026-12-15"
+  },
+  "trackwrestling:fort-madison-border-battle-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:03+00:00",
+    "name": "Fort Madison Border Battle 2026",
+    "reason": "same-date duplicate of flowrestling:fort-madison-border-battle-2026:2026-12-20"
+  },
+  "trackwrestling:friar-bash-ii-girls:2026-12-27": {
+    "at": "2026-12-14T16:54:37+00:00",
+    "name": "Friar Bash II - Girls",
+    "reason": "same-date duplicate of flowrestling:friar-bash-ii-girls:2026-12-27"
+  },
+  "trackwrestling:ft-zumwalt-east-tournament-boys:2026-12-19": {
+    "at": "2026-12-14T16:53:12+00:00",
+    "name": "Ft. Zumwalt East Tournament [BOYS]",
+    "reason": "same-date duplicate of flowrestling:ft-zumwalt-east-tournament-boys:2026-12-19"
+  },
+  "trackwrestling:ft-zumwalt-east-tournament-girls:2026-12-18": {
+    "at": "2026-12-14T16:51:54+00:00",
+    "name": "Ft, Zumwalt East Tournament [GIRLS]",
+    "reason": "same-date duplicate of flowrestling:ft-zumwalt-east-tournament-girls:2026-12-18"
+  },
+  "trackwrestling:gcs-boys-rotary-26-27:2026-12-29": {
+    "at": "2026-12-14T16:55:06+00:00",
+    "name": "GCS Boys Rotary 26-27",
+    "reason": "same-date duplicate of flowrestling:gcs-boys-rotary-26-27:2026-12-29"
+  },
+  "trackwrestling:george-loerzel-wrestling-tournament:2026-12-27": {
+    "at": "2026-12-14T16:54:46+00:00",
+    "name": "George Loerzel Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:george-loerzel-wrestling-tournament:2026-12-27"
+  },
+  "trackwrestling:gil-chavez-sr-memorial-tournament-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:13+00:00",
+    "name": "Gil Chavez Sr. Memorial Tournament 2026",
+    "reason": "same-date duplicate of flowrestling:gil-chavez-sr-memorial-tournament-2026:2026-12-19"
+  },
   "trackwrestling:girl-on-fire:2026-11-21": {
     "at": "2026-11-09T15:22:32+00:00",
     "name": "Girl on Fire",
     "reason": "same-date duplicate of flowrestling:girl-on-fire:2026-11-21:2qNxBh94v8h2l0gA"
+  },
+  "trackwrestling:girl-s-bear-brawl-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:28+00:00",
+    "name": "Girl`s Bear Brawl 2026",
+    "reason": "same-date duplicate of flowrestling:2026-bear-brawl:2026-12-18"
+  },
+  "trackwrestling:girls-battle-at-the-bridge:2026-12-30": {
+    "at": "2026-12-14T16:55:27+00:00",
+    "name": "Girls Battle at the Bridge",
+    "reason": "same-date duplicate of flowrestling:girls-battle-at-the-bridge:2026-12-30"
+  },
+  "trackwrestling:girls-ohs-warrior-championship:2026-12-19": {
+    "at": "2026-12-14T16:53:13+00:00",
+    "name": "Girls OHS Warrior Championship",
+    "reason": "same-date duplicate of flowrestling:girls-ohs-warrior-championship:2026-12-19"
+  },
+  "trackwrestling:girls-rio-hondo-scuffle:2026-12-19": {
+    "at": "2026-12-14T16:53:14+00:00",
+    "name": "Girls Rio Hondo Scuffle",
+    "reason": "same-date duplicate of flowrestling:crash-and-clash-riwc-novice:2026-12-19"
   },
   "trackwrestling:girls-warriors-invitational:2027-01-16": {
     "at": "2026-09-22T11:20:12+00:00",
     "name": "Girls Warriors Invitational",
     "reason": "invitational"
   },
+  "trackwrestling:glenbard-north-girls-winter-classic-2026:2026-12-21": {
+    "at": "2026-12-14T16:54:22+00:00",
+    "name": "Glenbard North Girls Winter Classic  2026",
+    "reason": "same-date duplicate of flowrestling:glenbard-north-girls-winter-classic-2026:2026-12-21"
+  },
+  "trackwrestling:glenwood-wrestling-club-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:03+00:00",
+    "name": "Glenwood Wrestling Club -  2026",
+    "reason": "same-date duplicate of flowrestling:glenwood-wrestling-club-2026:2026-12-20"
+  },
+  "trackwrestling:goddess-of-olympia:2026-12-18": {
+    "at": "2026-12-14T16:51:29+00:00",
+    "name": "Goddess of Olympia",
+    "reason": "same-date duplicate of flowrestling:goddess-of-olympia:2026-12-18"
+  },
+  "trackwrestling:golden-eagle-open:2026-12-19": {
+    "at": "2026-12-14T16:53:15+00:00",
+    "name": "Golden Eagle Open",
+    "reason": "same-date duplicate of flowrestling:golden-eagle-open:2026-12-19"
+  },
+  "trackwrestling:grant-county-elite-s-southern-brawl:2026-12-20": {
+    "at": "2026-12-14T16:54:04+00:00",
+    "name": "Grant County Elite`s Southern Brawl",
+    "reason": "same-date duplicate of flowrestling:grant-county-elite-s-southern-brawl:2026-12-20"
+  },
+  "trackwrestling:grants-pass-winter-kickoff-boys-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:30+00:00",
+    "name": "Grants Pass Winter Kickoff Boys 2026",
+    "reason": "same-date duplicate of flowrestling:grants-pass-winter-kickoff-boys-2026:2026-12-18"
+  },
+  "trackwrestling:grants-pass-winter-kickoff-girls-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:30+00:00",
+    "name": "Grants Pass Winter Kickoff Girls 2026",
+    "reason": "same-date duplicate of flowrestling:grants-pass-winter-kickoff-boys-2026:2026-12-18"
+  },
+  "trackwrestling:grapevine-duals-2027:2027-01-01": {
+    "at": "2026-12-14T16:55:31+00:00",
+    "name": "Grapevine Duals 2027",
+    "reason": "same-date duplicate of flowrestling:grapevine-duals-2027:2027-01-01"
+  },
+  "trackwrestling:grapevine-duals:2027-01-01": {
+    "at": "2026-12-14T16:55:31+00:00",
+    "name": "Grapevine Duals",
+    "reason": "same-date duplicate of flowrestling:grapevine-duals-2027:2027-01-01"
+  },
+  "trackwrestling:greeley-jv-open:2026-12-22": {
+    "at": "2026-12-14T16:54:29+00:00",
+    "name": "Greeley JV Open",
+    "reason": "same-date duplicate of flowrestling:greeley-jv-open:2026-12-22"
+  },
   "trackwrestling:greyhound-open:2027-02-07": {
     "at": "2026-09-22T11:20:13+00:00",
     "name": "Greyhound Open",
     "reason": "college event"
+  },
+  "trackwrestling:grinchfest-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:05+00:00",
+    "name": "Grinchfest 2026",
+    "reason": "same-date duplicate of flowrestling:grinchfest-2026:2026-12-20"
   },
   "trackwrestling:h-l-pedersen-ms-wrestling-tournament:2026-12-12": {
     "at": "2026-12-07T18:39:42+00:00",
     "name": "H.L. Pedersen MS Wrestling Tournament",
     "reason": "same-date duplicate of flowrestling:h-l-pedersen-ms-wrestling-tournament:2026-12-12"
   },
+  "trackwrestling:hammerin-hawk-christmas-classic-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:05+00:00",
+    "name": "Hammerin Hawk Christmas Classic 2026",
+    "reason": "same-date duplicate of flowrestling:hammerin-hawk-christmas-classic-2026:2026-12-20"
+  },
+  "trackwrestling:harold-beal-novice-open-rr:2026-12-19": {
+    "at": "2026-12-14T16:53:15+00:00",
+    "name": "Harold Beal Novice/Open RR",
+    "reason": "same-date duplicate of pywrestling:harold-beal-memorial-tournament:2026-12-19"
+  },
+  "trackwrestling:hatfield-mccoy-32-2026-ladies:2026-12-29": {
+    "at": "2026-12-14T16:55:07+00:00",
+    "name": "Hatfield-McCoy 32 2026 Ladies",
+    "reason": "same-date duplicate of flowrestling:hatfield-mccoy-32-2026-ladies:2026-12-29"
+  },
+  "trackwrestling:hatfield-mccoy-32-2026:2026-12-29": {
+    "at": "2026-12-14T16:55:07+00:00",
+    "name": "Hatfield-McCoy 32 2026",
+    "reason": "same-date duplicate of flowrestling:hatfield-mccoy-32-2026-ladies:2026-12-29"
+  },
+  "trackwrestling:hatfield-mccoy-youth-and-ms-tournament:2026-12-27": {
+    "at": "2026-12-14T16:54:37+00:00",
+    "name": "Hatfield McCoy Youth And MS Tournament",
+    "reason": "same-date duplicate of flowrestling:hatfield-mccoy-youth-and-ms-tournament:2026-12-27"
+  },
+  "trackwrestling:hawkeye-nationals-2026-midwest-tour:2026-12-19": {
+    "at": "2026-12-14T16:53:17+00:00",
+    "name": "Hawkeye Nationals 2026 Midwest Tour",
+    "reason": "same-date duplicate of flowrestling:hawkeye-nationals-2026-midwest-tour:2026-12-19"
+  },
   "trackwrestling:hawks-classic-open:2027-01-10": {
     "at": "2026-10-05T16:04:05+00:00",
     "name": "Hawks Classic Open",
     "reason": "same-date duplicate of flowrestling:hawks-classic-open:2027-01-10"
+  },
+  "trackwrestling:hhs-take-down-the-year:2026-12-29": {
+    "at": "2026-12-14T16:55:08+00:00",
+    "name": "HHS Take Down The Year",
+    "reason": "same-date duplicate of flowrestling:hhs-take-down-the-year:2026-12-29"
   },
   "trackwrestling:hms-triangular-augusta-and-wellington:2026-12-01": {
     "at": "2026-10-05T16:04:03+00:00",
     "name": "HMS Triangular: Augusta and Wellington",
     "reason": "same-date duplicate of flowrestling:hms-triangular-augusta-and-wellington:2026-12-01"
   },
+  "trackwrestling:holiday-extravaganza-east-west-duals:2026-12-18": {
+    "at": "2026-12-14T16:51:55+00:00",
+    "name": "Holiday Extravaganza East-West Duals",
+    "reason": "same-date duplicate of flowrestling:holiday-extravaganza-east-west-duals:2026-12-18"
+  },
+  "trackwrestling:hook-em-holiday-clash:2026-12-29": {
+    "at": "2026-12-14T16:55:09+00:00",
+    "name": "Hook `Em Holiday Clash",
+    "reason": "same-date duplicate of flowrestling:hook-em-holiday-clash:2026-12-29"
+  },
+  "trackwrestling:hot-springs-girls-holiday-extravaganza:2026-12-18": {
+    "at": "2026-12-14T16:51:56+00:00",
+    "name": "Hot Springs Girls Holiday Extravaganza",
+    "reason": "same-date duplicate of flowrestling:holiday-extravaganza-east-west-duals:2026-12-18"
+  },
   "trackwrestling:independence-girls-jv-tournament:2026-11-16": {
     "at": "2026-11-09T15:22:31+00:00",
     "name": "Independence Girls JV Tournament",
     "reason": "same-date duplicate of flowrestling:independence-girls-jv-tournament:2026-11-16"
+  },
+  "trackwrestling:indianola-jv-worlds-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:56+00:00",
+    "name": "Indianola JV Worlds 2026",
+    "reason": "same-date duplicate of flowrestling:indianola-jv-worlds-2026:2026-12-18"
+  },
+  "trackwrestling:indianola-youth-tournament-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:06+00:00",
+    "name": "Indianola Youth Tournament 2026",
+    "reason": "same-date duplicate of flowrestling:indianola-youth-tournament-2026:2026-12-20"
   },
   "trackwrestling:indigo-rain-memorial-2nd-annual-event:2027-01-09": {
     "at": "2026-09-22T11:20:56+00:00",
@@ -3314,6 +4829,11 @@
     "name": "IOF Hosts Registration 2027",
     "reason": "duplicate of Flo listing"
   },
+  "trackwrestling:iowa-falls-alden-girls-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:57+00:00",
+    "name": "Iowa Falls-Alden Girls Tournament",
+    "reason": "same-date duplicate of flowrestling:iowa-falls-alden-girls-tournament:2026-12-18"
+  },
   "trackwrestling:jcu-duals-women:2026-11-22": {
     "at": "2026-09-22T11:11:30+00:00",
     "name": "JCU Duals (Women)",
@@ -3324,20 +4844,125 @@
     "name": "JHG Gulf Coast Clash presented by MSA 2026",
     "reason": "same-date duplicate of flowrestling:2026-gulf-coast-clash-presented-by-msa:2026-11-20"
   },
+  "trackwrestling:jim-thorpe-christmas-tournament-2026:2026-12-28": {
+    "at": "2026-12-14T16:54:53+00:00",
+    "name": "Jim Thorpe Christmas Tournament 2026",
+    "reason": "same-date duplicate of flowrestling:jim-thorpe-christmas-tournament-2026:2026-12-28"
+  },
+  "trackwrestling:joe-tholl-sr-elite-open-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:07+00:00",
+    "name": "Joe Tholl Sr. ELITE/OPEN 2026",
+    "reason": "same-date duplicate of flowrestling:joe-tholl-sr-elite-open-2026:2026-12-20"
+  },
+  "trackwrestling:joel-boersma-moc-fv-wrestling-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:58+00:00",
+    "name": "Joel Boersma MOC-FV Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:joel-boersma-moc-fv-wrestling-tournament:2026-12-18"
+  },
   "trackwrestling:jv-clash-of-titans:2026-12-04": {
     "at": "2026-12-04T02:56:08+00:00",
     "name": "JV Clash of Titans",
     "reason": "same-date duplicate of flowrestling:clash-of-titans:2026-12-04"
+  },
+  "trackwrestling:jv-rio-hondo-scramble:2026-12-19": {
+    "at": "2026-12-14T16:53:19+00:00",
+    "name": "JV Rio Hondo Scramble",
+    "reason": "same-date duplicate of flowrestling:crash-and-clash-riwc-novice:2026-12-19"
+  },
+  "trackwrestling:king-of-the-mountain-boys:2026-12-19": {
+    "at": "2026-12-14T16:53:19+00:00",
+    "name": "King of the Mountain BOYS",
+    "reason": "same-date duplicate of flowrestling:king-of-the-mountain-boys:2026-12-19"
+  },
+  "trackwrestling:king-of-the-mountain-girls:2026-12-19": {
+    "at": "2026-12-14T16:53:20+00:00",
+    "name": "King of the Mountain GIRLS",
+    "reason": "same-date duplicate of flowrestling:king-of-the-mountain-boys:2026-12-19"
+  },
+  "trackwrestling:king-of-the-mountain:2026-12-18": {
+    "at": "2026-12-14T16:51:31+00:00",
+    "name": "King of the Mountain",
+    "reason": "same-date duplicate of flowrestling:king-of-the-mountain:2026-12-18"
   },
   "trackwrestling:king-queen-of-the-castle:2026-12-22": {
     "at": "2026-10-05T16:04:04+00:00",
     "name": "King & Queen Of The Castle",
     "reason": "same-date duplicate of flowrestling:king-queen-of-the-castle:2026-12-22"
   },
+  "trackwrestling:knoxville-girls-hs-tournament:2026-12-14": {
+    "at": "2026-12-14T16:50:57+00:00",
+    "name": "Knoxville Girls HS Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-knoxville-boys-jv-tournament:2026-12-14"
+  },
+  "trackwrestling:ksa-holiday-classic-girls-ibt:2026-12-29": {
+    "at": "2026-12-14T16:55:15+00:00",
+    "name": "KSA Holiday Classic-Girls IBT",
+    "reason": "same-date duplicate of flowrestling:ksa-holiday-classic-girls-ibt:2026-12-29"
+  },
+  "trackwrestling:lady-of-the-lake-tournament:2026-12-19": {
+    "at": "2026-12-14T16:53:21+00:00",
+    "name": "Lady of the Lake Tournament",
+    "reason": "same-date duplicate of flowrestling:lady-of-the-lake-tournament:2026-12-19"
+  },
+  "trackwrestling:lafayette-underclassman-9-10-tournament:2026-12-19": {
+    "at": "2026-12-14T16:53:21+00:00",
+    "name": "Lafayette underclassman 9/10 tournament",
+    "reason": "same-date duplicate of flowrestling:lafayette-underclassman-9-10-tournament:2026-12-19"
+  },
+  "trackwrestling:lakes-snow-brawl-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:58+00:00",
+    "name": "Lakes Snow Brawl 2026",
+    "reason": "same-date duplicate of flowrestling:lakes-snow-brawl-2026:2026-12-18"
+  },
+  "trackwrestling:lee-s-summit-holiday-2026-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:32+00:00",
+    "name": "Lee`s Summit Holiday 2026 Tournament",
+    "reason": "same-date duplicate of flowrestling:lee-s-summit-holiday-2026-tournament:2026-12-18"
+  },
+  "trackwrestling:lil-hawks-ethan-putt-memorial:2026-12-20": {
+    "at": "2026-12-14T16:54:07+00:00",
+    "name": "Lil Hawks `Ethan Putt` Memorial",
+    "reason": "same-date duplicate of flowrestling:lil-hawks-ethan-putt-memorial:2026-12-20"
+  },
+  "trackwrestling:ls-ben-van-wyk-memorial-tournament-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:22+00:00",
+    "name": "LS Ben Van Wyk Memorial Tournament 2026",
+    "reason": "same-date duplicate of flowrestling:ls-ben-van-wyk-memorial-tournament-2026:2026-12-19"
+  },
+  "trackwrestling:lyman-iof:2026-12-20": {
+    "at": "2026-12-14T16:54:08+00:00",
+    "name": "Lyman IOF",
+    "reason": "same-date duplicate of flowrestling:lyman-iof:2026-12-20"
+  },
+  "trackwrestling:maine-east-sophomore-tournament:2026-12-19": {
+    "at": "2026-12-14T16:53:23+00:00",
+    "name": "Maine East Sophomore Tournament",
+    "reason": "same-date duplicate of flowrestling:maine-east-sophomore-tournament:2026-12-19"
+  },
+  "trackwrestling:manatee-iof:2026-12-19": {
+    "at": "2026-12-14T16:53:23+00:00",
+    "name": "Manatee IOF",
+    "reason": "same-date duplicate of flowrestling:manatee-iof:2026-12-19"
+  },
+  "trackwrestling:marc-murren-youth-open:2026-12-20": {
+    "at": "2026-12-14T16:54:08+00:00",
+    "name": "Marc Murren Youth Open",
+    "reason": "same-date duplicate of flowrestling:marc-murren-youth-open:2026-12-20"
+  },
   "trackwrestling:maverick-dualsdelete:2026-12-05": {
     "at": "2026-12-04T02:56:10+00:00",
     "name": "Maverick DualsDelete",
     "reason": "same-date duplicate of flowrestling:maverick-duals-2026:2026-12-05"
+  },
+  "trackwrestling:mayhem-in-the-mountains-k-8:2026-12-20": {
+    "at": "2026-12-14T16:54:09+00:00",
+    "name": "Mayhem in the Mountains K-8",
+    "reason": "same-date duplicate of flowrestling:mayhem-in-the-mountains-k-8:2026-12-20"
+  },
+  "trackwrestling:mccook-jv-boys-varsity-girls-2026:2026-12-17": {
+    "at": "2026-12-14T16:51:07+00:00",
+    "name": "McCook JV Boys / Varsity Girls (2026)",
+    "reason": "same-date duplicate of flowrestling:mccook-jv-boys-varsity-girls-2026:2026-12-17"
   },
   "trackwrestling:mcm-youth-wrestling-tournament:2026-12-20": {
     "at": "2026-10-12T16:46:31+00:00",
@@ -3349,10 +4974,45 @@
     "name": "Menlo Women`s Open",
     "reason": "college event"
   },
+  "trackwrestling:metamora-boys-holiday-classic-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:24+00:00",
+    "name": "Metamora Boys Holiday Classic 2026",
+    "reason": "same-date duplicate of flowrestling:metamora-boys-holiday-classic-2026:2026-12-19"
+  },
+  "trackwrestling:metamora-girls-holiday-classic-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:25+00:00",
+    "name": "Metamora Girls Holiday Classic 2026",
+    "reason": "same-date duplicate of flowrestling:metamora-boys-holiday-classic-2026:2026-12-19"
+  },
+  "trackwrestling:michael-oconnell-wrestling-tournament:2026-12-28": {
+    "at": "2026-12-14T16:54:59+00:00",
+    "name": "Michael OConnell Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:michael-oconnell-wrestling-tournament:2026-12-28"
+  },
+  "trackwrestling:mid-lakes-junior-high-conference-2026:2026-12-16": {
+    "at": "2026-12-14T16:51:01+00:00",
+    "name": "Mid-Lakes Junior High Conference 2026",
+    "reason": "same-date duplicate of flowrestling:mid-lakes-junior-high-conference-2026:2026-12-16"
+  },
+  "trackwrestling:mountain-duals-26:2026-12-28": {
+    "at": "2026-12-14T16:54:54+00:00",
+    "name": "Mountain Duals 26`",
+    "reason": "same-date duplicate of flowrestling:mountain-duals-26:2026-12-28"
+  },
   "trackwrestling:mountaineer-women-s-open:2027-01-09": {
     "at": "2026-10-05T16:38:47+00:00",
     "name": "Mountaineer Women`s Open",
     "reason": "same-date duplicate of flowrestling:gunnison-cowboy-invitational:2027-01-09; college open (Brock 2026-10-05)"
+  },
+  "trackwrestling:mountainside-boys-wrestling-tournament-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:25+00:00",
+    "name": "Mountainside Boys Wrestling Tournament 2026",
+    "reason": "same-date duplicate of flowrestling:mountainside-boys-wrestling-tournament-2026:2026-12-19"
+  },
+  "trackwrestling:mountainside-girls-wrestling-tournament-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:26+00:00",
+    "name": "Mountainside Girls Wrestling Tournament 2026",
+    "reason": "same-date duplicate of flowrestling:mountainside-boys-wrestling-tournament-2026:2026-12-19"
   },
   "trackwrestling:n-e-district-wrestling-tournament:2026-12-17": {
     "at": "2026-12-07T18:39:44+00:00",
@@ -3364,15 +5024,30 @@
     "name": "National Middle School Duals 2026",
     "reason": "same-date duplicate of flowrestling:national-middle-school-duals-2026:2026-11-14"
   },
+  "trackwrestling:nurse-pro-plus-youth-tournament:2026-12-20": {
+    "at": "2026-12-14T16:54:10+00:00",
+    "name": "Nurse Pro Plus Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:nurse-pro-plus-youth-tournament:2026-12-20"
+  },
   "trackwrestling:oac-boys-grade-school-state-duals-2026-27:2026-12-13": {
     "at": "2026-12-07T18:39:43+00:00",
     "name": "OAC Boys Grade School State Duals 2026-27",
     "reason": "same-date duplicate of flowrestling:oac-girls-grade-school-state-duals-2026:2026-12-13"
   },
+  "trackwrestling:oc-rumble-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:27+00:00",
+    "name": "OC RUMBLE 2026",
+    "reason": "same-date duplicate of flowrestling:oc-rumble-2026:2026-12-19"
+  },
   "trackwrestling:octorarra-girls-tournament:2027-01-16": {
     "at": "2026-10-05T16:04:06+00:00",
     "name": "Octorarra Girls Tournament",
     "reason": "same-date duplicate of flowrestling:octorarra-girls-tournament:2027-01-16"
+  },
+  "trackwrestling:ohs-warrior-championship:2026-12-19": {
+    "at": "2026-12-14T16:53:27+00:00",
+    "name": "OHS Warrior Championship",
+    "reason": "same-date duplicate of flowrestling:girls-ohs-warrior-championship:2026-12-19"
   },
   "trackwrestling:onaga-duals-men-2026:2026-12-05": {
     "at": "2026-12-04T02:56:10+00:00",
@@ -3384,10 +5059,100 @@
     "name": "Onaga Duals Women 2026",
     "reason": "same-date duplicate of flowrestling:onaga-duals-2026:2026-12-05"
   },
+  "trackwrestling:orab-duals:2026-12-19": {
+    "at": "2026-12-14T16:53:28+00:00",
+    "name": "Orab Duals",
+    "reason": "same-date duplicate of flowrestling:orab-duals:2026-12-19"
+  },
+  "trackwrestling:oregon-girls-ms-26-27-state:2026-12-19": {
+    "at": "2026-12-14T16:53:29+00:00",
+    "name": "Oregon Girls MS 26-27 State",
+    "reason": "same-date duplicate of flowrestling:oregon-girls-ms-26-27-state:2026-12-19"
+  },
+  "trackwrestling:oregon-trail-county-championship-boys:2026-12-16": {
+    "at": "2026-12-14T16:51:02+00:00",
+    "name": "Oregon Trail County Championship Boys",
+    "reason": "same-date duplicate of flowrestling:oregon-trail-county-championship-boys:2026-12-16"
+  },
+  "trackwrestling:oregon-trail-county-championship-girls:2026-12-16": {
+    "at": "2026-12-14T16:51:03+00:00",
+    "name": "Oregon Trail County Championship Girls",
+    "reason": "same-date duplicate of flowrestling:oregon-trail-county-championship-boys:2026-12-16"
+  },
+  "trackwrestling:orway-tri-state-regional-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:32+00:00",
+    "name": "ORWAY Tri State Regional Tournament",
+    "reason": "same-date duplicate of flowrestling:orway-tri-state-regional-tournament:2026-12-18"
+  },
+  "trackwrestling:osage-jv-boys-tournament:2026-12-14": {
+    "at": "2026-12-14T16:50:58+00:00",
+    "name": "Osage JV Boys Tournament",
+    "reason": "same-date duplicate of flowrestling:osage-jv-boys-tournament:2026-12-14"
+  },
+  "trackwrestling:osage-jv-girls-tournament:2026-12-14": {
+    "at": "2026-12-14T16:50:58+00:00",
+    "name": "Osage JV Girls Tournament",
+    "reason": "same-date duplicate of flowrestling:osage-jv-boys-tournament:2026-12-14"
+  },
+  "trackwrestling:otsego-youth-2026-brayden-sadler:2026-12-20": {
+    "at": "2026-12-14T16:54:11+00:00",
+    "name": "Otsego Youth 2026 (Brayden Sadler)",
+    "reason": "same-date duplicate of flowrestling:otsego-youth-2026-brayden-sadler:2026-12-20"
+  },
+  "trackwrestling:pac-coast-boys-2026:2026-12-28": {
+    "at": "2026-12-14T16:54:55+00:00",
+    "name": "Pac Coast Boys - 2026",
+    "reason": "same-date duplicate of flowrestling:pac-coast-boys-2026:2026-12-28"
+  },
+  "trackwrestling:pac-coast-girls:2026-12-28": {
+    "at": "2026-12-14T16:54:55+00:00",
+    "name": "Pac Coast - Girls",
+    "reason": "same-date duplicate of flowrestling:pac-coast-boys-2026:2026-12-28"
+  },
+  "trackwrestling:pat-weede-memorial-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:33+00:00",
+    "name": "Pat Weede Memorial 2026",
+    "reason": "same-date duplicate of flowrestling:pat-weede-memorial-2026:2026-12-18"
+  },
+  "trackwrestling:pat-weiss-memorial-holiday-extravaganza:2026-12-20": {
+    "at": "2026-12-14T16:54:11+00:00",
+    "name": "Pat Weiss Memorial Holiday Extravaganza",
+    "reason": "same-date duplicate of flowrestling:pat-weiss-memorial-holiday-extravaganza:2026-12-20"
+  },
+  "trackwrestling:pawling-round-robin-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:29+00:00",
+    "name": "Pawling Round Robin 2026",
+    "reason": "same-date duplicate of flowrestling:pawling-round-robin-2026:2026-12-19"
+  },
+  "trackwrestling:peyton-smith-kids-open:2026-12-20": {
+    "at": "2026-12-14T16:54:12+00:00",
+    "name": "Peyton Smith Kids Open",
+    "reason": "same-date duplicate of flowrestling:peyton-smith-kids-open:2026-12-20"
+  },
   "trackwrestling:pioneer-individual-tournament:2027-01-10": {
     "at": "2026-10-05T16:04:06+00:00",
     "name": "Pioneer Individual Tournament",
     "reason": "same-date duplicate of flowrestling:pioneer-individual-tournament:2027-01-10"
+  },
+  "trackwrestling:pirate-ships-n-duels-2026:2026-12-30": {
+    "at": "2026-12-14T16:55:28+00:00",
+    "name": "Pirate Ships N Duels 2026",
+    "reason": "same-date duplicate of flowrestling:pirate-ships-n-duels-2026:2026-12-30"
+  },
+  "trackwrestling:pomeroy-christmas-tournament-2026-boys:2026-12-19": {
+    "at": "2026-12-14T16:53:30+00:00",
+    "name": "Pomeroy Christmas Tournament 2026-Boys",
+    "reason": "same-date duplicate of flowrestling:pomeroy-christmas-tournament-2026-boys:2026-12-19"
+  },
+  "trackwrestling:pomeroy-christmas-tournament-2026-girls:2026-12-19": {
+    "at": "2026-12-14T16:53:31+00:00",
+    "name": "Pomeroy Christmas Tournament 2026-Girls",
+    "reason": "same-date duplicate of flowrestling:pomeroy-christmas-tournament-2026-boys:2026-12-19"
+  },
+  "trackwrestling:port-chester-jv-tournament-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:59+00:00",
+    "name": "Port Chester JV Tournament 2026",
+    "reason": "same-date duplicate of flowrestling:port-chester-jv-tournament-2026:2026-12-18"
   },
   "trackwrestling:pratt-boys-invitational:2026-12-05": {
     "at": "2026-11-25T13:42:48+00:00",
@@ -3399,20 +5164,150 @@
     "name": "Pratt Girls Invitational",
     "reason": "invitational"
   },
+  "trackwrestling:pride-of-iowa-tournament-boys:2026-12-18": {
+    "at": "2026-12-14T16:52:00+00:00",
+    "name": "Pride of Iowa Tournament - Boys",
+    "reason": "same-date duplicate of flowrestling:pride-of-iowa-tournament-boys:2026-12-18"
+  },
+  "trackwrestling:pride-of-iowa-tournament-girls:2026-12-17": {
+    "at": "2026-12-14T16:51:08+00:00",
+    "name": "Pride of Iowa Tournament- Girls",
+    "reason": "same-date duplicate of flowrestling:pride-of-iowa-tournament-girls:2026-12-17"
+  },
+  "trackwrestling:psd-middle-school-wrestling-championship:2026-12-17": {
+    "at": "2026-12-14T16:51:09+00:00",
+    "name": "PSD Middle School Wrestling Championship",
+    "reason": "same-date duplicate of flowrestling:psd-middle-school-wrestling-championship:2026-12-17"
+  },
+  "trackwrestling:queen-of-sparta-snowbrawl:2026-12-29": {
+    "at": "2026-12-14T16:55:15+00:00",
+    "name": "Queen of Sparta Snowbrawl",
+    "reason": "same-date duplicate of flowrestling:queen-of-sparta-snowbrawl:2026-12-29"
+  },
+  "trackwrestling:queen-of-the-east:2026-12-19": {
+    "at": "2026-12-14T16:53:31+00:00",
+    "name": "Queen of the East",
+    "reason": "same-date duplicate of flowrestling:queen-of-the-east:2026-12-19"
+  },
+  "trackwrestling:queen-of-the-mat:2026-12-22": {
+    "at": "2026-12-14T16:54:29+00:00",
+    "name": "Queen of the Mat",
+    "reason": "same-date duplicate of flowrestling:queen-of-the-mat:2026-12-22"
+  },
+  "trackwrestling:queensbury-jv-girls-holiday-tournament:2026-12-28": {
+    "at": "2026-12-14T16:55:00+00:00",
+    "name": "Queensbury jv  girls Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:2026-queensbury-jv-holiday-tournament:2026-12-28"
+  },
   "trackwrestling:raider-invitational-jv:2026-12-12": {
     "at": "2026-09-22T11:20:11+00:00",
     "name": "Raider Invitational JV",
     "reason": "invitational"
+  },
+  "trackwrestling:raytown-schools-2026-holiday-tournament-girls:2026-12-18": {
+    "at": "2026-12-14T16:51:34+00:00",
+    "name": "Raytown Schools 2026 Holiday Tournament (Girls)",
+    "reason": "same-date duplicate of flowrestling:raytown-schools-2026-holiday-tournament-girls:2026-12-18"
+  },
+  "trackwrestling:raytown-south-2026-holiday-tournament-boys:2026-12-18": {
+    "at": "2026-12-14T16:51:34+00:00",
+    "name": "Raytown South 2026 Holiday Tournament (Boys)",
+    "reason": "same-date duplicate of flowrestling:raytown-schools-2026-holiday-tournament-girls:2026-12-18"
+  },
+  "trackwrestling:reindeer-round-up-gv:2026-12-19": {
+    "at": "2026-12-14T16:53:33+00:00",
+    "name": "Reindeer Round-Up: GV",
+    "reason": "same-date duplicate of flowrestling:reindeer-round-up-gv:2026-12-19"
+  },
+  "trackwrestling:reindeer-round-up-jv-boys:2026-12-18": {
+    "at": "2026-12-14T16:52:00+00:00",
+    "name": "Reindeer Round-Up-JV Boys",
+    "reason": "same-date duplicate of flowrestling:reindeer-round-up-jv-boys:2026-12-18"
+  },
+  "trackwrestling:reindeer-round-up-jv-girls:2026-12-18": {
+    "at": "2026-12-14T16:52:01+00:00",
+    "name": "Reindeer Round-Up-JV Girls",
+    "reason": "same-date duplicate of flowrestling:reindeer-round-up-jv-boys:2026-12-18"
+  },
+  "trackwrestling:reindeer-roundup-bv:2026-12-19": {
+    "at": "2026-12-14T16:53:34+00:00",
+    "name": "Reindeer Roundup-BV",
+    "reason": "same-date duplicate of flowrestling:reindeer-round-up-gv:2026-12-19"
+  },
+  "trackwrestling:rock-youth-night:2026-12-17": {
+    "at": "2026-12-14T16:51:09+00:00",
+    "name": "Rock Youth Night",
+    "reason": "same-date duplicate of flowrestling:rock-youth-night:2026-12-17"
   },
   "trackwrestling:rose-city-championship-2026:2026-12-11": {
     "at": "2026-10-05T16:04:03+00:00",
     "name": "Rose City Championship 2026",
     "reason": "same-date duplicate of flowrestling:rose-city-championship-2026:2026-12-11"
   },
+  "trackwrestling:royal-lady-wrestling-tournament:2026-12-30": {
+    "at": "2026-12-14T16:55:29+00:00",
+    "name": "Royal Lady Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:royal-lady-wrestling-tournament:2026-12-30"
+  },
+  "trackwrestling:rumble-on-the-range:2026-12-18": {
+    "at": "2026-12-14T16:51:35+00:00",
+    "name": "Rumble On The Range",
+    "reason": "same-date duplicate of flowrestling:rumble-on-the-range:2026-12-18"
+  },
+  "trackwrestling:rumble-on-the-river-boys:2026-12-22": {
+    "at": "2026-12-14T16:54:30+00:00",
+    "name": "Rumble on the River Boys",
+    "reason": "same-date duplicate of flowrestling:rumble-on-the-river-boys:2026-12-22"
+  },
+  "trackwrestling:rumble-on-the-river-girls:2026-12-22": {
+    "at": "2026-12-14T16:54:31+00:00",
+    "name": "Rumble on the River Girls",
+    "reason": "same-date duplicate of flowrestling:rumble-on-the-river-boys:2026-12-22"
+  },
   "trackwrestling:scwc-boys-wrestling-tournament:2026-11-22": {
     "at": "2026-09-22T11:11:32+00:00",
     "name": "SCWC Boys Wrestling Tournament",
     "reason": "duplicate of Flo listing, same date"
+  },
+  "trackwrestling:season-s-beatings:2026-12-19": {
+    "at": "2026-12-14T16:53:35+00:00",
+    "name": "Season`s Beatings",
+    "reason": "same-date duplicate of pywrestling:seasons-beatings-holiday-tournament:2026-12-19"
+  },
+  "trackwrestling:sep-jeff-evans-jv-duals-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:35+00:00",
+    "name": "SEP Jeff Evans JV Duals - 2026",
+    "reason": "same-date duplicate of flowrestling:sep-jeff-evans-jv-duals-2026:2026-12-19"
+  },
+  "trackwrestling:shamrock-wrestling-tournament-girls:2026-12-19": {
+    "at": "2026-12-14T16:53:37+00:00",
+    "name": "Shamrock Wrestling Tournament-Girls",
+    "reason": "same-date duplicate of flowrestling:shamrock-wrestling-tournament-girls:2026-12-19"
+  },
+  "trackwrestling:shamrock-wrestling-tournament:2026-12-19": {
+    "at": "2026-12-14T16:53:36+00:00",
+    "name": "Shamrock Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:shamrock-wrestling-tournament-girls:2026-12-19"
+  },
+  "trackwrestling:shenandoah-elks-youth-tournament:2026-12-27": {
+    "at": "2026-12-14T16:54:47+00:00",
+    "name": "Shenandoah Elks Youth Tournament",
+    "reason": "same-date duplicate of flowrestling:shenandoah-elks-youth-tournament:2026-12-27"
+  },
+  "trackwrestling:sioux-valley-cossack-class:2026-12-20": {
+    "at": "2026-12-14T16:54:12+00:00",
+    "name": "Sioux Valley Cossack Class",
+    "reason": "same-date duplicate of flowrestling:cossack-clash-2026:2026-12-20"
+  },
+  "trackwrestling:sutton-duals-2026:2026-12-22": {
+    "at": "2026-12-14T16:54:31+00:00",
+    "name": "Sutton Duals 2026",
+    "reason": "same-date duplicate of flowrestling:sutton-duals-2026:2026-12-22"
+  },
+  "trackwrestling:swowca-2026:2026-12-19": {
+    "at": "2026-12-14T16:52:06+00:00",
+    "name": "SWOWCA 2026",
+    "reason": "same-date duplicate of flowrestling:swowca-2026:2026-12-19"
   },
   "trackwrestling:tce-wrestling-championship:2026-12-10": {
     "at": "2026-09-22T11:11:33+00:00",
@@ -3424,15 +5319,70 @@
     "name": "Testing Dual - No entry allowed",
     "reason": "test listing"
   },
+  "trackwrestling:texas-ladies-outlaw:2027-01-01": {
+    "at": "2026-12-14T16:55:32+00:00",
+    "name": "Texas Ladies Outlaw",
+    "reason": "same-date duplicate of flowrestling:texas-ladies-outlaw:2027-01-01"
+  },
+  "trackwrestling:texas-outlaw:2027-01-01": {
+    "at": "2026-12-14T16:55:33+00:00",
+    "name": "Texas Outlaw",
+    "reason": "same-date duplicate of flowrestling:texas-ladies-outlaw:2027-01-01"
+  },
   "trackwrestling:the-brittany-david-invitational:2026-12-28": {
     "at": "2026-10-05T16:03:52+00:00",
     "name": "The Brittany David Invitational",
     "reason": "invitational"
   },
+  "trackwrestling:the-ultimate-warrior-wrestling:2026-12-29": {
+    "at": "2026-12-14T16:55:16+00:00",
+    "name": "The ULTIMATE WARRIOR Wrestling",
+    "reason": "same-date duplicate of flowrestling:the-ultimate-warrior-wrestling:2026-12-29"
+  },
+  "trackwrestling:the-ultimate-warriorher:2026-12-29": {
+    "at": "2026-12-14T16:55:17+00:00",
+    "name": "The ULTIMATE WARRIORHER",
+    "reason": "same-date duplicate of flowrestling:the-ultimate-warrior-wrestling:2026-12-29"
+  },
+  "trackwrestling:thwc-beast-of-the-northeast:2026-12-20": {
+    "at": "2026-12-14T16:54:13+00:00",
+    "name": "THWC Beast of the Northeast",
+    "reason": "same-date duplicate of flowrestling:thwc-beast-of-the-northeast:2026-12-20"
+  },
+  "trackwrestling:tiger-holiday-classic-2026:2026-12-21": {
+    "at": "2026-12-14T16:54:17+00:00",
+    "name": "Tiger Holiday Classic 2026",
+    "reason": "same-date duplicate of flowrestling:tiger-holiday-classic-2026:2026-12-21"
+  },
+  "trackwrestling:tiger-holiday-classic-women-s-2026:2026-12-22": {
+    "at": "2026-12-14T16:54:32+00:00",
+    "name": "Tiger Holiday Classic Women`s 2026",
+    "reason": "same-date duplicate of flowrestling:tiger-holiday-classic-women-s-2026:2026-12-22"
+  },
+  "trackwrestling:tiger-open-boys:2026-12-19": {
+    "at": "2026-12-14T16:53:39+00:00",
+    "name": "Tiger Open(Boys)",
+    "reason": "same-date duplicate of flowrestling:tiger-open-boys:2026-12-19"
+  },
+  "trackwrestling:tiger-open-girls:2026-12-19": {
+    "at": "2026-12-14T16:53:39+00:00",
+    "name": "Tiger Open(Girls)",
+    "reason": "same-date duplicate of flowrestling:tiger-open-boys:2026-12-19"
+  },
   "trackwrestling:tigress-scuffle-2027:2027-01-16": {
     "at": "2026-10-05T16:04:06+00:00",
     "name": "Tigress Scuffle 2027",
     "reason": "same-date duplicate of flowrestling:tigress-scuffle-2027:2027-01-16"
+  },
+  "trackwrestling:tri-state-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:36+00:00",
+    "name": "Tri-State 2026",
+    "reason": "same-date duplicate of flowrestling:tri-state-2026:2026-12-18"
+  },
+  "trackwrestling:trojan-challenge-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:14+00:00",
+    "name": "Trojan Challenge 2026",
+    "reason": "same-date duplicate of flowrestling:trojan-challenge-2026:2026-12-20"
   },
   "trackwrestling:tryon-athletic-woman-s-wrestling-classic:2026-11-14": {
     "at": "2026-10-05T16:04:02+00:00",
@@ -3453,6 +5403,21 @@
     "at": "2026-10-12T16:46:31+00:00",
     "name": "TSSAA Middle School Girls Sectional 2",
     "reason": "same-date duplicate of flowrestling:tssaa-middle-school-girls-sectional-2:2026-12-09"
+  },
+  "trackwrestling:turner-ashby-holiday-tournament:2026-12-18": {
+    "at": "2026-12-14T16:51:36+00:00",
+    "name": "Turner Ashby Holiday Tournament",
+    "reason": "same-date duplicate of flowrestling:turner-ashby-holiday-tournament:2026-12-18"
+  },
+  "trackwrestling:ucwl-multi-team-bel-air:2026-12-19": {
+    "at": "2026-12-14T16:53:40+00:00",
+    "name": "UCWL Multi-Team Bel Air",
+    "reason": "same-date duplicate of flowrestling:ucwl-multi-team-bel-air:2026-12-19"
+  },
+  "trackwrestling:ucwl-multi-team-hdg:2026-12-27": {
+    "at": "2026-12-14T16:54:47+00:00",
+    "name": "UCWL Multi-Team HdG",
+    "reason": "same-date duplicate of flowrestling:ucwl-multi-team-hdg:2026-12-27"
   },
   "trackwrestling:uhsaa-1a-boys-division-a:2027-01-30": {
     "at": "2026-09-22T11:20:59+00:00",
@@ -3724,10 +5689,80 @@
     "name": "UIL Girls District 9-6A",
     "reason": "duplicate of flowrestling:uil-girls-district-9-6a:2027-01-30"
   },
+  "trackwrestling:valley-achs-jhs-uhs-ms-meet:2026-12-17": {
+    "at": "2026-12-14T16:51:10+00:00",
+    "name": "Valley / ACHS / JHS / UHS MS Meet",
+    "reason": "same-date duplicate of flowrestling:valley-achs-jhs-uhs-ms-meet:2026-12-17"
+  },
+  "trackwrestling:valley-city-girls-holiday-tournament-26:2026-12-18": {
+    "at": "2026-12-14T16:52:02+00:00",
+    "name": "Valley City Girls Holiday Tournament 26",
+    "reason": "same-date duplicate of flowrestling:valley-city-girls-holiday-tournament-26:2026-12-18"
+  },
+  "trackwrestling:valley-city-holiday-tournament-26:2026-12-19": {
+    "at": "2026-12-14T16:53:41+00:00",
+    "name": "Valley City Holiday Tournament 26",
+    "reason": "same-date duplicate of flowrestling:valley-city-holiday-tournament-26:2026-12-19"
+  },
+  "trackwrestling:wahoo-champion-of-champions-2026:2026-12-20": {
+    "at": "2026-12-14T16:54:15+00:00",
+    "name": "Wahoo Champion of Champions 2026",
+    "reason": "same-date duplicate of flowrestling:wahoo-champion-of-champions-2026:2026-12-20"
+  },
+  "trackwrestling:walt-and-trudy-currie-jv-tournament:2026-12-19": {
+    "at": "2026-12-14T16:53:41+00:00",
+    "name": "Walt and Trudy Currie JV Tournament",
+    "reason": "same-date duplicate of flowrestling:walt-and-trudy-currie-jv-tournament:2026-12-19"
+  },
+  "trackwrestling:war-eagle-girls-and-jv-classic:2026-12-18": {
+    "at": "2026-12-14T16:52:02+00:00",
+    "name": "War Eagle Girls and JV Classic",
+    "reason": "same-date duplicate of flowrestling:war-eagle-girls-and-jv-classic:2026-12-18"
+  },
+  "trackwrestling:war-of-the-roses-2026:2026-12-19": {
+    "at": "2026-12-14T16:53:42+00:00",
+    "name": "War of the Roses 2026",
+    "reason": "same-date duplicate of flowrestling:war-of-the-roses-2026:2026-12-19"
+  },
+  "trackwrestling:warrior-classic-2026:2026-12-18": {
+    "at": "2026-12-14T16:51:37+00:00",
+    "name": "Warrior Classic 2026",
+    "reason": "same-date duplicate of flowrestling:warrior-classic-2026:2026-12-18"
+  },
+  "trackwrestling:west-lyon-youtth-tournament:2026-12-29": {
+    "at": "2026-12-14T16:55:17+00:00",
+    "name": "West Lyon Youtth Tournament",
+    "reason": "same-date duplicate of flowrestling:west-lyon-youtth-tournament:2026-12-29"
+  },
+  "trackwrestling:west-marshall-tournament-2-ms-boys:2026-12-18": {
+    "at": "2026-12-14T16:52:03+00:00",
+    "name": "West Marshall Tournament #2 - MS Boys",
+    "reason": "same-date duplicate of flowrestling:west-marshall-tournament-2-ms-boys:2026-12-18"
+  },
+  "trackwrestling:wh-little-eagles-wrestling-tournament:2026-12-20": {
+    "at": "2026-12-14T16:54:15+00:00",
+    "name": "WH Little Eagles Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:wh-little-eagles-wrestling-tournament:2026-12-20"
+  },
+  "trackwrestling:whitney-jv-classic-19th-annual:2026-12-19": {
+    "at": "2026-12-14T16:53:43+00:00",
+    "name": "Whitney JV Classic- 19th Annual",
+    "reason": "same-date duplicate of flowrestling:whitney-jv-classic-19th-annual:2026-12-19"
+  },
   "trackwrestling:willadsen-jv-invite:2027-01-30": {
     "at": "2026-09-22T11:20:13+00:00",
     "name": "Willadsen JV Invite",
     "reason": "invitational"
+  },
+  "trackwrestling:wolf-pack-beginners-wrestling-tournament:2026-12-20": {
+    "at": "2026-12-14T16:54:16+00:00",
+    "name": "Wolf Pack Beginners Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:wolf-pack-beginners-wrestling-tournament:2026-12-20"
+  },
+  "trackwrestling:women-s-clash-at-the-creek-2026:2026-12-23": {
+    "at": "2026-12-14T16:54:36+00:00",
+    "name": "Women`s Clash at the Creek 2026",
+    "reason": "same-date duplicate of flowrestling:women-s-clash-at-the-creek-2026:2026-12-23"
   },
   "trackwrestling:yellowjacket-open:2026-11-07": {
     "at": "2026-10-05T16:03:52+00:00",
