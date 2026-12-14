@@ -1,12 +1,56 @@
-"""Flo collector tests against a saved API response."""
+"""Flo collector tests against a saved page of the schedule API."""
 import json
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
+import requests
 
 from iwpipe.collectors import flowrestling
 
-FIXTURE = Path(__file__).resolve().parent.parent / "fixtures" / "flowrestling-pa.json"
+FIXTURE = Path(__file__).resolve().parent.parent / "fixtures" / "flowrestling-schedule.json"
+ARCHIVED = Path(__file__).resolve().parent.parent / "fixtures" / "flowrestling-event-hub.json"
+TODAY = date(2026, 12, 14)
+
+
+def _row(core, name, place="Erie High School · Erie, PA", start="2026-12-19T15:00:00+0000"):
+    return {
+        "type": "table:row", "action": {"type": "link", "url": f"/events/{core}-some-slug"},
+        "cells": [{"type": "table:cell", "key": "event-details", "data": {
+            "type": "text", "text": name, "subText": place,
+            "textParts": {"startDateTime": start, "startTimeTbd": False}}}],
+    }
+
+
+def _page(rows, following=None):
+    links = [{"type": "link", "url": following}] if following else []
+    return {"type": "partial:schedule", "data": [{"items": [{"type": "table", "rows": rows}, *links]}]}
+
+
+class Response:
+    def __init__(self, payload, status=200):
+        self._payload, self.status_code = payload, status
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code} error")
+
+    def json(self):
+        return self._payload
+
+
+class Session:
+    """Answers each get with the next of `replies`, or calls it with the url."""
+
+    def __init__(self, replies):
+        self.replies, self.urls = replies, []
+
+    def get(self, url, headers=None, params=None, timeout=None):
+        self.urls.append(url)
+        reply = self.replies(url) if callable(self.replies) else self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply if isinstance(reply, Response) else Response(reply)
 
 
 @pytest.fixture(scope="module")
@@ -14,93 +58,167 @@ def events():
     return flowrestling.collect(None, fixture=FIXTURE)
 
 
-def test_parses_the_saved_response(events):
-    assert events
+# --- The saved page ---------------------------------------------------------------
+
+def test_reads_the_saved_page(events):
+    event = next(e for e in events if e["name"] == "WIAA Santa Slam")
+    assert event["date"] == "2026-12-19T18:00:00Z"
+    assert event["venue"] == "Juanita High School"
+    assert event["address"] == "Juanita High School, Kirkland, WA"
+    assert event["region"] == "WA"
+    assert event["sourceUrl"] == "https://www.flowrestling.org/nextgen/events/16559482/information"
 
 
-def test_multi_day_events_appear_once(events):
-    """The API repeats an event once per day; only one record should be made."""
-    raw = json.loads(FIXTURE.read_text())
-    assert len(events) < len(raw)
-    names = [e["name"] for e in events]
-    assert len(names) == len(set(names))
-
-
-def test_coordinates_come_from_the_api(events):
-    """These events need no geocoding, unlike the scraped sources."""
-    for event in events:
-        assert event["location"]["latitude"]
-        assert event["location"]["longitude"]
-
-
-def test_timestamps_are_utc(events):
-    for event in events:
-        assert event["date"].endswith("Z")
-
-
-def test_address_is_comma_separated(events):
-    for event in events:
-        assert event["address"].count(",") >= 1
+def test_a_listing_without_a_venue_gets_no_address(events):
+    """Its city would geocode to a pin where nothing is happening."""
+    event = next(e for e in events if e["name"] == "Redwood River Riot")
+    assert not event["address"]
+    assert event["region"] == "MN"
+    assert "no venue published by FloWrestling" in event["review"]["notes"]
 
 
 def test_divisions_are_flagged_as_unknown(events):
-    """Flo does not publish age divisions, so every event needs review."""
     for event in events:
         assert any("divisions" in n for n in event["review"]["notes"])
 
 
-def test_flo_branded_placeholder_is_not_used_as_a_logo(events):
-    """Their generic still is Flo's mark, not the event's."""
-    for event in events:
-        assert "Wrestling-Logo-Overlay" not in (event.get("logoUrl") or "")
+# --- Paging and the window ----------------------------------------------------------
+
+def test_paging_follows_the_link_not_the_row_count():
+    path = flowrestling.DAY_PATH.format(day="2026-12-19")
+    session = Session([_page([_row(1, "A")], path + "?offset=100"), _page([], path + "?offset=200"), _page([_row(2, "B")])])
+    assert [i["name"] for i in flowrestling.fetch_day(session, date(2026, 12, 19))] == ["A", "B"]
+    assert session.urls[1:] == [flowrestling.API_HOST + path + "?offset=100", flowrestling.API_HOST + path + "?offset=200"]
 
 
-def test_details_are_not_fetched_for_names_set_aside(monkeypatch, tmp_path):
-    """A dual meet, an invitational or a placeholder never reaches the directory, so its
-    event-hub record is not worth a request: half the national listing is duals."""
-    from datetime import datetime, timedelta, timezone
-
-    soon = (datetime.now(timezone.utc) + timedelta(days=10)).strftime("%Y-%m-%dT15:00:00.000Z")
-    listing = [
-        {"id": "1", "name": "Alta @ Bountiful", "startTime": soon,
-         "url": "https://www.flowrestling.org/nextgen/events/111/information"},
-        {"id": "2", "name": "Air Force vs Army", "startTime": soon,
-         "url": "https://www.flowrestling.org/nextgen/events/222/information"},
-        {"id": "3", "name": "CANCELLED Beast of the East", "startTime": soon,
-         "url": "https://www.flowrestling.org/nextgen/events/333/information"},
-        {"id": "4", "name": "Beast of the East", "startTime": soon,
-         "url": "https://www.flowrestling.org/nextgen/events/444/information"},
-        {"id": "5", "name": "Falcon JV Invite", "startTime": soon,
-         "url": "https://www.flowrestling.org/nextgen/events/555/information"},
-    ]
-    asked = []
-
-    def fake_detail(session, core_id, cache=None):
-        asked.append(core_id)
-        return {"eventContact": {"email": "beast@example.com", "name": "Beast Staff"}}
-
-    monkeypatch.setattr(flowrestling, "enumerate_all", lambda session: listing)
-    monkeypatch.setattr(flowrestling, "fetch_detail", fake_detail)
-    monkeypatch.setattr(flowrestling, "DETAIL_CACHE_PATH", tmp_path / "flo-details.json")
-
-    events = {e["name"]: e for e in flowrestling.collect(None)}
-
-    assert asked == ["444"]
-    assert events["Beast of the East"]["contact"]["email"] == "beast@example.com"
-    for name in ("Alta @ Bountiful", "Air Force vs Army", "CANCELLED Beast of the East", "Falcon JV Invite"):
-        assert "event details not fetched, set aside by name" in events[name]["review"]["notes"], name
+def test_a_not_found_layout_is_an_error_not_an_empty_day():
+    """The API answers 200 with another layout when it does not know the request."""
+    with pytest.raises(RuntimeError, match="API has changed"):
+        flowrestling.fetch_day(Session([{"type": "layout:multiple-sections", "sections": []}]), TODAY)
 
 
-def test_expired_cache_entries_nobody_asked_for_are_pruned():
-    from datetime import datetime, timedelta, timezone
+def test_rows_that_cannot_be_read_are_an_error():
+    with pytest.raises(RuntimeError, match="API has changed"):
+        flowrestling.fetch_day(Session([_page([{"type": "table:row", "cells": []}])]), TODAY)
 
+
+def test_a_multi_day_event_is_listed_once():
+    session = Session(lambda url: _page([_row(1, "Two Day Open")] if "2026-12-19" in url or "2026-12-20" in url else []))
+    assert [i["name"] for i in flowrestling.enumerate_all(session, TODAY)] == ["Two Day Open"]
+
+
+def test_window_drops_past_and_far_future(monkeypatch, tmp_path):
     now = datetime.now(timezone.utc)
-    old = (now - timedelta(days=40)).isoformat(timespec="seconds")
-    fresh = (now - timedelta(days=2)).isoformat(timespec="seconds")
-    cache = {
-        "1": {"fetchedAt": old, "data": {}},     # expired, not wanted: gone
-        "2": {"fetchedAt": old, "data": {}},     # expired but wanted: kept (refetched by collect)
-        "3": {"fetchedAt": fresh, "data": {}},   # fresh, not wanted: kept until it expires
+
+    def item(name, days):
+        start = (now + timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S+0000")
+        return flowrestling._item(_row(abs(days), name, start=start))
+
+    monkeypatch.setattr(flowrestling, "enumerate_all", lambda s: [item("Past", -5), item("Soon", 30), item("Far", 900)])
+    monkeypatch.setattr(flowrestling, "DETAIL_ARCHIVE_PATH", tmp_path / "none.json")
+    assert [e["name"] for e in flowrestling.collect(None)] == ["Soon"]
+
+
+def test_a_page_that_times_out_is_tried_again():
+    session = Session([requests.ReadTimeout("slow"), Response({}, 503), {"ok": True}])
+    assert flowrestling._get(session, "https://x/y") == {"ok": True}
+
+
+def test_a_page_that_never_answers_still_fails():
+    with pytest.raises(requests.ReadTimeout):
+        flowrestling._get(Session(lambda url: requests.ReadTimeout("slow")), "https://x/y")
+
+
+def test_a_404_is_not_tried_again():
+    session = Session(lambda url: Response({}, 404))
+    with pytest.raises(requests.HTTPError):
+        flowrestling._get(session, "https://x/y")
+    assert len(session.urls) == 1
+
+
+# --- The archive ------------------------------------------------------------------
+
+def test_an_archived_event_keeps_its_id_contact_and_place(monkeypatch, tmp_path):
+    detail = json.loads(ARCHIVED.read_text())["data"]
+    archive = tmp_path / "flo-details.json"
+    archive.write_text(json.dumps({"7": {"fetchedAt": "2020-01-01T00:00:00+00:00", "data": {**detail, "id": "2abc"}}}))
+    monkeypatch.setattr(flowrestling, "DETAIL_ARCHIVE_PATH", archive)
+    monkeypatch.setattr(flowrestling, "enumerate_all", lambda s: [flowrestling._item(_row(7, "Known", place="Monroeville Convention Center · Monroeville, PA")), flowrestling._item(_row(8, "New"))])
+    monkeypatch.setattr(flowrestling, "_in_window", lambda item, now: True)
+    before = archive.read_text()
+
+    known, new = flowrestling.collect(None)
+
+    assert known["floId"] == "2abc"
+    assert known["contact"]["email"] == detail["eventContact"]["email"]
+    assert known["location"] == {"latitude": 40.4326759, "longitude": -79.7911664}
+    assert not new["contact"].get("email")
+    assert new["floId"] > known["floId"], "a new listing must not take a known event's key"
+    assert archive.read_text() == before, "the records cannot be fetched again"
+
+
+def test_the_archive_fills_in_a_place_the_listing_no_longer_has():
+    detail = {"location": {"name": "Allen High School", "address": {"city": "Allen", "state": "TX"}}}
+    for place in ("Allen, US", "Allen High School · Allen, US"):
+        event = flowrestling._to_event(flowrestling._item(_row(1, "Texas Outlaw", place=place)), detail)
+        assert (event["address"], event["region"]) == ("Allen High School, Allen, TX", "TX")
+
+
+def test_an_event_that_moved_drops_its_archived_place():
+    detail = json.loads(ARCHIVED.read_text())["data"]
+    event = flowrestling._to_event(flowrestling._item(_row(1, "Moved", place="New Gym · Erie, PA")), detail)
+    assert event["address"] == "New Gym, Erie, PA"
+    assert not event["location"], "the old coordinates are the old gym"
+    assert event["contact"]["email"] == detail["eventContact"]["email"]
+
+
+def test_a_damaged_archive_stops_the_run(monkeypatch, tmp_path):
+    archive = tmp_path / "flo-details.json"
+    archive.write_text("{")
+    monkeypatch.setattr(flowrestling, "DETAIL_ARCHIVE_PATH", archive)
+    with pytest.raises(ValueError):
+        flowrestling.collect(None)
+
+
+# --- Matching a Trackwrestling row ---------------------------------------------------
+
+def _find(listed, name, region="PA", address="Gym, 1 Main St, Erie, PA 16501"):
+    session = Session(lambda url: _page(listed if "2026-12-19" in url else []))
+    return flowrestling.Matcher(session).find(name, "2026-12-19", region, address)
+
+
+def test_match_needs_the_place_and_the_name():
+    listed = [_row(1, "Hurst Classic")]
+    assert _find(listed, "2026 Hurst Classic")["coreId"] == "1"
+    assert _find(listed, "2026 Hurst Classic", region="IA") is None
+    assert _find(listed, "Totally Different Event") is None
+
+
+def test_a_generic_name_only_matches_in_the_same_city():
+    listed = [_row(1, "Girls Tournament")]
+    assert _find(listed, "Osage JV Girls Tournament", address="Gym, Pittsburgh, PA 15106") is None
+    assert _find(listed, "Osage JV Girls Tournament") is not None
+
+
+def test_each_day_is_read_once():
+    session = Session(lambda url: _page([]))
+    matcher = flowrestling.Matcher(session)
+    matcher.find("A Classic", "2026-12-19", "PA", "")
+    matcher.find("B Classic", "2026-12-19", "PA", "")
+    assert len(session.urls) == 3
+
+
+def test_flo_being_down_is_not_read_as_no_match():
+    with pytest.raises(requests.HTTPError):
+        flowrestling.Matcher(Session(lambda url: Response({}, 404))).find("A Classic", "2026-12-19", "PA", "")
+
+
+def test_swapped_coordinates_are_put_right_and_garbage_is_dropped():
+    from iwpipe.collectors.flowrestling import _coordinates
+
+    assert _coordinates({"latitude": -106.258236, "longitude": 31.793335}) == {
+        "latitude": 31.793335, "longitude": -106.258236,
     }
-    flowrestling._prune_detail_cache(cache, {"2"}, now)
-    assert sorted(cache) == ["2", "3"]
+    assert _coordinates({"latitude": 40.1, "longitude": -79.4}) == {"latitude": 40.1, "longitude": -79.4}
+    assert _coordinates({"latitude": 500, "longitude": 500}) is None
+    assert _coordinates(None) is None

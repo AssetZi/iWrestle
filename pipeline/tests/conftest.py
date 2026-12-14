@@ -8,7 +8,8 @@ import pytest
 
 @pytest.fixture(autouse=True)
 def _no_network_pauses(monkeypatch):
-    """The Flo collector pauses between live detail requests; tests never make any."""
+    """The Flo collector pauses between live requests; tests never make any."""
     from iwpipe.collectors import flowrestling
 
-    monkeypatch.setattr(flowrestling, "DETAIL_PAUSE_SECONDS", 0)
+    monkeypatch.setattr(flowrestling, "PAUSE_SECONDS", 0)
+    monkeypatch.setattr(flowrestling, "RETRY_WAITS", (0, 0))

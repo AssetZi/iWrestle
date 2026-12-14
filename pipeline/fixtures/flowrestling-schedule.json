@@ -1,0 +1,1145 @@
+{
+ "httpStatus": 200,
+ "seo": null,
+ "type": "partial:schedule",
+ "data": [
+  {
+   "id": "schedule-2026-12-19",
+   "type": "collection",
+   "style": "standard:regular-font",
+   "title": "December 19, 2026",
+   "subtitle1": null,
+   "subtitle2": null,
+   "label1": null,
+   "description": null,
+   "footer1": null,
+   "previewVideoMetadata": null,
+   "previewImage": null,
+   "action": null,
+   "analytics": null,
+   "itemsStyle": "multi-style",
+   "items": [
+    {
+     "id": "table-2026-12-19",
+     "type": "table",
+     "style": "schedule",
+     "caption": null,
+     "title": null,
+     "subtitle": null,
+     "headers": {
+      "id": "table-header-2026-12-19",
+      "type": "table:header",
+      "style": "standard",
+      "action": null,
+      "cells": [
+       {
+        "id": "id-header-cell-0",
+        "type": "table:header-cell",
+        "style": "standard",
+        "data": {
+         "id": "id-cell-data-0",
+         "type": "text",
+         "text": "Event Details",
+         "subText": null,
+         "textParts": null,
+         "style": "standard",
+         "subTextStyle": "standard"
+        },
+        "key": "event-details",
+        "sticky": false,
+        "highlight": false
+       },
+       {
+        "id": "id-header-cell-1",
+        "type": "table:header-cell",
+        "style": "standard",
+        "data": {
+         "id": "id-cell-data-1",
+         "type": "text",
+         "text": "Time",
+         "subText": null,
+         "textParts": null,
+         "style": "standard",
+         "subTextStyle": "standard"
+        },
+        "key": "time",
+        "sticky": false,
+        "highlight": false
+       },
+       {
+        "id": "id-header-cell-2",
+        "type": "table:header-cell",
+        "style": "standard",
+        "data": {
+         "id": "id-cell-data-2",
+         "type": "text",
+         "text": "",
+         "subText": null,
+         "textParts": null,
+         "style": "standard",
+         "subTextStyle": "standard"
+        },
+        "key": "favorite",
+        "sticky": false,
+        "highlight": false
+       },
+       {
+        "id": "id-header-cell-3",
+        "type": "table:header-cell",
+        "style": "standard",
+        "data": {
+         "id": "id-cell-data-3",
+         "type": "text",
+         "text": "Event",
+         "subText": null,
+         "textParts": null,
+         "style": "standard",
+         "subTextStyle": "standard"
+        },
+        "key": "event",
+        "sticky": false,
+        "highlight": false
+       },
+       {
+        "id": "id-header-cell-4",
+        "type": "table:header-cell",
+        "style": "standard",
+        "data": {
+         "id": "id-cell-data-4",
+         "type": "text",
+         "text": "Location",
+         "subText": null,
+         "textParts": null,
+         "style": "standard",
+         "subTextStyle": "standard"
+        },
+        "key": "location",
+        "sticky": false,
+        "highlight": false
+       },
+       {
+        "id": "id-header-cell-5",
+        "type": "table:header-cell",
+        "style": "standard",
+        "data": {
+         "id": "id-cell-data-5",
+         "type": "text",
+         "text": "Streaming",
+         "subText": null,
+         "textParts": null,
+         "style": "standard",
+         "subTextStyle": "standard"
+        },
+        "key": "streaming",
+        "sticky": false,
+        "highlight": false
+       }
+      ]
+     },
+     "rows": [
+      {
+       "id": "table-row-1",
+       "type": "table:row",
+       "style": "standard",
+       "action": {
+        "id": "non-unique-id",
+        "type": "link",
+        "title": null,
+        "url": "/events/16318660-2026-george-bossi-holiday-tournament",
+        "style": "open",
+        "nextStyle": null,
+        "nodeId": null,
+        "nodeType": null,
+        "analytics": {
+         "type": "analytics",
+         "siteId": 2,
+         "siteName": "FloWrestling",
+         "nodeId": 16318660,
+         "nodeType": "event",
+         "primaryAssociationId": null,
+         "primaryAssociationTitle": null,
+         "primaryAssociationShortTitle": null,
+         "collectionSlug": null,
+         "slugUri": "/events/16318660-2026-george-bossi-holiday-tournament",
+         "isPremium": false,
+         "entityId": 16318660,
+         "entityType": "event",
+         "videoAnalytics": null,
+         "extraContext": {
+          "arrayLength": 70,
+          "itemOrder": 2,
+          "eventStatus": "PRE-AIR"
+         },
+         "name": "2026 George Bossi  Holiday Tournament"
+        },
+        "shareUrl": null,
+        "state": null,
+        "apiCall": null,
+        "target": null,
+        "mergeParams": null,
+        "contentMetadata": null,
+        "badge": null,
+        "asset": null,
+        "secondaryAsset": null
+       },
+       "cells": [
+        {
+         "id": "table-row-1-cell-0",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-0",
+          "type": "text",
+          "text": "George Bossi  Holiday Tournament",
+          "subText": "Tsongas Center · Lowell, MA",
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T04:59:59+0000",
+           "startAtNext": "2026-12-18T09:56:00+0000",
+           "numberOfDays": 2,
+           "startTimeTbd": true,
+           "startDateTime": "2026-12-18T09:56:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event-details"
+        },
+        {
+         "id": "table-row-1-cell-1",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-1",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T04:59:59+0000",
+           "startAtNext": "2026-12-18T09:56:00+0000",
+           "numberOfDays": 2,
+           "startTimeTbd": true,
+           "startDateTime": "2026-12-18T09:56:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "time"
+        },
+        {
+         "id": "table-row-1-cell-2",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-2",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "favorite"
+        },
+        {
+         "id": "table-row-1-cell-3",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-3",
+          "type": "text",
+          "text": "George Bossi  Holiday Tournament",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event"
+        },
+        {
+         "id": "table-row-1-cell-4",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-4",
+          "type": "text",
+          "text": "Tsongas Center · Lowell, MA",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "location"
+        },
+        {
+         "id": "table-row-1-cell-5",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "non-unique-id",
+          "type": "image",
+          "style": "standard",
+          "altText": "Streaming on FloSports",
+          "zoom": 1,
+          "url": "https://dpcosgwaftyrv.cloudfront.net/images/flo-logo-with-padding.png"
+         },
+         "key": "streaming"
+        }
+       ],
+       "sport": null
+      },
+      {
+       "id": "table-row-2",
+       "type": "table:row",
+       "style": "standard",
+       "action": {
+        "id": "non-unique-id",
+        "type": "link",
+        "title": null,
+        "url": "/events/16148217-2026-redwood-river-riot",
+        "style": "open",
+        "nextStyle": null,
+        "nodeId": null,
+        "nodeType": null,
+        "analytics": {
+         "type": "analytics",
+         "siteId": 2,
+         "siteName": "FloWrestling",
+         "nodeId": 16148217,
+         "nodeType": "event",
+         "primaryAssociationId": null,
+         "primaryAssociationTitle": null,
+         "primaryAssociationShortTitle": null,
+         "collectionSlug": null,
+         "slugUri": "/events/16148217-2026-redwood-river-riot",
+         "isPremium": false,
+         "entityId": 16148217,
+         "entityType": "event",
+         "videoAnalytics": null,
+         "extraContext": {
+          "arrayLength": 70,
+          "itemOrder": 3,
+          "eventStatus": "PRE-AIR"
+         },
+         "name": "2026 Redwood River Riot"
+        },
+        "shareUrl": null,
+        "state": null,
+        "apiCall": null,
+        "target": null,
+        "mergeParams": null,
+        "contentMetadata": null,
+        "badge": null,
+        "asset": null,
+        "secondaryAsset": null
+       },
+       "cells": [
+        {
+         "id": "table-row-2-cell-0",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-0",
+          "type": "text",
+          "text": "Redwood River Riot",
+          "subText": "Redwood Falls, MN",
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T05:59:59+0000",
+           "startAtNext": "2026-12-18T10:56:00+0000",
+           "numberOfDays": 2,
+           "startTimeTbd": true,
+           "startDateTime": "2026-12-18T10:56:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event-details"
+        },
+        {
+         "id": "table-row-2-cell-1",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-1",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T05:59:59+0000",
+           "startAtNext": "2026-12-18T10:56:00+0000",
+           "numberOfDays": 2,
+           "startTimeTbd": true,
+           "startDateTime": "2026-12-18T10:56:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "time"
+        },
+        {
+         "id": "table-row-2-cell-2",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-2",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "favorite"
+        },
+        {
+         "id": "table-row-2-cell-3",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-3",
+          "type": "text",
+          "text": "Redwood River Riot",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event"
+        },
+        {
+         "id": "table-row-2-cell-4",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-4",
+          "type": "text",
+          "text": "Redwood Falls, MN",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "location"
+        },
+        {
+         "id": "table-row-2-cell-5",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "non-unique-id",
+          "type": "image",
+          "style": "standard",
+          "altText": "Streaming on FloSports",
+          "zoom": 1,
+          "url": "https://dpcosgwaftyrv.cloudfront.net/images/flo-logo-with-padding.png"
+         },
+         "key": "streaming"
+        }
+       ],
+       "sport": null
+      },
+      {
+       "id": "table-row-30",
+       "type": "table:row",
+       "style": "standard",
+       "action": {
+        "id": "non-unique-id",
+        "type": "link",
+        "title": null,
+        "url": "/events/16319876-20th-annual-jacob-mcmillan",
+        "style": "open",
+        "nextStyle": null,
+        "nodeId": null,
+        "nodeType": null,
+        "analytics": {
+         "type": "analytics",
+         "siteId": 2,
+         "siteName": "FloWrestling",
+         "nodeId": 16319876,
+         "nodeType": "event",
+         "primaryAssociationId": null,
+         "primaryAssociationTitle": null,
+         "primaryAssociationShortTitle": null,
+         "collectionSlug": null,
+         "slugUri": "/events/16319876-20th-annual-jacob-mcmillan",
+         "isPremium": false,
+         "entityId": 16319876,
+         "entityType": "event",
+         "videoAnalytics": null,
+         "extraContext": {
+          "arrayLength": 70,
+          "itemOrder": 31,
+          "eventStatus": "PRE-AIR"
+         },
+         "name": "20th Annual Jacob McMillan"
+        },
+        "shareUrl": null,
+        "state": null,
+        "apiCall": null,
+        "target": null,
+        "mergeParams": null,
+        "contentMetadata": null,
+        "badge": null,
+        "asset": null,
+        "secondaryAsset": null
+       },
+       "cells": [
+        {
+         "id": "table-row-30-cell-0",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-0",
+          "type": "text",
+          "text": "20th Annual Jacob McMillan",
+          "subText": "Lafayette High School · Lafayette, LA",
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T05:59:59+0000",
+           "startAtNext": "2026-12-19T15:00:00+0000",
+           "numberOfDays": 1,
+           "startTimeTbd": false,
+           "startDateTime": "2026-12-19T15:00:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event-details"
+        },
+        {
+         "id": "table-row-30-cell-1",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-1",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T05:59:59+0000",
+           "startAtNext": "2026-12-19T15:00:00+0000",
+           "numberOfDays": 1,
+           "startTimeTbd": false,
+           "startDateTime": "2026-12-19T15:00:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "time"
+        },
+        {
+         "id": "table-row-30-cell-2",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-2",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "favorite"
+        },
+        {
+         "id": "table-row-30-cell-3",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-3",
+          "type": "text",
+          "text": "20th Annual Jacob McMillan",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event"
+        },
+        {
+         "id": "table-row-30-cell-4",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-4",
+          "type": "text",
+          "text": "Lafayette High School · Lafayette, LA",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "location"
+        },
+        {
+         "id": "table-row-30-cell-5",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "non-unique-id",
+          "type": "image",
+          "style": "standard",
+          "altText": "Streaming on FloSports",
+          "zoom": 1,
+          "url": "https://dpcosgwaftyrv.cloudfront.net/images/flo-logo-with-padding.png"
+         },
+         "key": "streaming"
+        }
+       ],
+       "sport": null
+      },
+      {
+       "id": "table-row-32",
+       "type": "table:row",
+       "style": "standard",
+       "action": {
+        "id": "non-unique-id",
+        "type": "link",
+        "title": null,
+        "url": "/events/16305699-2026-csu-bakersfield-vs-northern-illinois",
+        "style": "open",
+        "nextStyle": null,
+        "nodeId": null,
+        "nodeType": null,
+        "analytics": {
+         "type": "analytics",
+         "siteId": 2,
+         "siteName": "FloWrestling",
+         "nodeId": 16305699,
+         "nodeType": "event",
+         "primaryAssociationId": null,
+         "primaryAssociationTitle": null,
+         "primaryAssociationShortTitle": null,
+         "collectionSlug": null,
+         "slugUri": "/events/16305699-2026-csu-bakersfield-vs-northern-illinois",
+         "isPremium": false,
+         "entityId": 16305699,
+         "entityType": "event",
+         "videoAnalytics": null,
+         "extraContext": {
+          "arrayLength": 70,
+          "itemOrder": 33,
+          "eventStatus": "PRE-AIR"
+         },
+         "name": "2026 Huskie Duals"
+        },
+        "shareUrl": null,
+        "state": null,
+        "apiCall": null,
+        "target": null,
+        "mergeParams": null,
+        "contentMetadata": null,
+        "badge": null,
+        "asset": null,
+        "secondaryAsset": null
+       },
+       "cells": [
+        {
+         "id": "table-row-32-cell-0",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-0",
+          "type": "text",
+          "text": "Huskie Duals",
+          "subText": "NIU Convocation Center at Northern Illinois University · DeKalb, IL",
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T05:59:59+0000",
+           "startAtNext": "2026-12-19T16:00:00+0000",
+           "numberOfDays": 1,
+           "startTimeTbd": false,
+           "startDateTime": "2026-12-19T16:00:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event-details"
+        },
+        {
+         "id": "table-row-32-cell-1",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-1",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T05:59:59+0000",
+           "startAtNext": "2026-12-19T16:00:00+0000",
+           "numberOfDays": 1,
+           "startTimeTbd": false,
+           "startDateTime": "2026-12-19T16:00:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "time"
+        },
+        {
+         "id": "table-row-32-cell-2",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-2",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "favorite"
+        },
+        {
+         "id": "table-row-32-cell-3",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-3",
+          "type": "text",
+          "text": "Huskie Duals",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event"
+        },
+        {
+         "id": "table-row-32-cell-4",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-4",
+          "type": "text",
+          "text": "NIU Convocation Center at Northern Illinois University · DeKalb, IL",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "location"
+        },
+        {
+         "id": "table-row-32-cell-5",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "non-unique-id",
+          "type": "image",
+          "style": "standard",
+          "altText": "Streaming on FloSports",
+          "zoom": 1,
+          "url": "https://dpcosgwaftyrv.cloudfront.net/images/flo-logo-with-padding.png"
+         },
+         "key": "streaming"
+        }
+       ],
+       "sport": null
+      },
+      {
+       "id": "table-row-36",
+       "type": "table:row",
+       "style": "standard",
+       "action": {
+        "id": "non-unique-id",
+        "type": "link",
+        "title": null,
+        "url": "/events/16559482-wiaa-santa-slam",
+        "style": "open",
+        "nextStyle": null,
+        "nodeId": null,
+        "nodeType": null,
+        "analytics": {
+         "type": "analytics",
+         "siteId": 2,
+         "siteName": "FloWrestling",
+         "nodeId": 16559482,
+         "nodeType": "event",
+         "primaryAssociationId": null,
+         "primaryAssociationTitle": null,
+         "primaryAssociationShortTitle": null,
+         "collectionSlug": null,
+         "slugUri": "/events/16559482-wiaa-santa-slam",
+         "isPremium": false,
+         "entityId": 16559482,
+         "entityType": "event",
+         "videoAnalytics": null,
+         "extraContext": {
+          "arrayLength": 70,
+          "itemOrder": 37,
+          "eventStatus": "PRE-AIR"
+         },
+         "name": "WIAA Santa Slam"
+        },
+        "shareUrl": null,
+        "state": null,
+        "apiCall": null,
+        "target": null,
+        "mergeParams": null,
+        "contentMetadata": null,
+        "badge": null,
+        "asset": null,
+        "secondaryAsset": null
+       },
+       "cells": [
+        {
+         "id": "table-row-36-cell-0",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-0",
+          "type": "text",
+          "text": "WIAA Santa Slam",
+          "subText": "Juanita High School · Kirkland, WA",
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T07:59:59+0000",
+           "startAtNext": "2026-12-19T18:00:00+0000",
+           "numberOfDays": 1,
+           "startTimeTbd": false,
+           "startDateTime": "2026-12-19T18:00:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event-details"
+        },
+        {
+         "id": "table-row-36-cell-1",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-1",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T07:59:59+0000",
+           "startAtNext": "2026-12-19T18:00:00+0000",
+           "numberOfDays": 1,
+           "startTimeTbd": false,
+           "startDateTime": "2026-12-19T18:00:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "time"
+        },
+        {
+         "id": "table-row-36-cell-2",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-2",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "favorite"
+        },
+        {
+         "id": "table-row-36-cell-3",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-3",
+          "type": "text",
+          "text": "WIAA Santa Slam",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event"
+        },
+        {
+         "id": "table-row-36-cell-4",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-4",
+          "type": "text",
+          "text": "Juanita High School · Kirkland, WA",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "location"
+        },
+        {
+         "id": "table-row-36-cell-5",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "non-unique-id",
+          "type": "image",
+          "style": "standard",
+          "altText": "Streaming on FloSports",
+          "zoom": 1,
+          "url": "https://dpcosgwaftyrv.cloudfront.net/images/flo-logo-with-padding.png"
+         },
+         "key": "streaming"
+        }
+       ],
+       "sport": null
+      },
+      {
+       "id": "table-row-2",
+       "type": "table:row",
+       "style": "standard",
+       "action": {
+        "id": "non-unique-id",
+        "type": "link",
+        "title": null,
+        "url": "/events/16148217-2026-redwood-river-riot",
+        "style": "open",
+        "nextStyle": null,
+        "nodeId": null,
+        "nodeType": null,
+        "analytics": {
+         "type": "analytics",
+         "siteId": 2,
+         "siteName": "FloWrestling",
+         "nodeId": 16148217,
+         "nodeType": "event",
+         "primaryAssociationId": null,
+         "primaryAssociationTitle": null,
+         "primaryAssociationShortTitle": null,
+         "collectionSlug": null,
+         "slugUri": "/events/16148217-2026-redwood-river-riot",
+         "isPremium": false,
+         "entityId": 16148217,
+         "entityType": "event",
+         "videoAnalytics": null,
+         "extraContext": {
+          "arrayLength": 70,
+          "itemOrder": 3,
+          "eventStatus": "PRE-AIR"
+         },
+         "name": "2026 Redwood River Riot"
+        },
+        "shareUrl": null,
+        "state": null,
+        "apiCall": null,
+        "target": null,
+        "mergeParams": null,
+        "contentMetadata": null,
+        "badge": null,
+        "asset": null,
+        "secondaryAsset": null
+       },
+       "cells": [
+        {
+         "id": "table-row-2-cell-0",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-0",
+          "type": "text",
+          "text": "Redwood River Riot",
+          "subText": "Redwood Falls, MN",
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T05:59:59+0000",
+           "startAtNext": "2026-12-18T10:56:00+0000",
+           "numberOfDays": 2,
+           "startTimeTbd": true,
+           "startDateTime": "2026-12-18T10:56:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event-details"
+        },
+        {
+         "id": "table-row-2-cell-1",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-1",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": {
+           "type": "event-status-parts",
+           "shortPrint": true,
+           "endDateTime": "2026-12-20T05:59:59+0000",
+           "startAtNext": "2026-12-18T10:56:00+0000",
+           "numberOfDays": 2,
+           "startTimeTbd": true,
+           "startDateTime": "2026-12-18T10:56:00+0000",
+           "badgeStyle": null,
+           "favoriteIcon": null,
+           "status": "PRE-AIR"
+          },
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "time"
+        },
+        {
+         "id": "table-row-2-cell-2",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-2",
+          "type": "text",
+          "text": null,
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "favorite"
+        },
+        {
+         "id": "table-row-2-cell-3",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-3",
+          "type": "text",
+          "text": "Redwood River Riot",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "event"
+        },
+        {
+         "id": "table-row-2-cell-4",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "table-cell-data-4",
+          "type": "text",
+          "text": "Redwood Falls, MN",
+          "subText": null,
+          "textParts": null,
+          "style": "standard",
+          "subTextStyle": "standard"
+         },
+         "key": "location"
+        },
+        {
+         "id": "table-row-2-cell-5",
+         "type": "table:cell",
+         "style": "standard",
+         "data": {
+          "id": "non-unique-id",
+          "type": "image",
+          "style": "standard",
+          "altText": "Streaming on FloSports",
+          "zoom": 1,
+          "url": "https://dpcosgwaftyrv.cloudfront.net/images/flo-logo-with-padding.png"
+         },
+         "key": "streaming"
+        }
+       ],
+       "sport": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "non-unique-id",
+   "type": "link",
+   "title": null,
+   "url": "/api/experiences/web/schedule/tab/2026-12-19/partial?version=1.33.2&tz=America%2FNew_York&site_id=2&limit=100&offset=100&showFavoriteIcon=false",
+   "style": "paginate",
+   "nextStyle": null,
+   "nodeId": null,
+   "nodeType": null,
+   "analytics": {
+    "type": "analytics",
+    "siteId": 2,
+    "siteName": "FloWrestling",
+    "nodeId": null,
+    "nodeType": null,
+    "primaryAssociationId": null,
+    "primaryAssociationTitle": null,
+    "primaryAssociationShortTitle": null,
+    "collectionSlug": null,
+    "slugUri": null,
+    "isPremium": false,
+    "entityId": null,
+    "entityType": null,
+    "videoAnalytics": null,
+    "extraContext": {
+     "pageCategory": "Events",
+     "subpageCategory": "List"
+    },
+    "name": "Events - Timeline"
+   },
+   "shareUrl": null,
+   "state": null,
+   "apiCall": null,
+   "target": null,
+   "mergeParams": null,
+   "contentMetadata": null,
+   "badge": null,
+   "asset": null,
+   "secondaryAsset": null
+  }
+ ]
+}

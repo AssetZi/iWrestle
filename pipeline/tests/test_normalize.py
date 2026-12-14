@@ -7,6 +7,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bin"))
 
 import collect as collect_cli  # noqa: E402
@@ -259,3 +261,23 @@ def test_a_damaged_distinct_file_stops_collect_before_the_scrape(monkeypatch, tm
     monkeypatch.setattr(sys, "argv", ["collect.py", "--source", "pywrestling"])
     assert collect_cli.main() == 1
     assert "is not valid JSON" in capsys.readouterr().out
+
+
+def test_a_dual_meet_is_not_geocoded(monkeypatch):
+    """Duals fill the national listing, and none of them are listed."""
+    asked = []
+    monkeypatch.setattr(collect_cli.geocode, "lookup", lambda session, address: asked.append(address))
+    event = collect_cli.normalize(raw(name="Alta @ Bountiful"), None, source="pywrestling", today=TODAY)
+    assert "dual meet" in event["review"]["notes"]
+    assert asked == []
+
+
+def test_nothing_is_drawn_or_compared_for_a_name_set_aside(monkeypatch):
+    monkeypatch.setattr(collect_cli.assets, "ensure_assets", lambda *a, **k: pytest.fail("drew a logo"))
+    monkeypatch.setattr(collect_cli.ledger, "contains", lambda key, environment: environment == "production")
+    monkeypatch.setattr(collect_cli.ledger, "find_similar", lambda *a: pytest.fail("looked for a duplicate"))
+    event = collect_cli.normalize(raw(name="Alta @ Bountiful"), None, source="pywrestling", today=TODAY)
+    collect_cli.attach_assets(event, None)
+    collect_cli.annotate_from_ledger(event)
+    assert event["review"]["status"] == schema.STATUS_SKIP
+    assert "already in production" in event["review"]["notes"], "push has to know to take it down"

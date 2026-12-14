@@ -243,8 +243,8 @@ are now the only shapes in `iwpipe/cktool.py`:
 
 | Source | State | Notes |
 | --- | --- | --- |
-| FloWrestling | Working, national | The backbone. Flo owns Trackwrestling, and its `events/search` endpoint has no date window, so the union of a few broad queries enumerates the whole country's schedule twelve months ahead. Each event comes with coordinates (no geocoding) and its Flo information page; `GET /api/event-hub/{coreId}` adds the organizer's name and email, the street address, website and registration, cached in `data/flo-details.json` for 30 days. |
-| Trackwrestling | Working, supplement | Slow and careful: the site returns 406 to browser-looking clients, and to everyone from an address that asks too often. One bare session, three seconds between requests, and a block turns into `trackwrestling: blocked, skipped this run` rather than a failure. Every row is looked up on Flo by name and day; when Flo has it, Flo's version wins. Track-only events link to their registration or to the same gateway the site's own Enter Event button opens, never the landing page. |
+| FloWrestling | Working, national | The backbone. Flo owns Trackwrestling, and the day-by-day schedule its own site uses lists the whole country twelve months ahead: name, venue, city, state and start time. Needs geocoding. Flo stopped publishing organizer contacts, street addresses, coordinates and registration links in December 2026; the records fetched before then are kept in `data/flo-details.json`, so events known by then keep theirs and newer ones get the default contact. **That file cannot be fetched again: do not delete it.** |
+| Trackwrestling | Working, supplement | Slow and careful: the site returns 406 to browser-looking clients, and to everyone from an address that asks too often. One bare session, three seconds between requests, and a block turns into `trackwrestling: blocked, skipped this run` rather than a failure. Every row is looked up on Flo by day, city and name; when Flo has it, Flo's version wins, and when Flo cannot be read the Track run fails instead of listing Flo's events twice. Track-only events link to their registration or to the same gateway the site's own Enter Event button opens, never the landing page. |
 | pywrestling.com | Working | Static HTML, ~34 PA events. Blocks are found by content, not CSS class, because class names are generated. Divisions come from icon filenames. Each block carries a 2:1 banner graphic that feeds enrich (logo location). Every event has up to three pages: an info page (`slug-M-D.html`), a sign-up page (`slug-M-D-or.html`), and sometimes only the organizer's own site; the event link prefers them in that order and is never the site root. The organizer's real flyer PDF sits inside the JotForm on either page as a PDF Embedder widget, parsed out of the widget settings and downloaded. Email and phone are read off the PDF text, the PDF becomes the flyer, and it is attached to the enrich request. Two events sometimes share one form, so a PDF that names a different event is dropped and noted. Webmaster and form-owner addresses are excluded. Needs geocoding. |
 
 ### College-level events
@@ -276,9 +276,9 @@ comes down on the next push like a dual.
 
 ### Scale
 
-A national run collects several hundred events. The first one is slow
-(one detail request per event, then one create per event, roughly
-30–60 minutes); later runs only touch new or changed events. `make review
+A national run reads about a year of daily schedules, then geocodes venues
+it has not seen before, at one request a second. The first run is slow; later
+runs only touch new or changed events. `make review
 ARGS="--flagged"` shows only the events that need a decision, and
 `ARGS="--state PA"` narrows to one state.
 
@@ -287,17 +287,20 @@ ARGS="--flagged"` shows only the events that need a decision, and
 The public pages return 406 to scripts, but the API host does not:
 
 ```
-POST https://prod-web-api.flowrestling.org/api/schedule/events/search
-{"tz": "America/New_York", "query": "a", "limit": 100, "offset": 0}
-GET  https://prod-web-api.flowrestling.org/api/event-hub/{coreId}
+GET https://api.flowrestling.org/api/experiences/web/schedule/tab/2026-12-19/partial
+    ?version=1.33.2&site_id=2&tz=America/New_York&limit=100&offset=0
 ```
 
-`events/search` needs a non-empty query and pages by `offset` against
-`meta.total`; the plain `events` listing is stuck to about a week and
-ignores its cursor, so it is only used by tests. Multi-day events are
-returned once per day under the same id and are collapsed to one record.
-Events with no logo of their own carry a FloWrestling-branded still (or a
-Track governing-body badge), which is rejected in favor of the monogram.
+It answers with the page layout: a `table:row` per event and a `link` to the
+next page. Paging follows that link, because a page can hold fewer rows than
+the limit and still not be the last. A request it does not understand gets a
+200 with a different layout, which the collector treats as an error. `version`
+is the site's own and is required. Multi-day events are on each of their days
+under the same id and are collapsed to one record. The event page's own API
+(`event-hub/{id}`) adds almost nothing to the listing, so it is not read.
+
+Until December 2026 the collector used `prod-web-api.flowrestling.org`, which
+now answers 404 to everything.
 
 ### Overlapping sources
 

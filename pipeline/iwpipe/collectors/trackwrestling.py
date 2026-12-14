@@ -176,19 +176,19 @@ def collect(
             print(f"trackwrestling: blocked ({error}), skipped this run")
             return []
 
+    flo = flowrestling.Matcher(flo_session) if flo_session is not None else None
     events = []
     for event in rows:
         if states and event.get("region") and event["region"] not in states:
             continue
-        if not fixture and flo_session is not None:
-            # Flo's version has the contact and a real page; let it win,
-            # unless Flo lists it without a venue, which the app cannot show.
-            match = flowrestling.search_by_name(flo_session, event["name"], _first_day(event["dateText"]))
-            if match and ((match.get("location") or {}).get("coordinates") or {}).get("latitude") is not None:
+        if not fixture and flo is not None:
+            # Flo's version has a real page; let it win, unless Flo lists it
+            # without a venue, which the app cannot place on the map.
+            match = flo.find(event["name"], _first_day(event["dateText"]), event.get("region") or "", event["address"])
+            if match and match["venue"]:
                 continue
             if match:
-                if match.get("url"):
-                    event["sourceUrl"] = match["url"]
+                event["sourceUrl"] = flowrestling.event_url(match)
                 note(event, "Flo lists this event without a venue; Track's address used")
             else:
                 note(event, "Track-only event, no organizer contact available")
