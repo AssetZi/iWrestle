@@ -366,8 +366,8 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     apart = distinct.load()
     seen: set[tuple[str, str]] = set()
     for key, event in candidates.items():
-        if key in plan:
-            continue
+        if key in plan or level.off_by_name(event.get("name", "")):
+            continue  # ruled out by name: it comes down on the next push
         for note in notes(event):
             if not note.startswith(("possible duplicate of", "same day a few km")):
                 continue

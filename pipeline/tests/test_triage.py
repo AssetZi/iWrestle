@@ -200,13 +200,13 @@ def test_a_damaged_distinct_file_stops_triage(monkeypatch, tmp_path):
             triage.distinct.load()
 
 
-@pytest.mark.parametrize("name", ["Falcon Invite", "Falcon Quad"])
-def test_nothing_is_dropped_in_favour_of_one_the_name_rules_out(monkeypatch, tmp_path, name):
+@pytest.mark.parametrize("name, flagged", [("Falcon Invite", False), ("Falcon Quad", True), ("Falcon @ Hawk", True)])
+def test_nothing_is_dropped_in_favour_of_one_the_name_rules_out(monkeypatch, tmp_path, name, flagged):
     """It is being taken down, so its rival would leave with it."""
     real, inv = "pywrestling:winter-brawl:2027-01-30", "flowrestling:falcon-invite:2027-01-30"
     listings = [
         listing(real, "Winter Brawl", near=[inv]),
-        listing(inv, name, email="coach@example.org", status="skip"),
+        listing(inv, name, near=[real] if flagged else [], email="coach@example.org", status="skip"),
     ]
     assert plan_of(monkeypatch, tmp_path, listings) == {}
     for _, event in listings:

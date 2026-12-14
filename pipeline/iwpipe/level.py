@@ -92,14 +92,14 @@ def venue_is_tba(address: str) -> bool:
 # a weeknight, named for the count ("Gravette Tri", "Iona Prep Quad",
 # "Winner Triangular", "Hickory Quint"), for being at home ("Brewer Home Dual
 # 2", "Senior Night"), or for who is coming ("Dual with Mattoon and Urbana").
-# "Tri-County" and "Quad Cities" are places. A "Super Quad" or "Mega Quad" is
+# "Tri-County", "Quad Cities" and "Sweet Home" are places. A "Super Quad" or "Mega Quad" is
 # bigger, and so is a plural: youth clubs run tournaments as "Quads".
 SMALL_MEET = re.compile(
-    r"\btri(?:angulars?|s)?\b(?![-\s]*(?:state|count(?:y|ies)|valley|cit(?:y|ies)|rivers|lakes|parish|towns?)\b)"
+    r"\btri(?:angulars?|s)?\b(?![-\s]*(?:states?|count(?:y|ies)|valley|cit(?:y|ies)|rivers|lakes|parish|towns?|village)\b)"
     r"|\btri(?:match|meet|dual)(?:s|es)?\b"
-    r"|(?<!super )(?<!mega )\bquad(?:rangulars?)?\b(?![-\s]*(?:state|count(?:y|ies)|cit(?:y|ies))\b)"
+    r"|(?<!super[ -])(?<!mega[ -])\bquad(?:rangulars?)?\b(?![-\s]*(?:states?|count(?:y|ies)|cit(?:y|ies))\b)"
     r"|\bquint\b"
-    r"|\bhome\s+(?:duals?|meets?|match(?:es)?|quads)\b"
+    r"|(?<!sweet )\bhome\s+(?:duals?|meets?|match(?:es)?|quads)\b"
     r"|\bdouble\s+duals?\b|\bduals?\s+(?:with\b|w/)"
     r"|\b(?:senior|sr\.?)\s+night\b",
     re.I,

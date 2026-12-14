@@ -121,7 +121,8 @@ def test_small_meets():
                  "Connetquot Double Dual Meet", "Dual with Mattoon and Urbana", "Pope Senior Night"):
         assert is_small_meet(name), name
     for name in ("Tri-State 2026", "2027 NH Tri-County Championships", "Tri-Valley Tussle", "Tri-Rivers Conference Boys",
-                 "Quad City Seven Conference", "Catholic Super Quad", "SCN Girls Mega Quad", "Logan co Quads",
+                 "Quad City Seven Conference", "Quad States Duals", "Tri-States Duals", "Super-Quad",
+                 "Sweet Home Duals", "Sweet Home Girls Duals", "Catholic Super Quad", "SCN Girls Mega Quad", "Logan co Quads",
                  "Porter Quads Tournament", "Trinity Duals", "Triton Tussle", "Tobin Duals", "PIAA D9 Dual Meet Championship",
                  "Senior Night Dual Tournament", "Home Alone Christmas Round Robin", "2026 Knoxville Boys JV Tournament", ""):
         assert not is_small_meet(name), name
