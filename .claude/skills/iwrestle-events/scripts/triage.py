@@ -69,7 +69,7 @@ DECISION = (
     "AI: attached flyer is for another event",
 )
 CONTACT_NOTES = ("AI: email", "AI: phone", "AI: contact name", "email from flyer PDF")
-SKIP_REASONS = ("college-level event", "adult-level event", "excluded:", "cancelled or placeholder listing", "dual meet", "invitational")
+SKIP_REASONS = ("college-level event", "adult-level event", "excluded:", "cancelled or placeholder listing", *level.NAME_RULES)
 
 CANCELLED = re.compile(r"\bcancel", re.I)
 KEY = re.compile(r"(?:flowrestling|trackwrestling|pywrestling):[^,\s]+")
@@ -366,8 +366,8 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     apart = distinct.load()
     seen: set[tuple[str, str]] = set()
     for key, event in candidates.items():
-        if key in plan:
-            continue
+        if key in plan or level.off_by_name(event.get("name", "")):
+            continue  # ruled out by name: it comes down on the next push
         for note in notes(event):
             if not note.startswith(("possible duplicate of", "same day a few km")):
                 continue
@@ -375,7 +375,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                 other = events.get(other_key)
                 if other is None or other_key in excluded or other_key in plan:
                     continue  # not collected today: it retires on its own
-                if is_invitational(other):
+                if level.off_by_name(other.get("name", "")):
                     continue  # on its way out: nothing is dropped in its favour
                 pair = tuple(sorted((key, other_key)))
                 if pair in seen:
@@ -391,7 +391,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     # One registration form on two listings of one day is one event listed twice.
     by_form: dict[tuple[str, str], list[str]] = collections.defaultdict(list)
     for key, event in events.items():
-        if event.get("registration") and key not in excluded and key not in plan and not is_invitational(event):
+        if event.get("registration") and key not in excluded and key not in plan and not level.off_by_name(event.get("name", "")):
             by_form[(event["registration"], event.get("date", "")[:10])].append(key)
     for keys in by_form.values():
         if len(keys) < 2 or not any(k in candidates for k in keys):

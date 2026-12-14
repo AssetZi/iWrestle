@@ -86,3 +86,37 @@ def is_invitational(name: str) -> bool:
 def venue_is_tba(address: str) -> bool:
     """The event is real but its venue is still "TBA"; worth a look, not a skip."""
     return bool(TBA_ADDRESS.search(address or ""))
+
+
+# Brock keeps small school meets out too (2026-12-14): three or four teams on
+# a weeknight, named for the count ("Gravette Tri", "Iona Prep Quad",
+# "Winner Triangular", "Hickory Quint"), for being at home ("Brewer Home Dual
+# 2", "Senior Night"), or for who is coming ("Dual with Mattoon and Urbana").
+# "Tri-County", "Quad Cities" and "Sweet Home" are places. A "Super Quad" or "Mega Quad" is
+# bigger, and so is a plural: youth clubs run tournaments as "Quads".
+SMALL_MEET = re.compile(
+    r"\btri(?:angulars?|s)?\b(?![-\s]*(?:states?|count(?:y|ies)|valley|cit(?:y|ies)|rivers|lakes|parish|towns?|village)\b)"
+    r"|\btri(?:match|meet|dual)(?:s|es)?\b"
+    r"|(?<!super[ -])(?<!mega[ -])\bquad(?:rangulars?)?\b(?![-\s]*(?:states?|count(?:y|ies)|cit(?:y|ies))\b)"
+    r"|\bquint\b"
+    r"|(?<!sweet )\bhome\s+(?:duals?|meets?|match(?:es)?|quads)\b"
+    r"|\bdouble\s+duals?\b|\bduals?\s+(?:with\b|w/)"
+    r"|\b(?:senior|sr\.?)\s+night\b",
+    re.I,
+)
+# Any of these says tournament, whatever else the name says.
+TOURNAMENT = re.compile(r"\b(tourn\w*|tourney|champion\w*|classic|open)\b", re.I)
+
+
+def is_small_meet(name: str) -> bool:
+    """A tri, a quad, a home dual: a few teams, not a tournament to enter."""
+    return bool(SMALL_MEET.search(name or "")) and not TOURNAMENT.search(name)
+
+
+# What the name alone keeps out of the directory, by the note it leaves on the
+# event. Collect, recheck, push, the ledger and triage all read this.
+NAME_RULES = {"dual meet": is_dual, "invitational": is_invitational, "small meet": is_small_meet}
+
+
+def off_by_name(name: str) -> bool:
+    return any(rule(name) for rule in NAME_RULES.values())

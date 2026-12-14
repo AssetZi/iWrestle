@@ -78,30 +78,21 @@ def classify_divisions_and_level(event) -> None:
         event["ageGroups"] = list(DEFAULT_AGE_GROUPS)
 
 
-def flag_dual(event) -> bool:
-    """A dual meet ("Alta @ Bountiful", "Air Force vs Army") is not listed.
+def flag_by_name(event) -> bool:
+    """Dual meets, invitationals and small meets are not listed (level.NAME_RULES).
     Returns True when the event is one."""
-    if not level.is_dual(event.get("name", "")):
-        return False
-    schema.note(event, "dual meet")
-    event["review"]["status"] = schema.STATUS_SKIP
-    return True
-
-
-def flag_invitational(event) -> bool:
-    """An invitational is not listed. Returns True when the event is one."""
-    if not level.is_invitational(event.get("name", "")):
-        return False
-    schema.note(event, "invitational")
-    event["review"]["status"] = schema.STATUS_SKIP
-    return True
+    reasons = [reason for reason, rule in level.NAME_RULES.items() if rule(event.get("name", ""))]
+    for reason in reasons:
+        schema.note(event, reason)
+        event["review"]["status"] = schema.STATUS_SKIP
+    return bool(reasons)
 
 
 def set_aside_by_name(event) -> bool:
     """True for a listing its name alone rules out. Most of the national
     schedule is these, so nothing is drawn or looked up for them."""
     name = event.get("name", "")
-    return level.is_dual(name) or level.is_invitational(name) or level.is_placeholder(name)
+    return level.off_by_name(name) or level.is_placeholder(name)
 
 
 def flag_placeholders(event) -> bool:
@@ -162,9 +153,7 @@ def normalize(event, session, *, source, today, skip_geocode=False):
     event.setdefault("review", {"status": schema.STATUS_PENDING, "notes": []})
     classify_type_and_date(event, today)
     classify_divisions_and_level(event)
-    if flag_dual(event):
-        skip_geocode = True
-    if flag_invitational(event):
+    if flag_by_name(event):
         skip_geocode = True
     if flag_placeholders(event):
         skip_geocode = True
