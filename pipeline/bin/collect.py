@@ -78,11 +78,14 @@ def classify_divisions_and_level(event) -> None:
         event["ageGroups"] = list(DEFAULT_AGE_GROUPS)
 
 
-def flag_dual(event) -> None:
-    """A dual meet ("Alta @ Bountiful", "Air Force vs Army") is not listed."""
-    if level.is_dual(event.get("name", "")):
-        schema.note(event, "dual meet")
-        event["review"]["status"] = schema.STATUS_SKIP
+def flag_dual(event) -> bool:
+    """A dual meet ("Alta @ Bountiful", "Air Force vs Army") is not listed.
+    Returns True when the event is one."""
+    if not level.is_dual(event.get("name", "")):
+        return False
+    schema.note(event, "dual meet")
+    event["review"]["status"] = schema.STATUS_SKIP
+    return True
 
 
 def flag_invitational(event) -> bool:
@@ -92,6 +95,13 @@ def flag_invitational(event) -> bool:
     schema.note(event, "invitational")
     event["review"]["status"] = schema.STATUS_SKIP
     return True
+
+
+def set_aside_by_name(event) -> bool:
+    """True for a listing its name alone rules out. Most of the national
+    schedule is these, so nothing is drawn or looked up for them."""
+    name = event.get("name", "")
+    return level.is_dual(name) or level.is_invitational(name) or level.is_placeholder(name)
 
 
 def flag_placeholders(event) -> bool:
@@ -129,11 +139,13 @@ def default_contact(event) -> None:
             schema.note(event, "default contact email")
 
 
-def locate(event, session) -> None:
+def locate(event, session, *, precise_only=False) -> None:
     if event.get("location") or not event.get("address"):
         return
     hit = geocode.lookup(session, event["address"])
-    if hit:
+    if hit and precise_only and hit.get("confidence") == "city":
+        schema.note(event, "only the city could be located, held back")
+    elif hit:
         event["location"] = {"latitude": hit["latitude"], "longitude": hit["longitude"]}
         if hit.get("confidence") == "city":
             schema.note(event, "city-level geocode, verify address")
@@ -150,7 +162,8 @@ def normalize(event, session, *, source, today, skip_geocode=False):
     event.setdefault("review", {"status": schema.STATUS_PENDING, "notes": []})
     classify_type_and_date(event, today)
     classify_divisions_and_level(event)
-    flag_dual(event)
+    if flag_dual(event):
+        skip_geocode = True
     if flag_invitational(event):
         skip_geocode = True
     if flag_placeholders(event):
@@ -160,7 +173,7 @@ def normalize(event, session, *, source, today, skip_geocode=False):
         source, event.get("name", ""), event.get("date") or ""
     )
     if not skip_geocode:
-        locate(event, session)
+        locate(event, session, precise_only=getattr(COLLECTORS.get(source), "PRECISE_ONLY", False))
     return event
 
 
@@ -206,7 +219,7 @@ def flag_oddities(event) -> None:
 
 
 def attach_assets(event, session, *, site_emails=frozenset(), refresh_assets=False):
-    if event.get("date") and event.get("name"):
+    if event.get("date") and event.get("name") and not set_aside_by_name(event):
         _, _, asset_notes = assets.ensure_assets(session, event, force=refresh_assets)
         for text in asset_notes:
             schema.note(event, text)
@@ -255,6 +268,8 @@ def annotate_from_ledger(event, apart: set[frozenset[str]] | None = None) -> Non
     for environment in ("development", "production"):
         if ledger.contains(event["sourceKey"], environment):
             schema.note(event, f"already in {environment}")
+    if set_aside_by_name(event):
+        return
 
     if apart is None:
         apart = distinct.load()

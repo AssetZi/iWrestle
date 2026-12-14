@@ -241,3 +241,12 @@ def test_without_a_location_only_the_year_may_differ(monkeypatch, tmp_path):
     _seed_renamed(monkeypatch, tmp_path)
     assert ledger.find_renamed("flowrestling", "scwc-boys-wrestling-tournament-2026", "2026-11-22", None, set(), "2026-10-12")
     assert ledger.find_renamed("flowrestling", "scwc-boys-wrestling-open-2026", "2026-11-22", None, set(), "2026-10-12") == []
+
+
+def test_readers_see_a_write_made_after_they_last_read(monkeypatch, tmp_path):
+    monkeypatch.setattr(ledger, "LEDGER_PATH", tmp_path / "pushed.json")
+    assert not ledger.contains("flowrestling:a:2027-01-01", "development")
+    ledger.record("flowrestling:a:2027-01-01", "development", "r1", "A", day="2027-01-01")
+    assert ledger.contains("flowrestling:a:2027-01-01", "development")
+    ledger.forget("flowrestling:a:2027-01-01", "development")
+    assert not ledger.contains("flowrestling:a:2027-01-01", "development")
