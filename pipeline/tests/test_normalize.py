@@ -165,8 +165,8 @@ def test_a_youth_tournament_in_a_college_gym_is_listed_when_its_divisions_say_yo
     assert "college-level event" in event["review"]["notes"]
 
 
-def test_duals_and_invitationals_are_set_aside_by_name():
-    for name, note in (("Alta @ Bountiful", "dual meet"), ("Falcon JV Invite", "invitational")):
+def test_the_name_rules_set_an_event_aside():
+    for name, note in (("Alta @ Bountiful", "dual meet"), ("Falcon JV Invite", "invitational"), ("Gravette Tri", "small meet")):
         event = collect_cli.normalize(raw(name=name), None, source="pywrestling", today=TODAY, skip_geocode=True)
         assert event["review"]["status"] == schema.STATUS_SKIP
         assert note in event["review"]["notes"]

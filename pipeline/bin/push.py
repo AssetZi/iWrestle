@@ -34,7 +34,7 @@ import _bootstrap  # noqa: F401
 
 import requests
 
-from iwpipe import cktool, ckws, ledger, netcheck, schema
+from iwpipe import cktool, ckws, ledger, level, netcheck, schema
 from iwpipe.assets import event_asset_dir
 from iwpipe.term import BOLD, DIM, GREEN, RED, RESET, YELLOW
 
@@ -100,15 +100,15 @@ def push_one(event, environment, client, *, dry_run, replace_record=None, strand
     return name, content_hash
 
 
-RETIRE_NOTES = ("excluded:", "college-level event", "adult-level event", "cancelled or placeholder listing", "dual meet", "invitational")
+RETIRE_NOTES = ("excluded:", "college-level event", "adult-level event", "cancelled or placeholder listing", *level.NAME_RULES)
 
 
 def retired(events, environment, already, *, record=True):
     """Ledger entries for pushed events this file now sets aside for good.
 
     A reclassification has to hold for RETIRE_LIMIT runs running before
-    the record comes down; an exclusion is a person's call, and a dual meet
-    or an invitational is read off the name, so those count at once. With record=False (dry
+    the record comes down; an exclusion is a person's call, and the
+    level.NAME_RULES are read off the name, so those count at once. With record=False (dry
     run) nothing is counted, only reported.
     """
     found = []

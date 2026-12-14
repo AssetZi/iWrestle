@@ -274,6 +274,17 @@ the name alone: "invitational" or "invite", shortened ("Inv.") or misspelled
 skipped with the note `invitational`, at collect and by `make recheck`, and
 comes down on the next push like a dual.
 
+### Small meets
+
+A tri, a quad or a home dual is not listed (`is_small_meet` in `iwpipe/level.py`):
+`Gravette Tri`, `Winner Triangular`, `Iona Prep Quad`, `Hickory Quint`,
+`Brewer Home Dual 2`, `Senior Night`, `Dual with Mattoon and Urbana`. Places
+(`Tri-County`, `Quad Cities`), a `Super Quad` or `Mega Quad`, plural `Quads`,
+and any name with tournament, championship, classic or open in it stay. It is
+skipped with the note `small meet` and comes down on the next push like a dual.
+
+The three name rules are one list, `NAME_RULES` in `iwpipe/level.py`.
+
 ### Scale
 
 A national run reads about a year of daily schedules, then geocodes venues

@@ -109,3 +109,19 @@ def test_invitationals():
     for name in ("Invitation to Wrestle Open", "Tobin Duals", "Invicta Open", "Invincible Classic", "National Investors Cup",
                  "Irvine Novice", "", None):
         assert not is_invitational(name), name
+
+
+def test_small_meets():
+    """Names from the December 2026 listing."""
+    from iwpipe.level import is_small_meet
+
+    for name in ("Gravette Tri", "Tri-meet", "TriMeet Lonoke & Southside", "Winner Triangular", "Regional Quad",
+                 "Buffalo State Tri-meet", "Davie County Tri - Lake Norman, UCA", "Wilson tri West Morgan/Rogers",
+                 "EBF Conference Quad", "Hickory Quint", "Home Duals", "Brewer Home Dual 2", "EL Home Meet 1/6",
+                 "Connetquot Double Dual Meet", "Dual with Mattoon and Urbana", "Pope Senior Night"):
+        assert is_small_meet(name), name
+    for name in ("Tri-State 2026", "2027 NH Tri-County Championships", "Tri-Valley Tussle", "Tri-Rivers Conference Boys",
+                 "Quad City Seven Conference", "Catholic Super Quad", "SCN Girls Mega Quad", "Logan co Quads",
+                 "Porter Quads Tournament", "Trinity Duals", "Triton Tussle", "Tobin Duals", "PIAA D9 Dual Meet Championship",
+                 "Senior Night Dual Tournament", "Home Alone Christmas Round Robin", "2026 Knoxville Boys JV Tournament", ""):
+        assert not is_small_meet(name), name
