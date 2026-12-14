@@ -139,11 +139,13 @@ def default_contact(event) -> None:
             schema.note(event, "default contact email")
 
 
-def locate(event, session) -> None:
+def locate(event, session, *, precise_only=False) -> None:
     if event.get("location") or not event.get("address"):
         return
     hit = geocode.lookup(session, event["address"])
-    if hit:
+    if hit and precise_only and hit.get("confidence") == "city":
+        schema.note(event, "only the city could be located, held back")
+    elif hit:
         event["location"] = {"latitude": hit["latitude"], "longitude": hit["longitude"]}
         if hit.get("confidence") == "city":
             schema.note(event, "city-level geocode, verify address")
@@ -171,7 +173,7 @@ def normalize(event, session, *, source, today, skip_geocode=False):
         source, event.get("name", ""), event.get("date") or ""
     )
     if not skip_geocode:
-        locate(event, session)
+        locate(event, session, precise_only=getattr(COLLECTORS.get(source), "PRECISE_ONLY", False))
     return event
 
 

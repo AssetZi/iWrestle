@@ -65,7 +65,15 @@ API_HEADERS = {
 
 CORE_ID = re.compile(r"/events/(\d+)")
 HREF = re.compile(r'href="([^"]+)"')
-CITY_STATE = re.compile(r"^(.*),\s*([A-Z]{2})$")
+CITY_STATE = re.compile(r"^(?:(.*),\s*)?([A-Z]{2})$")
+US_STATES = frozenset("""
+    AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS
+    MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY
+""".split())
+
+# A city center is not a place to send anyone, and Track may print the street
+# address of the same event. Collect leaves such an event without a location.
+PRECISE_ONLY = True
 
 
 # --- HTTP ----------------------------------------------------------------------
@@ -127,7 +135,7 @@ def _item(row: dict[str, Any]) -> dict[str, Any] | None:
         "startTime": datetime.fromisoformat(start).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "startTimeTbd": bool(times.get("startTimeTbd")),
         "venue": venue.strip(),
-        "city": city.group(1).strip() if city else place.strip(),
+        "city": (city.group(1) or "").strip() if city else place.strip(),
         "region": state,
     }
 
@@ -179,9 +187,10 @@ class Matcher:
     """Finds the Flo listing for an event another site lists.
 
     Used by the Trackwrestling collector: when Flo has the event, Flo's
-    version wins if it can be placed on the map. Each day's schedule is read once and kept. A failure is
-    raised, not read as "no match": with Flo down on 2026-12-14 that sent
-    about 390 Track copies of Flo events to development.
+    version wins if it can be placed on the map. Each day's schedule is
+    read once and kept. A failure is raised, not read as "no match": with
+    Flo down on 2026-12-14 that sent about 390 Track copies of Flo events
+    to development.
     """
 
     def __init__(self, session: requests.Session):
@@ -204,7 +213,6 @@ class Matcher:
                 if abs((start - wanted).days) <= 1 and _same_event(name, region, address, item):
                     return item
         return None
-
 
     def is_placed(self, item: dict[str, Any]) -> bool:
         """True when Flo's version has a real pin, not a city center.
@@ -367,6 +375,11 @@ def _to_event(item: dict[str, Any], detail: dict[str, Any] | None = None) -> dic
         apply_detail(event, {**detail, "location": where})
     else:
         note(event, "no organizer contact published by FloWrestling")
+
+    if event["address"] and not event.get("location") and event["region"] not in US_STATES:
+        # The geocoder only knows the US: Windsor, ON became Windsor, Indiana.
+        event["address"] = ""
+        note(event, "no US state published by FloWrestling")
 
     # The API says nothing about divisions, so collect.py's default applies.
     event["divisionsText"] = ""

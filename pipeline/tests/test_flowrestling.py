@@ -166,6 +166,18 @@ def test_the_archive_fills_in_a_place_the_listing_no_longer_has():
         assert (event["address"], event["region"]) == ("Allen High School, Allen, TX", "TX")
 
 
+@pytest.mark.parametrize("place", ["W.F. Herman Academy · Windsor, ON", "Some Gym · Allen, US", "Budokan · Tokyo, Japan"])
+def test_a_venue_without_a_us_state_is_not_geocoded(place):
+    event = flowrestling._to_event(flowrestling._item(_row(1, "Winter Classic", place=place)))
+    assert not event["address"]
+    assert "no US state published by FloWrestling" in event["review"]["notes"]
+
+
+def test_a_state_without_a_city_is_still_a_state():
+    event = flowrestling._to_event(flowrestling._item(_row(1, "Classic", place="Impact Athletic Center · NY")))
+    assert event["address"] == "Impact Athletic Center, NY"
+
+
 def test_an_event_that_moved_drops_its_archived_place():
     detail = json.loads(ARCHIVED.read_text())["data"]
     event = flowrestling._to_event(flowrestling._item(_row(1, "Moved", place="New Gym · Erie, PA")), detail)

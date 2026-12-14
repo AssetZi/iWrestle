@@ -281,3 +281,14 @@ def test_nothing_is_drawn_or_compared_for_a_name_set_aside(monkeypatch):
     collect_cli.annotate_from_ledger(event)
     assert event["review"]["status"] == schema.STATUS_SKIP
     assert "already in production" in event["review"]["notes"], "push has to know to take it down"
+
+
+@pytest.mark.parametrize("source, located", [("flowrestling", False), ("trackwrestling", True)])
+def test_a_city_level_geocode_holds_a_flo_event_back(monkeypatch, source, located):
+    """Flo is pushed before Track is read, so its city-center pin would go
+    live and Track's street address would be set aside as the duplicate."""
+    hit = {"latitude": 41.2, "longitude": -75.9, "confidence": "city"}
+    monkeypatch.setattr(collect_cli.geocode, "lookup", lambda session, address: hit)
+    event = collect_cli.normalize(raw(name="Coal Classic"), None, source=source, today=TODAY)
+    assert bool(event.get("location")) is located
+    assert ("missing location" in schema.validate(event)) is not located
