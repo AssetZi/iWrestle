@@ -369,7 +369,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     renamed: dict[str, str] = {}
     remains: dict[str, list[str]] = collections.defaultdict(list)
     # Pairs the state check held back, by the listing that was flagged.
-    unsure: dict[str, list[str]] = collections.defaultdict(list)
+    unsure: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)
 
     def drop(key: str, reason: str) -> None:
         if key not in excluded and key not in plan:
@@ -412,7 +412,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                     # One name on one day in two states is two events
                     # (Brock, 2026-12-21). Without both states nobody can say.
                     where = f"{here or 'no state'} and {there or 'no state'}"
-                    unsure[key].append(f"same date as {other_key}, not dropped: its address says {where}")
+                    unsure[key].append((other_key, f"same date as {other_key}, not dropped: their addresses say {where}"))
                     continue
                 keep, lose = (key, other_key) if keep_score(key, event) >= keep_score(other_key, other) else (other_key, key)
                 drop(lose, f"same-date duplicate of {keep}")
@@ -434,8 +434,10 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     for key, event in candidates.items():
         if key in plan:
             continue  # dropped for another reason: nothing left to ask about it
-        if key in unsure:
-            remains[key].extend(unsure[key])
+        # Nor about a pair whose other listing is being dropped.
+        held = [line for other_key, line in unsure.get(key, []) if other_key not in plan]
+        if held:
+            remains[key].extend(held)
         for note in flagged(event):
             if note.startswith(("possible duplicate of", "same day a few km", "registration form shared with", "moved from")):
                 continue  # settled above, or accepted as it stands

@@ -186,6 +186,22 @@ def test_a_listing_dropped_for_another_reason_is_not_also_left_for_brock(monkeyp
     assert not remains
 
 
+def test_a_pair_whose_other_listing_is_dropped_is_not_left_for_brock(monkeypatch, tmp_path):
+    """Virginia Duals, 2026-12-21: asked about a pair with a listing the same plan excludes."""
+    twin = "trackwrestling:battle-of-the-braids:2027-01-09"
+    nc_key, nc = braids("")[0]
+    nc["review"]["notes"].append(f"possible duplicate of {twin}")
+    listings = [
+        (nc_key, nc), braids("Carlisle Expo Center, Carlisle, PA")[1],
+        listing(twin, "Battle of the Braids", email="coach@example.org", address="Tryon International, Mill Spring, NC",
+                near=[nc_key]),
+    ]
+    listings[2][1]["contact"]["phone"] = "555-0100"
+    assert plan_of(monkeypatch, tmp_path, listings) == {BRAIDS_NC: f"same-date duplicate of {twin}"}
+    _, _, remains = triage.build_plan(dict(listings))
+    assert not remains
+
+
 @pytest.mark.parametrize("address, state", [
     ("Carlisle Expo Center, 100 K Street, Carlisle, PA 17024", "PA"),
     ("Marion County National Guard Armory, Fairmont, WV", "WV"),
