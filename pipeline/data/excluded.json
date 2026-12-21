@@ -144,6 +144,11 @@
     "name": "2026 Doug Parker",
     "reason": "same-date duplicate of flowrestling:2026-doug-parker:2026-11-21"
   },
+  "flowrestling:2026-dundee-crown-girls-invitational:2027-01-02": {
+    "at": "2026-12-21T16:39:00+00:00",
+    "name": "2026 Dundee Crown Girls Invitational",
+    "reason": "invitational"
+  },
   "flowrestling:2026-east-brunswick-bear-invitational:2026-12-28:2i35VUSm2GzLJuui": {
     "at": "2026-11-02T21:18:33+00:00",
     "name": "2026 East Brunswick Bear Invitational",
@@ -189,10 +194,20 @@
     "name": "2026 Junior Powerade & Girls HS Tournaments",
     "reason": "same-date duplicate of pywrestling:powerade-open-tournament:2026-12-27 (Brock 2026-10-05)"
   },
+  "flowrestling:2026-junior-powerade-tournament:2026-12-27": {
+    "at": "2026-12-21T16:39:19+00:00",
+    "name": "2026 Junior Powerade Tournament",
+    "reason": "same-date duplicate of pywrestling:powerade-open-tournament:2026-12-27"
+  },
   "flowrestling:2026-king-of-the-mountain-presented-by-national-guard:2026-11-21": {
     "at": "2026-09-22T11:21:06+00:00",
     "name": "2026 \"King of the Mountain\" presented by National Guard",
     "reason": "duplicate of pywrestling:king-of-the-mountain-tournament:2026-11-21"
+  },
+  "flowrestling:2026-loveland-jv-invitational:2027-01-16": {
+    "at": "2026-12-21T16:39:03+00:00",
+    "name": "2026 LOVELAND JV INVITATIONAL",
+    "reason": "invitational"
   },
   "flowrestling:2026-marion-center-stinger-ringer-tournament:2026-11-15": {
     "at": "2026-10-26T15:34:43+00:00",
@@ -228,6 +243,16 @@
     "at": "2026-09-22T11:19:56+00:00",
     "name": "2026 Oakland Invitational",
     "reason": "invitational"
+  },
+  "flowrestling:2026-oswego-east-girls-invite:2027-01-02": {
+    "at": "2026-12-21T16:38:59+00:00",
+    "name": "2026 Oswego East Girls Invite",
+    "reason": "invitational"
+  },
+  "flowrestling:2026-overbrook-girls-winter-open:2026-12-28:n16500173": {
+    "at": "2026-12-21T16:39:28+00:00",
+    "name": "2026 Overbrook Girls Winter Open",
+    "reason": "same-date duplicate of flowrestling:2026-overbrook-girls-winter-open:2026-12-28"
   },
   "flowrestling:2026-pa-2026-turkey-takedown:2026-11-29": {
     "at": "2026-10-05T16:38:40+00:00",
@@ -289,6 +314,11 @@
     "name": "2026 Warrior Run Tournament",
     "reason": "duplicate of pywrestling:randy-watts-warrior-run-classic:2026-12-19"
   },
+  "flowrestling:2026-wiggins-girls-invitational:2027-01-08": {
+    "at": "2026-12-21T16:39:01+00:00",
+    "name": "2026 Wiggins Girls Invitational",
+    "reason": "invitational"
+  },
   "flowrestling:2027-10th-annual-cedars-youth-wrestling-tournament:2027-01-10": {
     "at": "2026-10-05T16:38:46+00:00",
     "name": "2027 - 10th Annual Cedars Youth Wrestling Tournament",
@@ -318,6 +348,11 @@
     "at": "2026-11-30T12:29:47+00:00",
     "name": "2027 Brawl at the Hall",
     "reason": "same-date duplicate of pywrestling:pottsville-wrestling:2027-01-03"
+  },
+  "flowrestling:2027-btc-salute-to-service-open:2027-02-06": {
+    "at": "2026-12-21T16:39:05+00:00",
+    "name": "2027 BTC Salute To Service Open",
+    "reason": "college event"
   },
   "flowrestling:2027-carmen-mercadante-white-cap-memorial-holiday-tournament:2027-01-03": {
     "at": "2026-11-30T12:30:24+00:00",
@@ -349,6 +384,16 @@
     "name": "2027 Lenny Ferraro Memorial Tournament",
     "reason": "same-date duplicate of pywrestling:lenny-ferraro-memorial-tournament:2027-01-17"
   },
+  "flowrestling:2027-little-bulldog-s:2027-01-10": {
+    "at": "2026-12-21T16:39:06+00:00",
+    "name": "2027 Little Bulldog's",
+    "reason": "same-date duplicate of pywrestling:claysburg-kimmel-ring-of-champions:2027-01-10"
+  },
+  "flowrestling:2027-mawa-district-claysburg:2027-04-11": {
+    "at": "2026-12-21T16:39:08+00:00",
+    "name": "2027 MAWA District-Claysburg",
+    "reason": "same-date duplicate of pywrestling:mawa-claysburg-kimmel-district-tournament:2027-04-11"
+  },
   "flowrestling:2027-pine-richland-ram-slam-youth-tournament:2027-01-30": {
     "at": "2026-11-30T12:30:38+00:00",
     "name": "2027 Pine Richland Ram Slam Youth Tournament",
@@ -369,6 +414,11 @@
     "name": "2027 Selinsgrove Myrtle Ray Round Robin",
     "reason": "same-date duplicate of pywrestling:myrtle-ray-wrestling-tournament:2027-01-02"
   },
+  "flowrestling:2027-shippensburg-open:2027-01-03": {
+    "at": "2026-12-21T16:39:46+00:00",
+    "name": "2027 Shippensburg Open",
+    "reason": "same-date duplicate of pywrestling:shippensburg-open-tournament:2027-01-03"
+  },
   "flowrestling:2027-steve-deaton-varsity-memorial:2027-01-30:2gs1ND2k9KnAFyjv": {
     "at": "2026-11-25T13:53:04+00:00",
     "name": "2027 Steve Deaton Varsity Memorial",
@@ -378,6 +428,16 @@
     "at": "2026-10-05T16:38:46+00:00",
     "name": "2027 Ted Gates 1st Year & Odd Age",
     "reason": "same-date duplicate of pywrestling:ted-gates-memorial-tournament:2027-03-07 (Brock 2026-10-05)"
+  },
+  "flowrestling:2027-winnisquam-winter-classic:2027-01-09:n16348439": {
+    "at": "2026-12-21T16:39:52+00:00",
+    "name": "2027 Winnisquam Winter Classic",
+    "reason": "same-date duplicate of flowrestling:2027-winnisquam-winter-classic:2027-01-09"
+  },
+  "flowrestling:2027-wyoming-valley-conference:2027-01-09:n16559522": {
+    "at": "2026-12-21T16:39:56+00:00",
+    "name": "2027 Wyoming Valley Conference",
+    "reason": "same-date duplicate of flowrestling:2027-wyoming-valley-conference:2027-01-09"
   },
   "flowrestling:24th-mars-wrestling-glenn-clark-tournament:2026-12-06": {
     "at": "2026-11-30T12:30:47+00:00",
@@ -394,6 +454,21 @@
     "name": "2nd An Sierra Pacific Girls Invite",
     "reason": "invitational"
   },
+  "flowrestling:2nd-annual-morey-memorial:2027-01-09:n16219089": {
+    "at": "2026-12-21T16:39:55+00:00",
+    "name": "2nd Annual Morey Memorial",
+    "reason": "same-date duplicate of flowrestling:2nd-annual-morey-memorial:2027-01-09"
+  },
+  "flowrestling:2nd-annual-park-after-dark:2027-01-08:n16435854": {
+    "at": "2026-12-21T16:39:47+00:00",
+    "name": "2nd Annual Park After Dark",
+    "reason": "same-date duplicate of flowrestling:2nd-annual-park-after-dark:2027-01-08"
+  },
+  "flowrestling:37th-tuffy-mcvay-tournament:2027-01-01": {
+    "at": "2026-12-21T16:39:42+00:00",
+    "name": "37th Tuffy McVay Tournament",
+    "reason": "same-date duplicate of pywrestling:tuffy-mcvay-tournament:2027-01-01"
+  },
   "flowrestling:42nd-annual-council-rock-indian-open:2027-01-03": {
     "at": "2026-11-30T12:30:06+00:00",
     "name": "42nd Annual Council Rock Indian Open",
@@ -403,6 +478,16 @@
     "at": "2026-11-09T15:22:30+00:00",
     "name": "48th Annual Dover Youth Wrestling",
     "reason": "same-date duplicate of pywrestling:dover-youth-wrestling-tournament:2026-12-06"
+  },
+  "flowrestling:58th-akron-holiday-varsity-tournament:2026-12-29": {
+    "at": "2026-12-21T16:39:31+00:00",
+    "name": "58th Akron Holiday Varsity Tournament",
+    "reason": "same-date duplicate of trackwrestling:58th-akron-holiday-varsity-tournament:2026-12-29"
+  },
+  "flowrestling:5th-annual-cavalier-classic:2026-12-29": {
+    "at": "2026-12-21T16:39:30+00:00",
+    "name": "5th Annual Cavalier Classic",
+    "reason": "same-date duplicate of trackwrestling:5th-annual-cavalier-classic:2026-12-29"
   },
   "flowrestling:5th-annual-coolidge-girls-invitational:2027-01-09": {
     "at": "2026-09-22T11:19:29+00:00",
@@ -414,10 +499,20 @@
     "name": "5th Annual Coolidge Girls Invitational",
     "reason": "invitational"
   },
+  "flowrestling:60th-mid-hudson-tournament:2026-12-28": {
+    "at": "2026-12-21T16:39:24+00:00",
+    "name": "60th Mid Hudson Tournament",
+    "reason": "same-date duplicate of trackwrestling:60th-mid-hudson-tournament:2026-12-28"
+  },
   "flowrestling:6th-annual-hammer-invitational:2026-12-19": {
     "at": "2026-11-25T13:42:37+00:00",
     "name": "6th Annual Hammer Invitational",
     "reason": "invitational"
+  },
+  "flowrestling:abe-s-rumble:2026-12-29:n16414604": {
+    "at": "2026-12-21T16:39:33+00:00",
+    "name": "Abe`s Rumble",
+    "reason": "same-date duplicate of flowrestling:abe-s-rumble:2026-12-29"
   },
   "flowrestling:abraham-lincoln-hs-bristol-hs:2027-01-27:2sKpgGicMy7uEILt": {
     "at": "2026-09-22T13:56:29+00:00",
@@ -444,6 +539,11 @@
     "name": "AHSAA 6A North Seeding",
     "reason": "duplicate of flowrestling:ahsaa-6a-north-seeding:2027-02-05"
   },
+  "flowrestling:ahsaa-6a-north-seeding:2027-02-05:n16121308": {
+    "at": "2026-12-21T16:40:50+00:00",
+    "name": "AHSAA 6A North Seeding",
+    "reason": "same-date duplicate of flowrestling:ahsaa-6a-north-seeding:2027-02-05"
+  },
   "flowrestling:air-force-little-rock:2026-11-21:23qRYTFFfnbxkCvZ": {
     "at": "2026-10-05T16:03:39+00:00",
     "name": "Air Force @ Little Rock",
@@ -463,6 +563,11 @@
     "at": "2026-10-05T19:42:36+00:00",
     "name": "Alisal @ Monterey",
     "reason": "same-date duplicate of flowrestling:alisal-monterey:2027-02-03"
+  },
+  "flowrestling:all-fox-valley-wrestling-tournament:2027-01-30:n16394157": {
+    "at": "2026-12-21T16:40:43+00:00",
+    "name": "All Fox Valley Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:all-fox-valley-wrestling-tournament:2027-01-30"
   },
   "flowrestling:allen-montevallo:2026-12-03:2APW8XdXSVOTG4Kl": {
     "at": "2026-10-05T16:03:53+00:00",
@@ -654,10 +759,45 @@
     "name": "Bandys High School @ East Lincoln High School",
     "reason": "same-date duplicate of flowrestling:bandys-high-school-east-lincoln-high-school:2027-01-22"
   },
+  "flowrestling:battle-at-the-bridge:2026-12-29:n16187468": {
+    "at": "2026-12-21T16:39:34+00:00",
+    "name": "Battle at the BRIDGE",
+    "reason": "same-date duplicate of flowrestling:battle-at-the-bridge:2026-12-29"
+  },
+  "flowrestling:battle-at-the-bridge:2026-12-29:n16427144": {
+    "at": "2026-12-21T16:39:35+00:00",
+    "name": "Battle at the Bridge",
+    "reason": "same-date duplicate of flowrestling:battle-at-the-bridge:2026-12-29"
+  },
   "flowrestling:battle-at-the-nest:2026-12-12": {
     "at": "2026-11-30T12:29:35+00:00",
     "name": "Battle at the Nest",
     "reason": "same-date duplicate of pywrestling:battle-at-the-nest:2026-12-12"
+  },
+  "flowrestling:battle-in-the-nest:2027-01-23:n16324486": {
+    "at": "2026-12-21T16:40:05+00:00",
+    "name": "Battle in the Nest",
+    "reason": "same-date duplicate of flowrestling:battle-in-the-nest:2027-01-23"
+  },
+  "flowrestling:battle-of-the-bay:2027-01-09": {
+    "at": "2026-12-21T16:39:50+00:00",
+    "name": "Battle of the Bay",
+    "reason": "same-date duplicate of pywrestling:rambler-battle-on-the-bay-duals:2027-01-09"
+  },
+  "flowrestling:battle-of-the-braids:2027-01-09:n16266226": {
+    "at": "2026-12-21T16:39:54+00:00",
+    "name": "Battle of the Braids",
+    "reason": "same-date duplicate of flowrestling:battle-of-the-braids:2027-01-09"
+  },
+  "flowrestling:battle-of-the-braids:2027-01-09:n16328595": {
+    "at": "2026-12-21T16:39:53+00:00",
+    "name": "Battle of the Braids",
+    "reason": "same-date duplicate of flowrestling:battle-of-the-braids:2027-01-09"
+  },
+  "flowrestling:battle-of-the-braids:2027-01-09:n16348721": {
+    "at": "2026-12-21T16:39:51+00:00",
+    "name": "Battle of The Braids",
+    "reason": "same-date duplicate of flowrestling:battle-of-the-braids:2027-01-09"
   },
   "flowrestling:battle-of-the-petroglyphs:2026-11-20:2YYhvkptJEvU9A20": {
     "at": "2026-10-26T15:45:02+00:00",
@@ -668,6 +808,16 @@
     "at": "2026-10-26T15:45:03+00:00",
     "name": "Battle of the Petroglyphs",
     "reason": "same-date duplicate of flowrestling:battle-of-the-petroglyphs:2026-11-20"
+  },
+  "flowrestling:battler-invitational-2026:2027-01-16": {
+    "at": "2026-12-21T16:39:04+00:00",
+    "name": "Battler Invitational 2026",
+    "reason": "invitational"
+  },
+  "flowrestling:bedford-novice:2026-12-20": {
+    "at": "2026-12-21T16:39:10+00:00",
+    "name": "Bedford Novice",
+    "reason": "same-date duplicate of pywrestling:joel-easter-novice-tournament:2026-12-20"
   },
   "flowrestling:belleville-althoff-catholic-hillsboro:2026-12-05:2j6XjFweUz8xrmCE": {
     "at": "2026-10-26T15:44:10+00:00",
@@ -739,6 +889,11 @@
     "name": "Bishop Heelan Invite 2026",
     "reason": "invitational"
   },
+  "flowrestling:black-watch:2026-12-28": {
+    "at": "2026-12-21T16:39:27+00:00",
+    "name": "Black Watch",
+    "reason": "same-date duplicate of trackwrestling:blackwatch-2026:2026-12-28"
+  },
   "flowrestling:blackburn-eureka:2026-12-17": {
     "at": "2026-09-22T11:19:38+00:00",
     "name": "Blackburn @ Eureka",
@@ -748,6 +903,11 @@
     "at": "2026-09-22T11:19:39+00:00",
     "name": "Blackburn @ Eureka",
     "reason": "college event"
+  },
+  "flowrestling:blackwatch-2026:2026-12-28": {
+    "at": "2026-12-21T16:39:25+00:00",
+    "name": "Blackwatch 2026",
+    "reason": "same-date duplicate of trackwrestling:blackwatch-2026:2026-12-28"
   },
   "flowrestling:bluefield-st-allen:2026-11-18:2IuvmP7nyQzF34fr": {
     "at": "2026-10-05T19:42:34+00:00",
@@ -799,6 +959,11 @@
     "name": "California School for the Deaf, Riverside @ Santa Rosa Academy",
     "reason": "same-date duplicate of flowrestling:california-school-for-the-deaf-riverside-santa-rosa-academy:2027-01-13"
   },
+  "flowrestling:cape-central-jv-tiger-classic:2026-12-22": {
+    "at": "2026-12-21T16:39:17+00:00",
+    "name": "Cape Central JV Tiger Classic",
+    "reason": "same-date duplicate of trackwrestling:cape-central-jv-tiger-classic:2026-12-22"
+  },
   "flowrestling:carmel-arlington:2027-01-28:2PdnUnzZACiQ7mm3": {
     "at": "2026-10-12T16:46:24+00:00",
     "name": "Carmel @ Arlington",
@@ -823,6 +988,11 @@
     "at": "2026-09-22T11:19:49+00:00",
     "name": "Carthage @ North Central (IL)",
     "reason": "college event"
+  },
+  "flowrestling:cedar-bluffs-rumble-on-the-bluff:2026-12-30": {
+    "at": "2026-12-21T16:39:38+00:00",
+    "name": "Cedar Bluffs Rumble on the Bluff",
+    "reason": "same-date duplicate of trackwrestling:cedar-bluffs-rumble-on-the-bluff:2026-12-30"
   },
   "flowrestling:centenary-nj-alvernia:2026-12-05": {
     "at": "2026-10-05T16:03:40+00:00",
@@ -924,6 +1094,11 @@
     "name": "Coxsackie Athens @ Greenville",
     "reason": "same-date duplicate of flowrestling:coxsackie-athens-greenville:2026-12-11"
   },
+  "flowrestling:cryin-creek-duals:2026-12-28": {
+    "at": "2026-12-21T16:39:29+00:00",
+    "name": "Cryin` Creek Duals",
+    "reason": "same-date duplicate of trackwrestling:cryin-creek-duals:2026-12-28"
+  },
   "flowrestling:curwensville-youth-tournament:2026-11-21": {
     "at": "2026-10-26T15:36:00+00:00",
     "name": "Curwensville Youth Tournament",
@@ -984,6 +1159,11 @@
     "name": "Darien (Hinsdale South) @ Maywood (Proviso East)",
     "reason": "same-date duplicate of flowrestling:darien-hinsdale-south-maywood-proviso-east:2026-12-05"
   },
+  "flowrestling:david-ironman-memorial-tournament:2027-01-02:n16394053": {
+    "at": "2026-12-21T16:39:45+00:00",
+    "name": "David Ironman Memorial Tournament",
+    "reason": "same-date duplicate of flowrestling:david-ironman-memorial-tournament:2027-01-02"
+  },
   "flowrestling:delano-el-diamante:2026-12-02:2lvDO3Mx8FZi128x": {
     "at": "2026-10-26T15:44:33+00:00",
     "name": "Delano @ El Diamante",
@@ -1028,6 +1208,11 @@
     "at": "2026-10-05T19:42:40+00:00",
     "name": "Eagleview MS @ Lewis-Palmer Middle School",
     "reason": "same-date duplicate of flowrestling:eagleview-ms-lewis-palmer-middle-school:2026-10-22"
+  },
+  "flowrestling:earnest-brown-memorial-girls:2027-01-02:n16570133": {
+    "at": "2026-12-21T16:39:43+00:00",
+    "name": "Earnest Brown Memorial Girls",
+    "reason": "same-date duplicate of flowrestling:earnest-brown-memorial-girls:2027-01-02"
   },
   "flowrestling:east-bakersfield-foothill-high-bakersfield:2026-11-19:2v0ciEw6kKIZzIud": {
     "at": "2026-10-26T15:35:35+00:00",
@@ -1169,6 +1354,21 @@
     "name": "Escape The Den",
     "reason": "same-date duplicate of pywrestling:escape-the-den:2026-12-13"
   },
+  "flowrestling:escape-the-rock:2027-01-16:n16199266": {
+    "at": "2026-12-21T16:40:03+00:00",
+    "name": "Escape The Rock",
+    "reason": "same-date duplicate of flowrestling:escape-the-rock:2027-01-16"
+  },
+  "flowrestling:escape-the-rock:2027-01-16:n16272737": {
+    "at": "2026-12-21T16:40:01+00:00",
+    "name": "Escape the Rock",
+    "reason": "same-date duplicate of flowrestling:escape-the-rock:2027-01-16"
+  },
+  "flowrestling:escape-the-rock:2027-01-16:n16353198": {
+    "at": "2026-12-21T16:40:02+00:00",
+    "name": "Escape the Rock",
+    "reason": "same-date duplicate of flowrestling:escape-the-rock:2027-01-16"
+  },
   "flowrestling:etowah-north-cobb:2026-12-09:2eEUIVu5pfbpT7i8": {
     "at": "2026-10-26T15:35:38+00:00",
     "name": "Etowah @ North Cobb",
@@ -1194,10 +1394,30 @@
     "name": "Farmingdale @ Oceanside",
     "reason": "same-date duplicate of flowrestling:farmingdale-oceanside:2027-01-14"
   },
+  "flowrestling:fhsaa-2a-r1:2027-02-26:n16415237": {
+    "at": "2026-12-21T16:40:53+00:00",
+    "name": "FHSAA 2A R1",
+    "reason": "same-date duplicate of flowrestling:fhsaa-2a-r1:2027-02-26"
+  },
   "flowrestling:fhsaa-dual-team-2a-regions-9-10:2027-01-14:2hDsCJZKJgULFHir": {
     "at": "2026-09-22T11:20:49+00:00",
     "name": "FHSAA Dual Team 2A Regions 9-10",
     "reason": "duplicate of flowrestling:fhsaa-dual-team-2a-regions-9-10:2027-01-14"
+  },
+  "flowrestling:fillmore-central-boys-tournament-26-27:2026-12-29": {
+    "at": "2026-12-21T16:39:32+00:00",
+    "name": "Fillmore Central Boys Tournament 26/27",
+    "reason": "same-date duplicate of trackwrestling:fillmore-central-boys-tournament-26-27:2026-12-29"
+  },
+  "flowrestling:fort-campbell-ms-classic:2026-12-22": {
+    "at": "2026-12-21T16:39:14+00:00",
+    "name": "Fort Campbell MS Classic",
+    "reason": "same-date duplicate of trackwrestling:fort-campbell-ms-classic:2026-12-22"
+  },
+  "flowrestling:fort-campbell-region-1-jv-regions:2026-12-30": {
+    "at": "2026-12-21T16:39:39+00:00",
+    "name": "Fort Campbell Region 1 JV Regions",
+    "reason": "same-date duplicate of trackwrestling:fort-campbell-region-1-jv-regions:2026-12-30"
   },
   "flowrestling:fox-chapel-area-hs-hampton-hs:2027-01-07:2nHjqFX0mpF37nzB": {
     "at": "2026-09-22T11:20:20+00:00",
@@ -1259,15 +1479,245 @@
     "name": "Gauntlet at the Vine",
     "reason": "same-date duplicate of flowrestling:gauntlet-at-the-vine:2026-12-09"
   },
+  "flowrestling:ghsa-division-1-area-1:2027-01-29:n16561617": {
+    "at": "2026-12-21T16:40:42+00:00",
+    "name": "GHSA Division 1 Area 1",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-1-area-1:2027-01-29"
+  },
+  "flowrestling:ghsa-division-1-area-2:2027-01-29:n16561618": {
+    "at": "2026-12-21T16:40:41+00:00",
+    "name": "GHSA Division 1 Area 2",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-1-area-2:2027-01-29"
+  },
+  "flowrestling:ghsa-division-1-area-3:2027-01-29:n16561619": {
+    "at": "2026-12-21T16:40:40+00:00",
+    "name": "GHSA Division 1 Area 3",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-1-area-3:2027-01-29"
+  },
+  "flowrestling:ghsa-division-1-area-4:2027-01-29:n16561620": {
+    "at": "2026-12-21T16:40:39+00:00",
+    "name": "GHSA Division 1 Area 4",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-1-area-4:2027-01-29"
+  },
+  "flowrestling:ghsa-division-1-area-5:2027-01-29:n16561621": {
+    "at": "2026-12-21T16:40:38+00:00",
+    "name": "GHSA Division 1 Area 5",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-1-area-5:2027-01-29"
+  },
+  "flowrestling:ghsa-division-1-area-6:2027-01-29:n16561622": {
+    "at": "2026-12-21T16:40:37+00:00",
+    "name": "GHSA Division 1 Area 6",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-1-area-6:2027-01-29"
+  },
+  "flowrestling:ghsa-division-1-area-7:2027-01-29:n16561625": {
+    "at": "2026-12-21T16:40:36+00:00",
+    "name": "GHSA Division 1 Area 7",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-1-area-7:2027-01-29"
+  },
+  "flowrestling:ghsa-division-1-area-8:2027-01-29:n16561626": {
+    "at": "2026-12-21T16:40:35+00:00",
+    "name": "GHSA Division 1 Area 8",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-1-area-8:2027-01-29"
+  },
+  "flowrestling:ghsa-division-1-section-a:2027-02-05:n16561730": {
+    "at": "2026-12-21T16:40:49+00:00",
+    "name": "GHSA Division 1 Section A",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-1-section-a:2027-02-05"
+  },
+  "flowrestling:ghsa-division-2-area-1:2027-01-29:n16561627": {
+    "at": "2026-12-21T16:40:34+00:00",
+    "name": "GHSA Division 2 Area 1",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-area-1:2027-01-29"
+  },
+  "flowrestling:ghsa-division-2-area-2:2027-01-29:n16561628": {
+    "at": "2026-12-21T16:40:33+00:00",
+    "name": "GHSA Division 2 Area 2",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-area-2:2027-01-29"
+  },
+  "flowrestling:ghsa-division-2-area-3:2027-01-29:n16561629": {
+    "at": "2026-12-21T16:40:32+00:00",
+    "name": "GHSA Division 2 Area 3",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-area-3:2027-01-29"
+  },
+  "flowrestling:ghsa-division-2-area-4:2027-01-29:n16561630": {
+    "at": "2026-12-21T16:40:31+00:00",
+    "name": "GHSA Division 2 Area 4",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-area-4:2027-01-29"
+  },
+  "flowrestling:ghsa-division-2-area-5:2027-01-29:n16561631": {
+    "at": "2026-12-21T16:40:30+00:00",
+    "name": "GHSA Division 2 Area 5",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-area-5:2027-01-29"
+  },
+  "flowrestling:ghsa-division-2-area-6:2027-01-29:n16561633": {
+    "at": "2026-12-21T16:40:29+00:00",
+    "name": "GHSA Division 2 Area 6",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-area-6:2027-01-29"
+  },
+  "flowrestling:ghsa-division-2-area-7:2027-01-29:n16561634": {
+    "at": "2026-12-21T16:40:28+00:00",
+    "name": "GHSA Division 2 Area 7",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-area-7:2027-01-29"
+  },
+  "flowrestling:ghsa-division-2-area-8:2027-01-29:n16561635": {
+    "at": "2026-12-21T16:40:27+00:00",
+    "name": "GHSA Division 2 Area 8",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-area-8:2027-01-29"
+  },
+  "flowrestling:ghsa-division-2-section-a:2027-02-05:n16561732": {
+    "at": "2026-12-21T16:40:48+00:00",
+    "name": "GHSA Division 2 Section A",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-section-a:2027-02-05"
+  },
+  "flowrestling:ghsa-division-2-section-b:2027-02-05:n16561733": {
+    "at": "2026-12-21T16:40:47+00:00",
+    "name": "GHSA Division 2 Section B",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-2-section-b:2027-02-05"
+  },
+  "flowrestling:ghsa-division-3-area-1:2027-01-29:n16561636": {
+    "at": "2026-12-21T16:40:26+00:00",
+    "name": "GHSA Division 3 Area 1",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-3-area-1:2027-01-29"
+  },
+  "flowrestling:ghsa-division-3-area-2:2027-01-29:n16561639": {
+    "at": "2026-12-21T16:40:26+00:00",
+    "name": "GHSA Division 3 Area 2",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-3-area-2:2027-01-29"
+  },
+  "flowrestling:ghsa-division-3-area-3:2027-01-29:n16561642": {
+    "at": "2026-12-21T16:40:24+00:00",
+    "name": "GHSA Division 3 Area 3",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-3-area-3:2027-01-29"
+  },
+  "flowrestling:ghsa-division-3-area-4:2027-01-29:n16561641": {
+    "at": "2026-12-21T16:40:25+00:00",
+    "name": "GHSA Division 3 Area 4",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-3-area-4:2027-01-29"
+  },
+  "flowrestling:ghsa-division-3-area-6:2027-01-29:n16561648": {
+    "at": "2026-12-21T16:40:20+00:00",
+    "name": "GHSA Division 3 Area 6",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-3-area-6:2027-01-29"
+  },
+  "flowrestling:ghsa-division-3-area-7:2027-01-29:n16561657": {
+    "at": "2026-12-21T16:40:15+00:00",
+    "name": "GHSA Division 3 Area 7",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-3-area-7:2027-01-29"
+  },
+  "flowrestling:ghsa-division-3-area-8:2027-01-29:n16561656": {
+    "at": "2026-12-21T16:40:16+00:00",
+    "name": "GHSA Division 3 Area 8",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-3-area-8:2027-01-29"
+  },
+  "flowrestling:ghsa-division-3-section-a:2027-02-05:n16561734": {
+    "at": "2026-12-21T16:40:46+00:00",
+    "name": "GHSA Division 3 Section A",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-3-section-a:2027-02-05"
+  },
   "flowrestling:ghsa-division-4-area-1:2027-01-29:2hlK0flsPq10pWWL": {
     "at": "2026-10-12T16:46:26+00:00",
     "name": "GHSA Division 4 Area 1",
     "reason": "same-date duplicate of flowrestling:ghsa-division-4-area-1:2027-01-29"
   },
+  "flowrestling:ghsa-division-4-area-1:2027-01-29:n16561654": {
+    "at": "2026-12-21T16:40:17+00:00",
+    "name": "GHSA Division 4 Area 1",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-4-area-1:2027-01-29"
+  },
+  "flowrestling:ghsa-division-4-area-2:2027-01-29:n16561652": {
+    "at": "2026-12-21T16:40:18+00:00",
+    "name": "GHSA Division 4 Area 2",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-4-area-2:2027-01-29"
+  },
+  "flowrestling:ghsa-division-4-area-3:2027-01-29:n16561650": {
+    "at": "2026-12-21T16:40:19+00:00",
+    "name": "GHSA Division 4 Area 3",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-4-area-3:2027-01-29"
+  },
+  "flowrestling:ghsa-division-4-area-4:2027-01-29:n16561658": {
+    "at": "2026-12-21T16:40:14+00:00",
+    "name": "GHSA Division 4 Area 4",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-4-area-4:2027-01-29"
+  },
+  "flowrestling:ghsa-division-4-area-5:2027-01-29:n16561647": {
+    "at": "2026-12-21T16:40:21+00:00",
+    "name": "GHSA Division 4 Area 5",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-4-area-5:2027-01-29"
+  },
+  "flowrestling:ghsa-division-4-area-6:2027-01-29:n16561659": {
+    "at": "2026-12-21T16:40:13+00:00",
+    "name": "GHSA Division 4 Area 6",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-4-area-6:2027-01-29"
+  },
+  "flowrestling:ghsa-division-4-area-7:2027-01-29:n16561661": {
+    "at": "2026-12-21T16:40:12+00:00",
+    "name": "GHSA Division 4 Area 7",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-4-area-7:2027-01-29"
+  },
+  "flowrestling:ghsa-division-4-area-8:2027-01-29:n16561662": {
+    "at": "2026-12-21T16:40:11+00:00",
+    "name": "GHSA Division 4 Area 8",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-4-area-8:2027-01-29"
+  },
+  "flowrestling:ghsa-division-4-section-a:2027-02-05:n16561738": {
+    "at": "2026-12-21T16:40:45+00:00",
+    "name": "GHSA Division 4 Section A",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-4-section-a:2027-02-05"
+  },
+  "flowrestling:ghsa-division-5-area-1:2027-01-29:n16561663": {
+    "at": "2026-12-21T16:40:10+00:00",
+    "name": "GHSA Division 5 Area 1",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-5-area-1:2027-01-29"
+  },
+  "flowrestling:ghsa-division-5-area-2:2027-01-29:n16561664": {
+    "at": "2026-12-21T16:40:09+00:00",
+    "name": "GHSA Division 5 Area 2",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-5-area-2:2027-01-29"
+  },
+  "flowrestling:ghsa-division-5-area-3:2027-01-29:n16561665": {
+    "at": "2026-12-21T16:40:08+00:00",
+    "name": "GHSA Division 5 Area 3",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-5-area-3:2027-01-29"
+  },
+  "flowrestling:ghsa-division-5-area-4:2027-01-29:n16561666": {
+    "at": "2026-12-21T16:40:07+00:00",
+    "name": "GHSA Division 5 Area 4",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-5-area-4:2027-01-29"
+  },
+  "flowrestling:ghsa-division-5-area-5:2027-01-29:n16561644": {
+    "at": "2026-12-21T16:40:22+00:00",
+    "name": "GHSA Division 5 Area 5",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-5-area-5:2027-01-29"
+  },
+  "flowrestling:ghsa-division-5-area-6:2027-01-29:n16561667": {
+    "at": "2026-12-21T16:40:06+00:00",
+    "name": "GHSA Division 5 Area 6",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-5-area-6:2027-01-29"
+  },
+  "flowrestling:ghsa-division-5-area-7:2027-01-29:n16561673": {
+    "at": "2026-12-21T16:40:05+00:00",
+    "name": "GHSA Division 5 Area 7",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-5-area-7:2027-01-29"
+  },
+  "flowrestling:ghsa-division-5-area-8:2027-01-29:n16561643": {
+    "at": "2026-12-21T16:40:23+00:00",
+    "name": "GHSA Division 5 Area 8",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-5-area-8:2027-01-29"
+  },
+  "flowrestling:ghsa-division-5-section-a:2027-02-05:n16561741": {
+    "at": "2026-12-21T16:40:44+00:00",
+    "name": "GHSA Division 5 Section A",
+    "reason": "same-date duplicate of flowrestling:ghsa-division-5-section-a:2027-02-05"
+  },
   "flowrestling:girl-on-fire:2026-11-21": {
     "at": "2026-11-09T15:29:17+00:00",
     "name": "Girl on Fire",
     "reason": "same-date duplicate of flowrestling:girl-on-fire:2026-11-21:2qNxBh94v8h2l0gA"
+  },
+  "flowrestling:girls-battle-at-the-bridge:2026-12-30:n16185958": {
+    "at": "2026-12-21T16:39:41+00:00",
+    "name": "Girls Battle at the Bridge",
+    "reason": "same-date duplicate of flowrestling:girls-battle-at-the-bridge:2026-12-30"
   },
   "flowrestling:girls-warriors-invitational:2027-01-16": {
     "at": "2026-09-22T11:19:55+00:00",
@@ -1288,6 +1738,11 @@
     "at": "2026-10-26T15:45:19+00:00",
     "name": "Gloucester City JR/SR @ West Deptford",
     "reason": "same-date duplicate of flowrestling:gloucester-city-jr-sr-west-deptford:2027-01-07"
+  },
+  "flowrestling:godwin-holiday-classic-jv-girls-varsity:2026-12-30": {
+    "at": "2026-12-21T16:39:40+00:00",
+    "name": "Godwin Holiday Classic JV/Girls Varsity",
+    "reason": "same-date duplicate of trackwrestling:godwin-holiday-classic-jv-girls-varsity:2026-12-30"
   },
   "flowrestling:golden-valley-bakersfield-east-bakersfield:2027-01-19:2Xj1h815ySjHR5fU": {
     "at": "2026-10-26T15:35:46+00:00",
@@ -1384,6 +1839,11 @@
     "name": "Holtville @ Elmore County School",
     "reason": "same-date duplicate of flowrestling:holtville-elmore-county-school:2026-11-19"
   },
+  "flowrestling:howell-rebel-rumble:2026-12-28": {
+    "at": "2026-12-21T16:39:26+00:00",
+    "name": "Howell Rebel Rumble",
+    "reason": "same-date duplicate of trackwrestling:howell-rebel-rumble:2026-12-28"
+  },
   "flowrestling:huntingdon-andrew-college:2026-12-10:2X6isC7hcByfIibK": {
     "at": "2026-10-05T16:03:41+00:00",
     "name": "Huntingdon @ Andrew College",
@@ -1418,6 +1878,11 @@
     "at": "2026-09-22T11:20:31+00:00",
     "name": "IGHSAU 1A Reg. Duals 3 @",
     "reason": "duplicate of flowrestling:ighsau-1a-reg-duals-3:2027-01-15"
+  },
+  "flowrestling:ihsa-boys-individual-state-finals:2027-02-18:n16486872": {
+    "at": "2026-12-21T16:40:51+00:00",
+    "name": "IHSA Boys Individual State Finals",
+    "reason": "same-date duplicate of flowrestling:ihsa-boys-individual-state-finals:2027-02-18"
   },
   "flowrestling:ihsaa-1a-regional-duals:2027-02-02:2xorHeezWNbDLZnE": {
     "at": "2026-09-22T11:20:35+00:00",
@@ -1519,10 +1984,30 @@
     "name": "Johnsonburg Youth Tournament",
     "reason": "same-date duplicate of pywrestling:paper-city-classic:2027-01-30"
   },
+  "flowrestling:jr-powerade-tournament:2026-12-27": {
+    "at": "2026-12-21T16:39:20+00:00",
+    "name": "Jr. Powerade Tournament",
+    "reason": "same-date duplicate of pywrestling:powerade-open-tournament:2026-12-27"
+  },
+  "flowrestling:junior-bebout-brawl:2027-01-17": {
+    "at": "2026-12-21T16:40:04+00:00",
+    "name": "Junior Bebout Brawl",
+    "reason": "same-date duplicate of pywrestling:jr-bebout-brawl-tournament:2027-01-17"
+  },
   "flowrestling:ken-ton-charter-school-for-applied-tech:2027-01-27:2iHgCkxzPaLU44uQ": {
     "at": "2026-10-26T15:35:29+00:00",
     "name": "Ken-Ton @ Charter School for Applied Tech",
     "reason": "same-date duplicate of flowrestling:ken-ton-charter-school-for-applied-tech:2027-01-27"
+  },
+  "flowrestling:khsaa-boys-coed-region-2:2027-02-19:n16461873": {
+    "at": "2026-12-21T16:40:52+00:00",
+    "name": "KHSAA Boys/Coed Region 2",
+    "reason": "same-date duplicate of flowrestling:khsaa-boys-coed-region-2:2027-02-19"
+  },
+  "flowrestling:khsaa-girls-region-2:2027-02-12:n16461886": {
+    "at": "2026-12-21T16:40:50+00:00",
+    "name": "KHSAA Girls Region 2",
+    "reason": "same-date duplicate of flowrestling:khsaa-girls-region-2:2027-02-12"
   },
   "flowrestling:kick-off-classic:2026-11-07:2h3iT5ChR1zvQbWg": {
     "at": "2026-10-05T19:42:50+00:00",
@@ -1538,6 +2023,11 @@
     "at": "2026-10-26T15:35:08+00:00",
     "name": "Kingston @ Newburgh Free Academy",
     "reason": "same-date duplicate of flowrestling:kingston-newburgh-free-academy:2026-12-23"
+  },
+  "flowrestling:kjk-classic-mercer-youth-n-o-g:2026-12-26": {
+    "at": "2026-12-21T16:39:18+00:00",
+    "name": "KJK Classic - Mercer Youth N-O-G",
+    "reason": "same-date duplicate of pywrestling:mercer-kjk-classic:2026-12-26"
   },
   "flowrestling:lady-bearcat-invitational:2026-12-22": {
     "at": "2026-09-22T11:19:49+00:00",
@@ -1583,6 +2073,11 @@
     "at": "2026-10-26T15:44:28+00:00",
     "name": "Lewis and Clark (Girls) @ Mead (Girls)",
     "reason": "same-date duplicate of flowrestling:lewis-and-clark-girls-mead-girls:2027-01-22"
+  },
+  "flowrestling:lil-hawks-rookie-rumble:2026-12-29": {
+    "at": "2026-12-21T16:39:36+00:00",
+    "name": "Lil` Hawks Rookie Rumble",
+    "reason": "same-date duplicate of trackwrestling:lil-hawks-rookie-rumble:2026-12-29"
   },
   "flowrestling:lincoln-southeast-lincoln-east:2027-01-15:2CTUfxiS9auaY8Yi": {
     "at": "2026-10-26T15:35:42+00:00",
@@ -1664,6 +2159,11 @@
     "name": "Manheim Township Youth Tournament",
     "reason": "same-date duplicate of pywrestling:manheim-township-youth-tournament:2027-02-06"
   },
+  "flowrestling:marc-murren-youth-open:2026-12-20:n16381299": {
+    "at": "2026-12-21T16:39:12+00:00",
+    "name": "Marc Murren Youth Open",
+    "reason": "same-date duplicate of flowrestling:marc-murren-youth-open:2026-12-20"
+  },
   "flowrestling:maria-carrillo-ukiah:2026-12-17:2g9yiP7jQZQabqSh": {
     "at": "2026-10-05T16:03:58+00:00",
     "name": "Maria Carrillo @ Ukiah",
@@ -1684,6 +2184,11 @@
     "name": "Mascoma Holiday Invitational",
     "reason": "invitational"
   },
+  "flowrestling:mawa-district-tournament-kennard-dale-hs:2027-03-06": {
+    "at": "2026-12-21T16:40:54+00:00",
+    "name": "MAWA District Tournament - Kennard-Dale HS",
+    "reason": "same-date duplicate of pywrestling:mawa-kennard-dale-district-tournament:2027-03-06"
+  },
   "flowrestling:mcintosh-county-academy-brunswick:2027-01-06:2KJHJcX9mk36gdhZ": {
     "at": "2026-10-05T19:42:35+00:00",
     "name": "McIntosh County Academy @ Brunswick",
@@ -1693,6 +2198,16 @@
     "at": "2026-10-12T16:46:09+00:00",
     "name": "MCM Boys Invitational 2026-2027",
     "reason": "invitational"
+  },
+  "flowrestling:mcwc-5th-annual-chip-aummiler-brawl:2027-01-10": {
+    "at": "2026-12-21T16:39:58+00:00",
+    "name": "MCWC 5th Annual Chip Aummiler Brawl",
+    "reason": "same-date duplicate of pywrestling:chip-aumilller-brawl:2027-01-10"
+  },
+  "flowrestling:meyersdale-little-raider-round-robin:2027-01-16": {
+    "at": "2026-12-21T16:40:00+00:00",
+    "name": "Meyersdale Little Raider Round Robin",
+    "reason": "same-date duplicate of pywrestling:meyersdale-little-raider-round-robin:2027-01-16"
   },
   "flowrestling:mifflinburg-youth-tournament:2027-01-09": {
     "at": "2026-11-30T12:30:19+00:00",
@@ -1937,6 +2452,11 @@
   "flowrestling:nurse-pro-plus-youth-tournament:2026-12-20": {
     "at": "2026-11-30T12:29:49+00:00",
     "name": "Nurse Pro Plus Youth Tournament",
+    "reason": "same-date duplicate of pywrestling:nurse-pro-plus-youth-tournament:2026-12-20"
+  },
+  "flowrestling:nurse:2026-12-20": {
+    "at": "2026-12-21T16:39:11+00:00",
+    "name": "nurse",
     "reason": "same-date duplicate of pywrestling:nurse-pro-plus-youth-tournament:2026-12-20"
   },
   "flowrestling:nuview-bridge-santa-rosa-academy:2026-12-16:2nSJWQ955ZuL1jdA": {
@@ -2184,6 +2704,21 @@
     "name": "Port Washington @ East Meadow",
     "reason": "same-date duplicate of flowrestling:port-washington-east-meadow:2027-01-15"
   },
+  "flowrestling:powerade:2026-12-27": {
+    "at": "2026-12-21T16:39:23+00:00",
+    "name": "Powerade",
+    "reason": "same-date duplicate of pywrestling:powerade-open-tournament:2026-12-27"
+  },
+  "flowrestling:powerade:2026-12-27:n16309930": {
+    "at": "2026-12-21T16:39:22+00:00",
+    "name": "POWERade",
+    "reason": "same-date duplicate of pywrestling:powerade-open-tournament:2026-12-27"
+  },
+  "flowrestling:powerade:2026-12-27:n16424219": {
+    "at": "2026-12-21T16:39:21+00:00",
+    "name": "Powerade",
+    "reason": "same-date duplicate of pywrestling:powerade-open-tournament:2026-12-27"
+  },
   "flowrestling:prairie-cedar-rapids-iowa-city-city-high:2027-01-22:2teXyZMtepUusuJm": {
     "at": "2026-09-22T11:20:32+00:00",
     "name": "Prairie, Cedar Rapids @ Iowa City, City High",
@@ -2223,6 +2758,21 @@
     "at": "2026-09-22T11:20:04+00:00",
     "name": "Region IV Duals 2026",
     "reason": "college event"
+  },
+  "flowrestling:republic-county-holiday-duals:2026-12-22": {
+    "at": "2026-12-21T16:39:16+00:00",
+    "name": "Republic County Holiday Duals",
+    "reason": "same-date duplicate of trackwrestling:republic-county-holiday-duals:2026-12-22"
+  },
+  "flowrestling:republic-county-holiday-girls-duals:2026-12-22": {
+    "at": "2026-12-21T16:39:15+00:00",
+    "name": "Republic County Holiday Girls Duals",
+    "reason": "same-date duplicate of trackwrestling:republic-county-holiday-girls-duals:2026-12-22"
+  },
+  "flowrestling:republic-county-kids-holiday-dual:2026-12-21": {
+    "at": "2026-12-21T16:39:13+00:00",
+    "name": "Republic County Kids Holiday Dual",
+    "reason": "same-date duplicate of trackwrestling:republic-county-kids-holiday-dual:2026-12-21"
   },
   "flowrestling:richmond-tomas-college-station-a-m-consolidated:2026-11-18:2ztd0yjTlalH60qf": {
     "at": "2026-10-05T16:03:53+00:00",
@@ -2374,6 +2924,11 @@
     "name": "Somerset Wrestling Tournament",
     "reason": "same-date duplicate of pywrestling:somerset-wrestling-tournament:2027-01-09"
   },
+  "flowrestling:somerset-wrestling-tournament:2027-01-10": {
+    "at": "2026-12-21T16:39:59+00:00",
+    "name": "Somerset Wrestling Tournament",
+    "reason": "same-date duplicate of pywrestling:somerset-wrestling-tournament:2027-01-10"
+  },
   "flowrestling:south-fayette-king-of-the-ring-tournament:2027-01-23": {
     "at": "2026-11-30T12:30:44+00:00",
     "name": "South Fayette \"King of the Ring\" Tournament",
@@ -2418,6 +2973,11 @@
     "at": "2026-11-25T13:42:39+00:00",
     "name": "St. Charles Invitational Girls 2026",
     "reason": "invitational"
+  },
+  "flowrestling:st-clairsville-whiteside-tournament:2026-12-30": {
+    "at": "2026-12-21T16:39:37+00:00",
+    "name": "St. Clairsville `Whiteside` Tournament",
+    "reason": "same-date duplicate of trackwrestling:st-clairsville-whiteside-tournament:2026-12-30"
   },
   "flowrestling:st-john-the-baptist-st-anthonys:2027-01-21:2yoPIWUvqE0irasK": {
     "at": "2026-10-26T15:44:26+00:00",
@@ -2474,6 +3034,11 @@
     "name": "The Classical Academy @ Florence High School",
     "reason": "same-date duplicate of flowrestling:the-classical-academy-florence-high-school:2027-02-05"
   },
+  "flowrestling:the-i-rock-you-roll-tour:2027-01-02:n16231713": {
+    "at": "2026-12-21T16:39:44+00:00",
+    "name": "The I Rock You Roll Tour!!!",
+    "reason": "same-date duplicate of flowrestling:the-i-rock-you-roll-tour:2027-01-02"
+  },
   "flowrestling:the-revolution-ladies-invitational:2026-12-19:2zJK72TNn0gbVQju": {
     "at": "2026-11-25T13:42:44+00:00",
     "name": "The Revolution Ladies Invitational",
@@ -2503,6 +3068,16 @@
     "at": "2026-11-30T12:30:13+00:00",
     "name": "Tri-Valley Tussle 2027",
     "reason": "same-date duplicate of pywrestling:tri-valley-tussle:2027-01-30"
+  },
+  "flowrestling:trinity-hiller-classic-novice:2027-01-10": {
+    "at": "2026-12-21T16:39:57+00:00",
+    "name": "Trinity Hiller Classic Novice",
+    "reason": "same-date duplicate of pywrestling:trinity-novice-tournament:2027-01-10"
+  },
+  "flowrestling:trinity-hiller-classic:2027-01-09": {
+    "at": "2026-12-21T16:39:48+00:00",
+    "name": "Trinity Hiller Classic",
+    "reason": "same-date duplicate of pywrestling:trinity-hiller-classic:2027-01-09"
   },
   "flowrestling:trinity-odd-age-tournament:2026-12-06": {
     "at": "2026-11-30T12:30:11+00:00",
@@ -2538,6 +3113,11 @@
     "at": "2026-10-26T15:45:18+00:00",
     "name": "Tulare Western @ Tulare Union",
     "reason": "same-date duplicate of flowrestling:tulare-western-tulare-union:2027-01-26"
+  },
+  "flowrestling:tyler-stufflebeam-memorial-tournament:2027-01-09": {
+    "at": "2026-12-21T16:39:49+00:00",
+    "name": "Tyler Stufflebeam Memorial Tournament",
+    "reason": "same-date duplicate of pywrestling:tyler-stufflebeam-memorial-tournament:2027-01-09"
   },
   "flowrestling:tyrone-youth-winter-classic:2027-01-16": {
     "at": "2026-11-09T15:22:26+00:00",
@@ -2629,6 +3209,11 @@
     "name": "VMS Wrestling Invite",
     "reason": "invitational"
   },
+  "flowrestling:w-j-christmas-classic:2026-12-20": {
+    "at": "2026-12-21T16:38:58+00:00",
+    "name": "W&J Christmas Classic",
+    "reason": "college event"
+  },
   "flowrestling:wallenpaupack-area-hs-west-scranton-hs:2027-01-21:2YsRdRUT3SKGkTw1": {
     "at": "2026-10-26T15:35:26+00:00",
     "name": "Wallenpaupack Area Hs @ West Scranton Hs",
@@ -2683,6 +3268,11 @@
     "at": "2026-10-05T19:42:58+00:00",
     "name": "West Lincoln High School @ Lincolnton High School",
     "reason": "same-date duplicate of flowrestling:west-lincoln-high-school-lincolnton-high-school:2027-01-23"
+  },
+  "flowrestling:west-memorial-brawl:2026-12-30:n16394036": {
+    "at": "2026-12-21T16:39:41+00:00",
+    "name": "West Memorial Brawl",
+    "reason": "same-date duplicate of flowrestling:west-memorial-brawl:2026-12-30"
   },
   "flowrestling:west-mesa-volcano-vista:2026-12-10:2uAoNSdTtN6SymOF": {
     "at": "2026-10-26T15:36:02+00:00",
@@ -2744,6 +3334,11 @@
     "name": "WHSAA 4A West Regional",
     "reason": "same-date duplicate of flowrestling:whsaa-4a-west-regional:2027-02-19"
   },
+  "flowrestling:wichita-northwest-boys-jv-inv-2026:2027-01-09": {
+    "at": "2026-12-21T16:39:02+00:00",
+    "name": "Wichita Northwest Boys JV Inv. 2026",
+    "reason": "invitational"
+  },
   "flowrestling:william-penn-baker-university:2026-11-19": {
     "at": "2026-09-22T11:20:05+00:00",
     "name": "William Penn @ Baker University",
@@ -2773,6 +3368,11 @@
     "at": "2026-10-05T19:42:56+00:00",
     "name": "Woodlake Union @ Golden West",
     "reason": "same-date duplicate of flowrestling:woodlake-union-golden-west:2027-01-19:2OL7d2l0PKgRF8c1"
+  },
+  "flowrestling:wright-city-jr-wildcats-beginners-tourny:2026-12-27": {
+    "at": "2026-12-21T16:39:20+00:00",
+    "name": "Wright City Jr Wildcats Beginners Tourny",
+    "reason": "same-date duplicate of trackwrestling:wright-city-jr-wildcats-beginners-tourny:2026-12-27"
   },
   "flowrestling:wyoming-air-force:2027-01-24": {
     "at": "2026-09-22T13:56:24+00:00",
@@ -3734,6 +4334,21 @@
     "name": "2027 Battle of the Bucks Boys varsity",
     "reason": "same-date duplicate of flowrestling:2027-battle-of-the-bucks-boys-varsity:2027-01-23"
   },
+  "trackwrestling:2027-bulldog-novice-wrestling-tournament:2027-01-03": {
+    "at": "2026-12-21T16:41:01+00:00",
+    "name": "2027 Bulldog Novice Wrestling Tournament",
+    "reason": "same-date duplicate of flowrestling:2027-bulldog-novice-wrestling-tournament:2027-01-03"
+  },
+  "trackwrestling:2027-chicken-wing-boys:2027-01-02": {
+    "at": "2026-12-21T16:40:57+00:00",
+    "name": "2027 Chicken Wing Boys",
+    "reason": "same-date duplicate of flowrestling:2027-chicken-wing-boys:2027-01-02"
+  },
+  "trackwrestling:2027-chicken-wing-girls:2027-01-02": {
+    "at": "2026-12-21T16:40:58+00:00",
+    "name": "2027 Chicken Wing Girls",
+    "reason": "same-date duplicate of flowrestling:2027-chicken-wing-boys:2027-01-02"
+  },
   "trackwrestling:2027-for-her-duals:2027-01-23": {
     "at": "2026-10-05T19:42:59+00:00",
     "name": "2027 For Her Duals",
@@ -3753,6 +4368,16 @@
     "at": "2026-10-05T16:04:07+00:00",
     "name": "2027 Puma Classic",
     "reason": "same-date duplicate of flowrestling:2027-puma-classic:2027-01-23"
+  },
+  "trackwrestling:2027-raven-rumble-girls:2027-01-09": {
+    "at": "2026-12-21T16:41:05+00:00",
+    "name": "2027 Raven Rumble Girls",
+    "reason": "same-date duplicate of flowrestling:2027-raven-rumble-girls:2027-01-09"
+  },
+  "trackwrestling:2027-raven-rumble:2027-01-09": {
+    "at": "2026-12-21T16:41:05+00:00",
+    "name": "2027 Raven Rumble",
+    "reason": "same-date duplicate of flowrestling:2027-raven-rumble-girls:2027-01-09"
   },
   "trackwrestling:2027-virginia-duals-kids-nationals-rookie-girls:2027-01-10": {
     "at": "2026-10-05T16:04:05+00:00",
@@ -3948,6 +4573,11 @@
     "at": "2026-12-14T16:52:51+00:00",
     "name": "5th Annual Girls` Border Brawl",
     "reason": "same-date duplicate of flowrestling:5th-annual-girls-border-brawl:2026-12-19"
+  },
+  "trackwrestling:5th-annual-lady-bearcat:2027-01-02": {
+    "at": "2026-12-21T16:40:58+00:00",
+    "name": "5th Annual Lady Bearcat",
+    "reason": "same-date duplicate of flowrestling:5th-annual-lady-bearcat:2027-01-02"
   },
   "trackwrestling:5th-annual-n-e-i-w-c:2026-11-22": {
     "at": "2026-10-12T16:46:30+00:00",
@@ -4269,10 +4899,20 @@
     "name": "Brewster New Year`s Brawl",
     "reason": "same-date duplicate of flowrestling:brewster-new-year-s-brawl:2026-12-27"
   },
+  "trackwrestling:bulldog-novice-tournament:2027-01-03": {
+    "at": "2026-12-21T16:41:02+00:00",
+    "name": "Bulldog novice tournament",
+    "reason": "same-date duplicate of flowrestling:2027-bulldog-novice-wrestling-tournament:2027-01-03"
+  },
   "trackwrestling:bw-invite:2026-11-21": {
     "at": "2026-11-09T15:22:26+00:00",
     "name": "BW Invite",
     "reason": "invitational"
+  },
+  "trackwrestling:cardinal-girls-scramble-varsity:2026-12-23": {
+    "at": "2026-12-21T16:40:56+00:00",
+    "name": "Cardinal Girls Scramble Varsity",
+    "reason": "same-date duplicate of flowrestling:eisenhower-varsity-mega-dual-2026:2026-12-23"
   },
   "trackwrestling:carmel-frosh-jv-scramble-12-19-26:2026-12-19": {
     "at": "2026-12-14T16:53:01+00:00",
@@ -4454,6 +5094,11 @@
     "name": "David Nichols Boys Scramble DELETE",
     "reason": "junk listing, name says DELETE (Brock 2026-10-05)"
   },
+  "trackwrestling:deland-duals:2027-01-08": {
+    "at": "2026-12-21T16:41:04+00:00",
+    "name": "Deland Duals",
+    "reason": "same-date duplicate of flowrestling:deland-duals:2027-01-08:n16625742"
+  },
   "trackwrestling:delete-delete-delete:2026-12-19": {
     "at": "2026-10-13T11:19:35+00:00",
     "name": "DELETE DELETE DELETE",
@@ -4523,6 +5168,11 @@
     "at": "2026-12-04T02:56:07+00:00",
     "name": "Downey 32 Way",
     "reason": "same-date duplicate of flowrestling:downey-32:2026-12-04"
+  },
+  "trackwrestling:duke-s-cup-2027:2027-01-09": {
+    "at": "2026-12-21T16:41:06+00:00",
+    "name": "Duke`s Cup 2027",
+    "reason": "same-date duplicate of flowrestling:duke-s-cup-2027:2027-01-09"
   },
   "trackwrestling:durham-jv-tournament-2026:2026-12-19": {
     "at": "2026-12-14T16:53:09+00:00",
@@ -4663,6 +5313,11 @@
     "at": "2026-12-14T16:55:27+00:00",
     "name": "Girls Battle at the Bridge",
     "reason": "same-date duplicate of flowrestling:girls-battle-at-the-bridge:2026-12-30"
+  },
+  "trackwrestling:girls-middle-school-challenge:2027-01-02": {
+    "at": "2026-12-21T16:40:59+00:00",
+    "name": "Girls Middle School Challenge",
+    "reason": "same-date duplicate of flowrestling:5th-annual-lady-bearcat:2027-01-02"
   },
   "trackwrestling:girls-ohs-warrior-championship:2026-12-19": {
     "at": "2026-12-14T16:53:13+00:00",
@@ -4869,6 +5524,11 @@
     "name": "JV Rio Hondo Scramble",
     "reason": "same-date duplicate of flowrestling:crash-and-clash-riwc-novice:2026-12-19"
   },
+  "trackwrestling:kbay-open-2027:2027-01-09": {
+    "at": "2026-12-21T16:41:07+00:00",
+    "name": "KBay Open 2027",
+    "reason": "same-date duplicate of flowrestling:kbay-open-2027:2027-01-09"
+  },
   "trackwrestling:king-of-the-mountain-boys:2026-12-19": {
     "at": "2026-12-14T16:53:19+00:00",
     "name": "King of the Mountain BOYS",
@@ -4993,6 +5653,11 @@
     "at": "2026-12-14T16:51:01+00:00",
     "name": "Mid-Lakes Junior High Conference 2026",
     "reason": "same-date duplicate of flowrestling:mid-lakes-junior-high-conference-2026:2026-12-16"
+  },
+  "trackwrestling:mlc-boys-conference:2027-01-06": {
+    "at": "2026-12-21T16:41:03+00:00",
+    "name": "MLC Boys Conference",
+    "reason": "same-date duplicate of flowrestling:lady-mid-lakes-conference:2027-01-06"
   },
   "trackwrestling:mountain-duals-26:2026-12-28": {
     "at": "2026-12-14T16:54:54+00:00",
@@ -5329,6 +5994,11 @@
     "name": "Texas Outlaw",
     "reason": "same-date duplicate of flowrestling:texas-ladies-outlaw:2027-01-01"
   },
+  "trackwrestling:the-6th-annual-bearcat-bash:2027-01-03": {
+    "at": "2026-12-21T16:41:02+00:00",
+    "name": "The 6th Annual Bearcat Bash",
+    "reason": "same-date duplicate of flowrestling:the-6th-annual-bearcat-bash:2027-01-03"
+  },
   "trackwrestling:the-brittany-david-invitational:2026-12-28": {
     "at": "2026-10-05T16:03:52+00:00",
     "name": "The Brittany David Invitational",
@@ -5373,6 +6043,11 @@
     "at": "2026-10-05T16:04:06+00:00",
     "name": "Tigress Scuffle 2027",
     "reason": "same-date duplicate of flowrestling:tigress-scuffle-2027:2027-01-16"
+  },
+  "trackwrestling:tom-lewis-classic:2027-01-02": {
+    "at": "2026-12-21T16:41:00+00:00",
+    "name": "Tom Lewis Classic",
+    "reason": "same-date duplicate of flowrestling:east-fairmont-tournament:2027-01-02"
   },
   "trackwrestling:tri-state-2026:2026-12-18": {
     "at": "2026-12-14T16:51:36+00:00",
