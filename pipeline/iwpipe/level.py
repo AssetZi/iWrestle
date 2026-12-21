@@ -159,16 +159,17 @@ EVENT_WORD = re.compile(
 # Said without a space too: "NorthMasonWinterClassic/HawkinsMemorial", "District1, 6-way".
 EVENT_STEM = re.compile(r"classic|memorial|tourn|champ|district|regional|sectional|tussle|annual|round|junior|\bjr\b|\d(?:st|nd|rd|th)\b", re.I)
 # Not lists: dates ("1/14/27", "26/27"), a lone pair of classes or levels
-# ("B/C", "HS/JH", "M/M"), "Boys & Girls", "Frosh/Soph", and a trailing state
-# (", FL").
+# ("B/C", "HS / JH", "M/M", "Fr/So", "Var/JV"), "Boys & Girls", and a trailing
+# state (", FL").
+LEVEL = r"(?:boys|girls|fr|fresh|frosh|freshman|so|soph|sophomore|var|varsity|jv|hs|jh|jhs|ms|elem|high school|middle school)"
 NOT_A_LIST = re.compile(
     r"\d+\s*/\s*\d+(?:\s*/\s*\d+)?"
-    r"|(?<!/)\b[A-Z]{1,2}/[A-Z]{1,2}\b(?!/)"
-    r"|(?i:\b(?:boys|girls|frosh|soph|varsity|jv)\s*(?:/|&|and)\s*(?:boys|girls|frosh|soph|varsity|jv)\b)"
+    r"|(?<!/)(?<!/ )\b[A-Z]{1,2}\s*/\s*[A-Z]{1,2}\b(?!\s*/)"
+    rf"|(?i:\b{LEVEL}\s*(?:/|&|and)\s*{LEVEL}\b)"
     r"|,\s*[A-Z]{2}\s*$"
 )
 LIST_SEPARATOR = re.compile(r",|/|\+|&|\band\b", re.I)
-# "Hammer & Anvil" and "Lads and Lasses" are tournaments. Two names joined
+# "Hammer & Anvil" and "Lads and Lases" are tournaments. Two names joined
 # only by "&" or "and" say too little, so those need a third.
 HARD_SEPARATOR = re.compile(r",|/|\+")
 

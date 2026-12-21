@@ -162,6 +162,8 @@ def test_a_name_that_is_only_a_list_of_schools_is_a_small_meet():
                  "Langley & Yorktown",   # two names and an "&": a meet, but so is "Hammer & Anvil"
                  "WTC/SPVA/MAC/PAC 27", "AW/CL/BH",   # initials alone: four conferences, or three schools
                  "Soldier Salute, Coralville", "Midlands, Day 1", "East/West All-Star",
+                 "Fort Zumwalt West Fr/So", "Nathan Hale HS / JH", "Will Rogers HS/JH", "Lincoln Var/JV",
+                 "Lincoln Fresh/Soph", "Middle School/High School Lincoln",
                  "Hammer & Anvil", "Lads and Lases", "2nd Annual Triton Tussle (Boys & Girls)",
                  "Iron Maiden/Jr.Iron Maiden", "NorthMasonWinterClassic/HawkinsMemorial", "FHSAA Girls 1A D1, FL",
                  "Grandview M/M Girls", "P.C.A.L. VARSITY BOYS/GIRLS", "1st & 2nd Round of Playoofs",

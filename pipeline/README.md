@@ -290,7 +290,7 @@ and any name with tournament, championship, classic or open in it stay.
 
 So is a name that is only a list of schools (`is_school_list`):
 `Gilbert, Bondurant-Farrar, Carlisle`, `Rolla/Seckman/Nixa JV`. It takes two
-names joined by a comma or a slash, or three joined by `&` or `and`
+names joined by a comma, a slash or a `+`, or three joined by `&` or `and`
 (`Hammer & Anvil` is a tournament), and no word an event uses for itself. A
 list of initials alone (`WTC/SPVA/MAC/PAC 27`) stays.
 
