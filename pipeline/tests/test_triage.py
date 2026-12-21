@@ -111,11 +111,11 @@ def test_a_youth_tournament_in_a_college_gym_is_not_a_college_event():
 
 # --- Same-day listings that are, and are not, one event ----------------------
 
-def listing(key, name, *, near=(), email="", status="approved"):
+def listing(key, name, *, near=(), email="", status="approved", address="1 Main Street, Gibsonia, PA 15044"):
     notes = [f"same day a few km from {other}, check for duplicate" for other in near]
     contact = {"email": email} if email else {}
     return key, {
-        "name": name, "date": key.rsplit(":", 1)[-1], "source": key.split(":")[0],
+        "name": name, "date": key.split(":")[2], "source": key.split(":")[0], "address": address,
         "sourceKey": key, "contact": contact, "review": {"status": status, "notes": notes},
     }
 
@@ -144,6 +144,45 @@ def salute_listings():
                 near=[RAM_SLAM], email="coach@example.org"),
         listing(RAM_SLAM, "Pine Richland Ram Slam", email="a@example.org"),
     ]
+
+
+BRAIDS_NC = "flowrestling:battle-of-the-braids:2027-01-09"
+BRAIDS_PA = "flowrestling:battle-of-the-braids:2027-01-09:n16266226"
+
+
+def braids(address):
+    """2026-12-21: the Carlisle, PA listing was dropped as a copy of the North Carolina one."""
+    return [
+        listing(BRAIDS_NC, "Battle of the Braids", email="coach@example.org",
+                address="Tryon International, 25 International Boulevard, Mill Spring, NC 28756"),
+        listing(BRAIDS_PA, "Battle of the Braids", near=[BRAIDS_NC], address=address),
+    ]
+
+
+def test_one_name_on_one_day_in_one_state_is_a_duplicate(monkeypatch, tmp_path):
+    plan = plan_of(monkeypatch, tmp_path, braids("Polk County High School, Columbus, NC"))
+    assert plan == {BRAIDS_PA: f"same-date duplicate of {BRAIDS_NC}"}
+
+
+@pytest.mark.parametrize("address", ["Carlisle Expo Center, Carlisle, PA", "Carlisle Expo Center", ""])
+def test_a_look_alike_in_another_state_or_none_is_left_for_brock(monkeypatch, tmp_path, address):
+    listings = braids(address)
+    assert plan_of(monkeypatch, tmp_path, listings) == {}
+    _, _, remains = triage.build_plan(dict(listings))
+    assert list(remains) == [BRAIDS_PA] and BRAIDS_NC in remains[BRAIDS_PA][0]
+
+
+@pytest.mark.parametrize("address, state", [
+    ("Carlisle Expo Center, 100 K Street, Carlisle, PA 17024", "PA"),
+    ("Marion County National Guard Armory, Fairmont, WV", "WV"),
+    (", 38 Bartholdi Avenue, Butler, NJ 07405.", "NJ"),
+    ("Glen Allen High School, Glen Allen, VA 23060-1234, USA", "VA"),
+    ("Claysburg Kimmel High School", None),
+    ("Gym, Springfield, XX", None),
+    ("", None),
+])
+def test_the_state_is_read_off_the_end_of_the_address(address, state):
+    assert triage.state_of({"address": address}) == state
 
 
 def test_a_pair_ruled_distinct_is_left_alone(monkeypatch, tmp_path):
