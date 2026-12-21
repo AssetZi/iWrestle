@@ -22,7 +22,10 @@ events the collect step flagged for a decision:
      match: keep the one with the most information (real contact email,
      phone, flyer, registration link, map location, divisions), remove the
      other. A tie goes to the approved one, then the one already pushed,
-     then pywrestling for its flyer.
+     then pywrestling for its flyer. The two must be in the same state:
+     "Battle of the Braids" runs in Pennsylvania and in North Carolina on
+     one day. A pair in two states, or with a state missing, is left for
+     Brock.
      A pair a person has ruled to be two events (data/distinct.json) is
      left alone;
   4. two listings on different dates: keep both;
@@ -265,6 +268,23 @@ def same_event(a: dict, b: dict) -> bool:
     return len(x & y) / len(x | y) >= 0.5 or x <= y or y <= x
 
 
+# "..., Carlisle, PA 17013", "..., Fairmont, WV", "..., Butler, NJ 07405.".
+# Without the comma ("Towanda PA 18848") the ZIP must be there: "Lincoln MS"
+# is a middle school.
+ADDRESS_STATE = re.compile(
+    r"(?:,\s*([A-Z]{2})\b(?:\s+\d{5}(?:-\d{4})?)?|\s([A-Z]{2})\s+\d{5}(?:-\d{4})?)"
+    r"(?:,\s*(?:USA?|United States))?[\s.]*$"
+)
+POSTAL = {code.upper() for code in STATES if len(code) == 2} | {"DC"}
+
+
+def state_of(event: dict) -> str | None:
+    """The state an address ends in, or None when it does not say."""
+    found = ADDRESS_STATE.search(event.get("address") or "")
+    state = found and (found.group(1) or found.group(2))
+    return state if state in POSTAL else None
+
+
 def info_score(event: dict) -> int:
     """How much a listing tells a family: one point per thing it carries."""
     contact = event.get("contact") or {}
@@ -348,6 +368,8 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     plan: dict[str, str] = {}
     renamed: dict[str, str] = {}
     remains: dict[str, list[str]] = collections.defaultdict(list)
+    # Pairs the state check held back, by the listing that was flagged.
+    unsure: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)
 
     def drop(key: str, reason: str) -> None:
         if key not in excluded and key not in plan:
@@ -385,6 +407,13 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                     continue  # different dates: both stay
                 if frozenset(pair) in apart:
                     continue  # a person ruled these are two events (data/distinct.json)
+                here, there = state_of(event), state_of(other)
+                if not here or not there or here != there:
+                    # One name on one day in two states is two events
+                    # (Brock, 2026-12-21). Without both states nobody can say.
+                    where = f"{here or 'no state'} and {there or 'no state'}"
+                    unsure[key].append((other_key, f"same date as {other_key}, not dropped: their addresses say {where}"))
+                    continue
                 keep, lose = (key, other_key) if keep_score(key, event) >= keep_score(other_key, other) else (other_key, key)
                 drop(lose, f"same-date duplicate of {keep}")
 
@@ -404,7 +433,11 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     known = renames.load()
     for key, event in candidates.items():
         if key in plan:
-            continue
+            continue  # dropped for another reason: nothing left to ask about it
+        # Nor about a pair whose other listing is being dropped.
+        held = [line for other_key, line in unsure.get(key, []) if other_key not in plan]
+        if held:
+            remains[key].extend(held)
         for note in flagged(event):
             if note.startswith(("possible duplicate of", "same day a few km", "registration form shared with", "moved from")):
                 continue  # settled above, or accepted as it stands

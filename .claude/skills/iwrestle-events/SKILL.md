@@ -83,7 +83,7 @@ Applied by triage.py, to flagged events only (rules given 2026-09-22 and 2026-10
 
 1. An invitational is removed. Collect already skips them by name (see below); this catches a flagged one.
 2. A college event is removed. A college open is college even when its name does not say so (Brock removed the Appalachian State Open by hand on 2026-10-12).
-3. Two look-alike listings on the same date: keep the one with the most information (real contact email, phone, flyer, registration link, map location, divisions), remove the other. A tie goes to the approved one, then the one already pushed, then pywrestling for its flyer. A pair listed in `data/distinct.json` is two events and both stay.
+3. Two look-alike listings on the same date: keep the one with the most information (real contact email, phone, flyer, registration link, map location, divisions), remove the other. A tie goes to the approved one, then the one already pushed, then pywrestling for its flyer. A pair listed in `data/distinct.json` is two events and both stay. So is a pair in two states (Brock, 2026-12-21: "Battle of the Braids" runs in Pennsylvania and in North Carolina on one day): triage drops neither and lists it under "remains", along with any pair where an address does not give a state. Collect still holds the second listing at `skip` until the pair is added to `data/distinct.json`.
 4. Two listings on different dates: keep both.
 5. A listing whose name says it is cancelled is removed.
 6. Two listings on the same date sharing one registration form: keep one, by the measure in rule 3.

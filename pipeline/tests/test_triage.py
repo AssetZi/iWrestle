@@ -111,11 +111,11 @@ def test_a_youth_tournament_in_a_college_gym_is_not_a_college_event():
 
 # --- Same-day listings that are, and are not, one event ----------------------
 
-def listing(key, name, *, near=(), email="", status="approved"):
+def listing(key, name, *, near=(), email="", status="approved", address="1 Main Street, Gibsonia, PA 15044"):
     notes = [f"same day a few km from {other}, check for duplicate" for other in near]
     contact = {"email": email} if email else {}
     return key, {
-        "name": name, "date": key.rsplit(":", 1)[-1], "source": key.split(":")[0],
+        "name": name, "date": key.split(":")[2], "source": key.split(":")[0], "address": address,
         "sourceKey": key, "contact": contact, "review": {"status": status, "notes": notes},
     }
 
@@ -144,6 +144,77 @@ def salute_listings():
                 near=[RAM_SLAM], email="coach@example.org"),
         listing(RAM_SLAM, "Pine Richland Ram Slam", email="a@example.org"),
     ]
+
+
+BRAIDS_NC = "flowrestling:battle-of-the-braids:2027-01-09"
+BRAIDS_PA = "flowrestling:battle-of-the-braids:2027-01-09:n16266226"
+
+
+def braids(address):
+    """2026-12-21: the Carlisle, PA listing was dropped as a copy of the North Carolina one."""
+    return [
+        listing(BRAIDS_NC, "Battle of the Braids", email="coach@example.org",
+                address="Tryon International, 25 International Boulevard, Mill Spring, NC 28756"),
+        listing(BRAIDS_PA, "Battle of the Braids", near=[BRAIDS_NC], address=address),
+    ]
+
+
+def test_one_name_on_one_day_in_one_state_is_a_duplicate(monkeypatch, tmp_path):
+    plan = plan_of(monkeypatch, tmp_path, braids("Polk County High School, Columbus, NC"))
+    assert plan == {BRAIDS_PA: f"same-date duplicate of {BRAIDS_NC}"}
+
+
+@pytest.mark.parametrize("address", ["Carlisle Expo Center, Carlisle, PA", "Carlisle Expo Center", ""])
+def test_a_look_alike_in_another_state_or_none_is_left_for_brock(monkeypatch, tmp_path, address):
+    listings = braids(address)
+    assert plan_of(monkeypatch, tmp_path, listings) == {}
+    _, _, remains = triage.build_plan(dict(listings))
+    assert list(remains) == [BRAIDS_PA] and BRAIDS_NC in remains[BRAIDS_PA][0]
+
+
+def test_a_listing_dropped_for_another_reason_is_not_also_left_for_brock(monkeypatch, tmp_path):
+    """Rumble on the River, 2026-12-21: asked about one pair while excluded by another."""
+    twin = "trackwrestling:battle-of-the-braids:2027-01-09"
+    key, flagged = braids("Carlisle Expo Center, Carlisle, PA")[1]
+    flagged["review"]["notes"].append(f"possible duplicate of {twin}")
+    listings = [
+        braids("")[0], (key, flagged),
+        listing(twin, "Battle of the Braids", email="a@example.org", address="Carlisle Expo Center, Carlisle, PA 17013"),
+    ]
+    assert plan_of(monkeypatch, tmp_path, listings) == {BRAIDS_PA: f"same-date duplicate of {twin}"}
+    _, _, remains = triage.build_plan(dict(listings))
+    assert not remains
+
+
+def test_a_pair_whose_other_listing_is_dropped_is_not_left_for_brock(monkeypatch, tmp_path):
+    """Virginia Duals, 2026-12-21: asked about a pair with a listing the same plan excludes."""
+    twin = "trackwrestling:battle-of-the-braids:2027-01-09"
+    nc_key, nc = braids("")[0]
+    nc["review"]["notes"].append(f"possible duplicate of {twin}")
+    listings = [
+        (nc_key, nc), braids("Carlisle Expo Center, Carlisle, PA")[1],
+        listing(twin, "Battle of the Braids", email="coach@example.org", address="Tryon International, Mill Spring, NC",
+                near=[nc_key]),
+    ]
+    listings[2][1]["contact"]["phone"] = "555-0100"
+    assert plan_of(monkeypatch, tmp_path, listings) == {BRAIDS_NC: f"same-date duplicate of {twin}"}
+    _, _, remains = triage.build_plan(dict(listings))
+    assert not remains
+
+
+@pytest.mark.parametrize("address, state", [
+    ("Carlisle Expo Center, 100 K Street, Carlisle, PA 17024", "PA"),
+    ("Marion County National Guard Armory, Fairmont, WV", "WV"),
+    (", 38 Bartholdi Avenue, Butler, NJ 07405.", "NJ"),
+    ("Glen Allen High School, Glen Allen, VA 23060-1234, USA", "VA"),
+    ("Towanda High School, 1 High School Drive, Towanda PA 18848", "PA"),
+    ("Lincoln MS", None),
+    ("Claysburg Kimmel High School", None),
+    ("Gym, Springfield, XX", None),
+    ("", None),
+])
+def test_the_state_is_read_off_the_end_of_the_address(address, state):
+    assert triage.state_of({"address": address}) == state
 
 
 def test_a_pair_ruled_distinct_is_left_alone(monkeypatch, tmp_path):
