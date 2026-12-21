@@ -73,8 +73,9 @@ ASSOCIATION = re.compile(
     r"\b(?:[A-Z]{1,5}HSAA?|IGHSAU|[A-Z]{1,4}IAA|[A-Z]{1,3}SSAA|AAU|USAW?)\b"   # IHSA, IHSAA, NJSIAA, PIAA
     r"|\b[1-8]A\b|\b(?:boys|girls)\b", re.I
 )
-# "IGHSAU 2A Reg. Duals 1 @" is a round of team duals, and stays a dual.
-SCHOOL = re.compile(r"\b(?:hs|h\.s\.|high|school|ms|jhs|academy|duals?)\b", re.I)
+# "IGHSAU 2A Reg. Duals 1 @" and "IHSA 1A Team Sectional @Vandalia" are
+# rounds of team duals, and stay duals.
+SCHOOL = re.compile(r"\b(?:hs|h\.s\.|high|school|ms|jhs|academy|duals?|team)\b", re.I)
 VS = re.compile(r"\bvs\.?\b", re.I)
 
 
@@ -137,12 +138,11 @@ TOURNAMENT = re.compile(r"\b(tourn\w*|tourney|champion\w*|classic|open)\b", re.I
 
 
 # A school meet is often named for nothing but the teams in it: "Gilbert,
-# Bondurant-Farrar, Carlisle", "Langley & Yorktown", "Rolla/Seckman/Nixa JV".
-# Brock keeps those out as small meets (2026-12-21). The name must be two or
-# more names joined by commas or slashes (three when only "&" or "and" joins
-# them), and say nothing an
-# event says about itself. A wrong hit takes a tournament down, so this list
-# is long on purpose: add a word here when a real event is caught.
+# Bondurant-Farrar, Carlisle", "Rolla/Seckman/Nixa JV". Brock keeps those out
+# as small meets (2026-12-21). The name must be two or more names joined by
+# commas or slashes (three when only "&" or "and" joins them) and hold no
+# word an event uses for itself. A wrong hit takes a tournament down, so the
+# list is long on purpose: add a word here when a real event is caught.
 EVENT_WORD = re.compile(
     r"\b(?:tourn\w*|tourney|champ\w*|classic|open|duals?|memorial|bash|brawl|clash|scramble|jamboree|jambo"
     r"|round\s*robin|rr|festival|fest|league|conference|conf|districts?|regionals?|regions?|sectionals?|sections?"
@@ -153,7 +153,7 @@ EVENT_WORD = re.compile(
     r"|multi|holiday|christmas|thanksgiving|winter|spring|fall|summer|new\s+years?|turkey|santa|snow\w*"
     r"|royal|kings?|queens?|mat|pin\w*|beast|belt|derby|stampede|round-?up|smash|mania|madness|mayhem|melee"
     r"|duel|blast|bonanza|extravaganza|experience|expo|showcase|kick-?off|opener|warm-?up|tune-?up|ironman"
-    r"|gauntlet|crown|trophy|title|rivalry|border|aau|usaw?|tba|tbd|20\d\d)\b",
+    r"|gauntlet|crown|trophy|title|rivalry|border|aau|usaw?|tba|tbd|20\d\d|day|all-?stars?|salute)\b",
     re.I,
 )
 # Said without a space too: "NorthMasonWinterClassic/HawkinsMemorial", "District1, 6-way".
@@ -179,6 +179,10 @@ def is_school_list(name: str) -> bool:
     if EVENT_WORD.search(name) or EVENT_STEM.search(name):
         return False
     schools = [part for part in LIST_SEPARATOR.split(name) if re.search(r"[A-Za-z]{2}", part)]
+    if not any(re.search(r"[a-z]", part) for part in schools):
+        # "WTC/SPVA/MAC/PAC 27" is four conferences in one tournament. Nothing
+        # tells it from "AW/CL/BH", so a list of initials alone stays.
+        return False
     return len(schools) >= (2 if HARD_SEPARATOR.search(name) else 3)
 
 
