@@ -268,15 +268,21 @@ def same_event(a: dict, b: dict) -> bool:
     return len(x & y) / len(x | y) >= 0.5 or x <= y or y <= x
 
 
-# "..., Carlisle, PA 17013", "..., Fairmont, WV", "..., Butler, NJ 07405."
-ADDRESS_STATE = re.compile(r",\s*([A-Z]{2})\b(?:\s+\d{5}(?:-\d{4})?)?(?:,\s*(?:USA?|United States))?[\s.]*$")
+# "..., Carlisle, PA 17013", "..., Fairmont, WV", "..., Butler, NJ 07405.".
+# Without the comma ("Towanda PA 18848") the ZIP must be there: "Lincoln MS"
+# is a middle school.
+ADDRESS_STATE = re.compile(
+    r"(?:,\s*([A-Z]{2})\b(?:\s+\d{5}(?:-\d{4})?)?|\s([A-Z]{2})\s+\d{5}(?:-\d{4})?)"
+    r"(?:,\s*(?:USA?|United States))?[\s.]*$"
+)
 POSTAL = {code.upper() for code in STATES if len(code) == 2} | {"DC"}
 
 
 def state_of(event: dict) -> str | None:
     """The state an address ends in, or None when it does not say."""
     found = ADDRESS_STATE.search(event.get("address") or "")
-    return found.group(1) if found and found.group(1) in POSTAL else None
+    state = found and (found.group(1) or found.group(2))
+    return state if state in POSTAL else None
 
 
 def info_score(event: dict) -> int:
@@ -362,6 +368,8 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     plan: dict[str, str] = {}
     renamed: dict[str, str] = {}
     remains: dict[str, list[str]] = collections.defaultdict(list)
+    # Pairs the state check held back, by the listing that was flagged.
+    unsure: dict[str, list[str]] = collections.defaultdict(list)
 
     def drop(key: str, reason: str) -> None:
         if key not in excluded and key not in plan:
@@ -404,7 +412,7 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
                     # One name on one day in two states is two events
                     # (Brock, 2026-12-21). Without both states nobody can say.
                     where = f"{here or 'no state'} and {there or 'no state'}"
-                    remains[key].append(f"same date as {other_key}, not dropped: {where}")
+                    unsure[key].append(f"same date as {other_key}, not dropped: its address says {where}")
                     continue
                 keep, lose = (key, other_key) if keep_score(key, event) >= keep_score(other_key, other) else (other_key, key)
                 drop(lose, f"same-date duplicate of {keep}")
@@ -425,7 +433,9 @@ def build_plan(events: dict[str, dict], ignore_excluded: bool = False):
     known = renames.load()
     for key, event in candidates.items():
         if key in plan:
-            continue
+            continue  # dropped for another reason: nothing left to ask about it
+        if key in unsure:
+            remains[key].extend(unsure[key])
         for note in flagged(event):
             if note.startswith(("possible duplicate of", "same day a few km", "registration form shared with", "moved from")):
                 continue  # settled above, or accepted as it stands

@@ -172,11 +172,27 @@ def test_a_look_alike_in_another_state_or_none_is_left_for_brock(monkeypatch, tm
     assert list(remains) == [BRAIDS_PA] and BRAIDS_NC in remains[BRAIDS_PA][0]
 
 
+def test_a_listing_dropped_for_another_reason_is_not_also_left_for_brock(monkeypatch, tmp_path):
+    """Rumble on the River, 2026-12-21: asked about one pair while excluded by another."""
+    twin = "trackwrestling:battle-of-the-braids:2027-01-09"
+    key, flagged = braids("Carlisle Expo Center, Carlisle, PA")[1]
+    flagged["review"]["notes"].append(f"possible duplicate of {twin}")
+    listings = [
+        braids("")[0], (key, flagged),
+        listing(twin, "Battle of the Braids", email="a@example.org", address="Carlisle Expo Center, Carlisle, PA 17013"),
+    ]
+    assert plan_of(monkeypatch, tmp_path, listings) == {BRAIDS_PA: f"same-date duplicate of {twin}"}
+    _, _, remains = triage.build_plan(dict(listings))
+    assert not remains
+
+
 @pytest.mark.parametrize("address, state", [
     ("Carlisle Expo Center, 100 K Street, Carlisle, PA 17024", "PA"),
     ("Marion County National Guard Armory, Fairmont, WV", "WV"),
     (", 38 Bartholdi Avenue, Butler, NJ 07405.", "NJ"),
     ("Glen Allen High School, Glen Allen, VA 23060-1234, USA", "VA"),
+    ("Towanda High School, 1 High School Drive, Towanda PA 18848", "PA"),
+    ("Lincoln MS", None),
     ("Claysburg Kimmel High School", None),
     ("Gym, Springfield, XX", None),
     ("", None),
