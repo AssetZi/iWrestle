@@ -56,10 +56,37 @@ TBA_ADDRESS = re.compile(r"\btba\b|\btbd\b", re.I)
 # vs Army", "Wilson Area Hs vs. Salisbury Twp Hs". Brock keeps them out of the
 # directory (2026-10-26), and on 2026-11-02 made the rule the name alone: any
 # "@" or any "vs" is a dual, whatever else the name says. That takes listings
-# like "@ West Iredell" and "IGHSAU 1A Reg. 1 @" (a host never named) along
-# with it. A dual tournament ("Tobin Duals", "PIAA Interscholastic Duals")
+# like "@ West Iredell" and "IGHSAU 2A Reg. Duals 1 @" (a host never named)
+# along with it. A dual tournament ("Tobin Duals", "PIAA Interscholastic Duals")
 # has neither and stays.
 DUAL = re.compile(r"@|\bvs\.?\b", re.I)
+
+# A state qualifier names its host after an "@": "IHSA Girls Regional @Canton",
+# "IHSAA 1A District 12 @ Riverside", "Occoquan Regionals @ Robinson". Brock
+# keeps those (2026-12-21). A school can be a "Regional" or a "District" too
+# ("Buena Regional @ Oakcrest", "Laurens District 55 HS @ Greenwood"), so the
+# part before the "@" must also say whose qualifier it is: a state
+# association, a class ("2A"), boys or girls, or the plural no school uses.
+QUALIFIER = re.compile(r"\b(?:regionals?|reg\.|sectionals?|districts?)(?!\w)", re.I)
+QUALIFIER_PLURAL = re.compile(r"\b(?:regionals|sectionals|districts)\b", re.I)
+ASSOCIATION = re.compile(
+    r"\b(?:[A-Z]{1,5}HSAA?|IGHSAU|[A-Z]{1,4}IAA|[A-Z]{1,3}SSAA|AAU|USAW?)\b"   # IHSA, IHSAA, NJSIAA, PIAA
+    r"|\b[1-8]A\b|\b(?:boys|girls)\b", re.I
+)
+# "IGHSAU 2A Reg. Duals 1 @" is a round of team duals, and stays a dual.
+SCHOOL = re.compile(r"\b(?:hs|h\.s\.|high|school|ms|jhs|academy|duals?)\b", re.I)
+VS = re.compile(r"\bvs\.?\b", re.I)
+
+
+def is_hosted_qualifier(name: str) -> bool:
+    """A regional, sectional or district tournament "@" its host."""
+    name = name or ""
+    if "@" not in name or VS.search(name):
+        return False
+    title = name.split("@", 1)[0]
+    if not QUALIFIER.search(title) or SCHOOL.search(title):
+        return False
+    return bool(QUALIFIER_PLURAL.search(title) or ASSOCIATION.search(title))
 
 # Brock keeps every invitational out (2026-12-01), read off the name like a
 # dual. Organizers shorten it ("Findlay Inv.", "Harney Invit.") and misspell
@@ -74,8 +101,9 @@ def is_placeholder(name: str) -> bool:
 
 
 def is_dual(name: str) -> bool:
-    """One team against another: an "@" or a "vs" anywhere in the name."""
-    return bool(DUAL.search(name or ""))
+    """One team against another: an "@" or a "vs" anywhere in the name,
+    unless it is a qualifying tournament at its host."""
+    return bool(DUAL.search(name or "")) and not is_hosted_qualifier(name)
 
 
 def is_invitational(name: str) -> bool:
@@ -108,9 +136,56 @@ SMALL_MEET = re.compile(
 TOURNAMENT = re.compile(r"\b(tourn\w*|tourney|champion\w*|classic|open)\b", re.I)
 
 
+# A school meet is often named for nothing but the teams in it: "Gilbert,
+# Bondurant-Farrar, Carlisle", "Langley & Yorktown", "Rolla/Seckman/Nixa JV".
+# Brock keeps those out as small meets (2026-12-21). The name must be two or
+# more names joined by commas or slashes (three when only "&" or "and" joins
+# them), and say nothing an
+# event says about itself. A wrong hit takes a tournament down, so this list
+# is long on purpose: add a word here when a real event is caught.
+EVENT_WORD = re.compile(
+    r"\b(?:tourn\w*|tourney|champ\w*|classic|open|duals?|memorial|bash|brawl|clash|scramble|jamboree|jambo"
+    r"|round\s*robin|rr|festival|fest|league|conference|conf|districts?|regionals?|regions?|sectionals?|sections?"
+    r"|divisionals?|division|div|state|nationals?|qualif\w*|trials|series|showdown|shootout|throwdown|takedown"
+    r"|slam|rumble|battle|wars?|cup|bowl|challenge|mixer|novice|beginners?|rookies?|youth|kids|elementary|tots?"
+    r"|camp|clinic|meet|match(?:es)?|night|games|finals?|preseason|scrimmages?|playoffs?|super|mega|event"
+    r"|grapple\w*|wrestl\w*|freestyle|greco|folkstyle|county|counties|city|pools?|brackets?|individuals?|team"
+    r"|multi|holiday|christmas|thanksgiving|winter|spring|fall|summer|new\s+years?|turkey|santa|snow\w*"
+    r"|royal|kings?|queens?|mat|pin\w*|beast|belt|derby|stampede|round-?up|smash|mania|madness|mayhem|melee"
+    r"|duel|blast|bonanza|extravaganza|experience|expo|showcase|kick-?off|opener|warm-?up|tune-?up|ironman"
+    r"|gauntlet|crown|trophy|title|rivalry|border|aau|usaw?|tba|tbd|20\d\d)\b",
+    re.I,
+)
+# Said without a space too: "NorthMasonWinterClassic/HawkinsMemorial", "District1, 6-way".
+EVENT_STEM = re.compile(r"classic|memorial|tourn|champ|district|regional|sectional|tussle|annual|round|junior|\bjr\b|\d(?:st|nd|rd|th)\b", re.I)
+# Not lists: dates ("1/14/27", "26/27"), a lone pair of classes or levels
+# ("B/C", "HS/JH", "M/M"), "Boys & Girls", "Frosh/Soph", and a trailing state
+# (", FL").
+NOT_A_LIST = re.compile(
+    r"\d+\s*/\s*\d+(?:\s*/\s*\d+)?"
+    r"|(?<!/)\b[A-Z]{1,2}/[A-Z]{1,2}\b(?!/)"
+    r"|(?i:\b(?:boys|girls|frosh|soph|varsity|jv)\s*(?:/|&|and)\s*(?:boys|girls|frosh|soph|varsity|jv)\b)"
+    r"|,\s*[A-Z]{2}\s*$"
+)
+LIST_SEPARATOR = re.compile(r",|/|\+|&|\band\b", re.I)
+# "Hammer & Anvil" and "Lads and Lasses" are tournaments. Two names joined
+# only by "&" or "and" say too little, so those need a third.
+HARD_SEPARATOR = re.compile(r",|/|\+")
+
+
+def is_school_list(name: str) -> bool:
+    """Named for the teams in it and nothing else: "Marion/Benton/Solon"."""
+    name = NOT_A_LIST.sub(" ", name or "")
+    if EVENT_WORD.search(name) or EVENT_STEM.search(name):
+        return False
+    schools = [part for part in LIST_SEPARATOR.split(name) if re.search(r"[A-Za-z]{2}", part)]
+    return len(schools) >= (2 if HARD_SEPARATOR.search(name) else 3)
+
+
 def is_small_meet(name: str) -> bool:
-    """A tri, a quad, a home dual: a few teams, not a tournament to enter."""
-    return bool(SMALL_MEET.search(name or "")) and not TOURNAMENT.search(name)
+    """A tri, a quad, a home dual, a list of schools: a few teams, not a tournament to enter."""
+    name = name or ""
+    return (bool(SMALL_MEET.search(name)) and not TOURNAMENT.search(name)) or is_school_list(name)
 
 
 # What the name alone keeps out of the directory, by the note it leaves on the

@@ -280,8 +280,15 @@ A tri, a quad or a home dual is not listed (`is_small_meet` in `iwpipe/level.py`
 `Gravette Tri`, `Winner Triangular`, `Iona Prep Quad`, `Hickory Quint`,
 `Brewer Home Dual 2`, `Senior Night`, `Dual with Mattoon and Urbana`. Places
 (`Tri-County`, `Quad Cities`), a `Super Quad` or `Mega Quad`, plural `Quads`,
-and any name with tournament, championship, classic or open in it stay. It is
-skipped with the note `small meet` and comes down on the next push like a dual.
+and any name with tournament, championship, classic or open in it stay.
+
+So is a name that is only a list of schools (`is_school_list`):
+`Gilbert, Bondurant-Farrar, Carlisle`, `Rolla/Seckman/Nixa JV`. It takes two
+names joined by a comma or a slash, or three joined by `&` or `and`
+(`Hammer & Anvil` is a tournament), and no word an event uses for itself.
+
+A small meet is skipped with the note `small meet` and comes down on the next
+push like a dual.
 
 The three name rules are one list, `NAME_RULES` in `iwpipe/level.py`.
 
