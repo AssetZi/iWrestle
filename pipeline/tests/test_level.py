@@ -38,6 +38,25 @@ def test_dual_meets():
         assert not is_dual(name), name
 
 
+def test_a_qualifier_at_its_host_is_not_a_dual():
+    """Names from the 2026-12-21 FloWrestling listing (Brock, 2026-12-21)."""
+    from iwpipe.level import is_dual, off_by_name
+
+    for name in ("IHSA Girls Regional @Canton", "IHSA 3A Boys Sectional @Joliet (Central)",
+                 "2A IHSA Boys Sectional @Mahomet", "IGHSAU 2A Regional @ Osage",
+                 "IHSAA 1A District 12 @ Riverside", "Iowa AAU NE District 3 @ Dike",
+                 "Occoquan Regionals @ Robinson", "JV Districts @'Justice HS", "IGHSAU 1A Reg. 1 @"):
+        assert not is_dual(name), name
+        assert not off_by_name(name), name
+    # A school named Regional or District, a meet inside a district, a "vs".
+    for name in ("Buena Regional @ Oakcrest", "Shore Regional @ Manalapan", "Matawan Reg @ Old Bridge",
+                 "Central Regional/Lacey Township @ Lakewood", "Northern Valley Regional (Demarest) HS @ West Milford Township",
+                 "Laurens District 55 HS @ Greenwood", "Warren County @ Brentsville District",
+                 "District Duals @ Annandale", "IHSA 1A Team Sectional @TBA 2", "IGHSAU 2A Reg. Duals 1 @", "Region 1AA @ Crescent", "Lake Region @ Bartow Senior",
+                 "@ South Aiken Region vs Aiken & Midland Valley", "IHSA Regional vs Canton @ Pekin"):
+        assert is_dual(name), name
+
+
 def test_placeholders():
     from iwpipe.level import is_placeholder
 
@@ -125,4 +144,30 @@ def test_small_meets():
                  "Sweet Home Duals", "Sweet Home Girls Duals", "Catholic Super Quad", "SCN Girls Mega Quad", "Logan co Quads",
                  "Porter Quads Tournament", "Trinity Duals", "Triton Tussle", "Tobin Duals", "PIAA D9 Dual Meet Championship",
                  "Senior Night Dual Tournament", "Home Alone Christmas Round Robin", "2026 Knoxville Boys JV Tournament", ""):
+        assert not is_small_meet(name), name
+
+
+def test_a_name_that_is_only_a_list_of_schools_is_a_small_meet():
+    """Names from the 2026-12-21 FloWrestling listing (Brock, 2026-12-21)."""
+    from iwpipe.level import is_small_meet
+
+    for name in ("Gilbert, Bondurant-Farrar, Carlisle", "Gilbert, Bondurant-Farrar, Carlisle JV",
+                 "Fort Cherry, Hampton and Elizabeth Forward", "Bogan and Curie and Kennedy", "AW/CL/Boone",
+                 "Rolla/Seckman/Nixa", "PCA/Stanhope", "West Lyon / Sioux Center / Sheldon", "Moody, Tuscaloosa Co., & Shelby Co.",
+                 "DSA and North Carolina School of Math and Science", "(Woodbridge, Rahway , Marlboro , New Brunswick)",
+                 "Belfast Hosts: Caribou, Gardiner, Messalonskee", "Poky/Hillcrest/Shelley Girls"):
+        assert is_small_meet(name), name
+    for name in ("26/27 TNAAU Soddy Daisy Beginner", "MHSA Girls B/C Western Divisional", "Kilo Boys 1/14/27",
+                 "A/AA State Individuals", "Beauty and the Beast",
+                 "Langley & Yorktown",   # two names and an "&": a meet, but so is "Hammer & Anvil"
+                 "WTC/SPVA/MAC/PAC 27", "AW/CL/BH",   # initials alone: four conferences, or three schools
+                 "Soldier Salute, Coralville", "Midlands, Day 1", "East/West All-Star",
+                 "Fort Zumwalt West Fr/So", "Nathan Hale HS / JH", "Will Rogers HS/JH", "Lincoln Var/JV",
+                 "Lincoln Fresh/Soph", "Middle School/High School Lincoln",
+                 "Hammer & Anvil", "Lads and Lases", "2nd Annual Triton Tussle (Boys & Girls)",
+                 "Iron Maiden/Jr.Iron Maiden", "NorthMasonWinterClassic/HawkinsMemorial", "FHSAA Girls 1A D1, FL",
+                 "Grandview M/M Girls", "P.C.A.L. VARSITY BOYS/GIRLS", "1st & 2nd Round of Playoofs",
+                 "District1, 6-way", "Junior SuperChamps Frosh/Soph Nogales", "Rock & Roll Rumble", "Thunder & Lightning Duals",
+                 "Hoppel & Sons Classic", "King & Queen of the Mat", "Black and Blue Brawl", "North/South Challenge",
+                 "Powerade", "Escape the Rock", "Lincoln Tournament", "Tom Lewis Classic", ""):
         assert not is_small_meet(name), name

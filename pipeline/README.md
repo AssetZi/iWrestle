@@ -259,9 +259,15 @@ become `Open` and are skipped with the note `college-level event`. Set
 
 One team against another is not a directory event. The rule is the name
 alone (`is_dual` in `iwpipe/level.py`): any `@` or any `vs` in it, so
-`Alta @ Bountiful`, `Air Force vs Army` and a host-less `IGHSAU 1A Reg. 1 @`
+`Alta @ Bountiful`, `Air Force vs Army` and a host-less `IGHSAU 2A Reg. Duals 1 @`
 are all skipped with the note `dual meet`, at collect and by `make recheck`.
-A dual tournament (`Tobin Duals`) has neither and stays. A dual that was
+A dual tournament (`Tobin Duals`) has neither and stays. So does a regional,
+sectional or district tournament named with its host (`is_hosted_qualifier`):
+`IHSA Girls Regional @Canton`, `IHSAA 1A District 12 @ Riverside`, and a
+host-less `IGHSAU 1A Reg. 1 @`, which was skipped before 2026-12-21. The part
+before the `@` must name a state association, a class (`2A`), boys or girls,
+or use the plural. A school (`Buena Regional @ Oakcrest`), `Duals` or `Team`
+before the `@` keeps it a dual. A dual that was
 pushed before the rule caught it comes down on the next push to that
 environment: unlike a level reclassification, a name cannot flicker, so there
 is no two-run wait.
@@ -280,8 +286,16 @@ A tri, a quad or a home dual is not listed (`is_small_meet` in `iwpipe/level.py`
 `Gravette Tri`, `Winner Triangular`, `Iona Prep Quad`, `Hickory Quint`,
 `Brewer Home Dual 2`, `Senior Night`, `Dual with Mattoon and Urbana`. Places
 (`Tri-County`, `Quad Cities`), a `Super Quad` or `Mega Quad`, plural `Quads`,
-and any name with tournament, championship, classic or open in it stay. It is
-skipped with the note `small meet` and comes down on the next push like a dual.
+and any name with tournament, championship, classic or open in it stay.
+
+So is a name that is only a list of schools (`is_school_list`):
+`Gilbert, Bondurant-Farrar, Carlisle`, `Rolla/Seckman/Nixa JV`. It takes two
+names joined by a comma, a slash or a `+`, or three joined by `&` or `and`
+(`Hammer & Anvil` is a tournament), and no word an event uses for itself. A
+list of initials alone (`WTC/SPVA/MAC/PAC 27`) stays.
+
+A small meet is skipped with the note `small meet` and comes down on the next
+push like a dual.
 
 The three name rules are one list, `NAME_RULES` in `iwpipe/level.py`.
 
