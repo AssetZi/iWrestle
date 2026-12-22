@@ -594,6 +594,11 @@
     "name": "5th Annual Coolidge Girls Invitational",
     "reason": "invitational"
   },
+  "flowrestling:5th-annual-girls-cavalier-classic:2026-12-29": {
+    "at": "2026-12-21T21:32:28+00:00",
+    "name": "5th Annual Girls Cavalier Classic",
+    "reason": "same-date duplicate of trackwrestling:5th-annual-girls-cavalier-classic:2026-12-29"
+  },
   "flowrestling:60th-mid-hudson-tournament:2026-12-28": {
     "at": "2026-12-21T16:39:24+00:00",
     "name": "60th Mid Hudson Tournament",
@@ -733,6 +738,11 @@
     "at": "2026-10-26T15:43:56+00:00",
     "name": "American @ Maryland",
     "reason": "college event"
+  },
+  "flowrestling:amsterdam-jv-tournament:2026-12-30:n16690847": {
+    "at": "2026-12-21T21:24:02+00:00",
+    "name": "Amsterdam JV Tournament",
+    "reason": "same-date duplicate of flowrestling:amsterdam-jv-tournament:2026-12-30"
   },
   "flowrestling:anna-lucas-lovejoy:2026-12-09:2faL1KmWQ5bIMmkX": {
     "at": "2026-09-22T11:20:17+00:00",
@@ -933,6 +943,11 @@
     "at": "2026-10-26T15:44:52+00:00",
     "name": "Bandys High School @ East Lincoln High School",
     "reason": "same-date duplicate of flowrestling:bandys-high-school-east-lincoln-high-school:2027-01-22"
+  },
+  "flowrestling:barry-hostetter-duals:2027-01-02:n16690638": {
+    "at": "2026-12-21T21:24:03+00:00",
+    "name": "Barry Hostetter Duals",
+    "reason": "same-date duplicate of flowrestling:barry-hostetter-duals:2027-01-02"
   },
   "flowrestling:bash-at-the-beach:2027-01-09:n16553823": {
     "at": "2026-12-21T17:41:02+00:00",
@@ -2719,6 +2734,11 @@
     "name": "Jeffco League Tournament",
     "reason": "same-date duplicate of flowrestling:jeffco-league-tournament:2027-01-29"
   },
+  "flowrestling:jenks-girls-wrestling-tournament:2027-01-07": {
+    "at": "2026-12-21T21:32:30+00:00",
+    "name": "Jenks Girls Wrestling Tournament",
+    "reason": "same-date duplicate of trackwrestling:jenks-girls-wrestling-tournament:2027-01-07"
+  },
   "flowrestling:jersey-shore-area-hs-williamsport-area-hs:2027-01-06:2WZsd4sg0eVCTbJ8": {
     "at": "2026-10-26T15:35:09+00:00",
     "name": "Jersey Shore Area Hs @ Williamsport Area Hs",
@@ -3058,6 +3078,11 @@
     "at": "2026-12-21T17:43:33+00:00",
     "name": "Mac-12 Finals",
     "reason": "same-date duplicate of flowrestling:mac-12-finals:2027-01-23"
+  },
+  "flowrestling:mac-girls-varsity-dual-tournament:2027-01-06": {
+    "at": "2026-12-21T21:24:06+00:00",
+    "name": "MAC Girls Varsity Dual Tournament",
+    "reason": "same-date duplicate of trackwrestling:mac-girls-varsity-dual-tournament:2027-01-06"
   },
   "flowrestling:magic-valley-classic:2027-01-15:n16484742": {
     "at": "2026-12-21T17:41:43+00:00",
@@ -3829,6 +3854,11 @@
     "name": "Parkway North/Cardinal Ritter/Miller Career",
     "reason": "same-date duplicate of flowrestling:parkway-north-cardinal-ritter-miller-career:2027-01-05"
   },
+  "flowrestling:patriot-district-duals-2:2027-01-05:n16690092": {
+    "at": "2026-12-21T21:24:05+00:00",
+    "name": "Patriot District Duals 2",
+    "reason": "same-date duplicate of flowrestling:patriot-district-duals-2:2027-01-05"
+  },
   "flowrestling:patriot-duals:2027-01-16:n16349926": {
     "at": "2026-12-21T17:41:59+00:00",
     "name": "Patriot Duals",
@@ -4008,6 +4038,11 @@
     "at": "2026-12-21T17:42:03+00:00",
     "name": "Ralph Harris",
     "reason": "same-date duplicate of flowrestling:ralph-harris:2027-01-16"
+  },
+  "flowrestling:red-devil-duals:2027-01-02:n16462755": {
+    "at": "2026-12-21T21:24:04+00:00",
+    "name": "Red Devil Duals",
+    "reason": "same-date duplicate of flowrestling:red-devil-duals:2027-01-02"
   },
   "flowrestling:red-dragon-wrestling-tournament:2027-02-05:2L9DI9BvHdrCgde0": {
     "at": "2026-10-05T16:04:01+00:00",
@@ -4299,6 +4334,11 @@
     "name": "Shiloh Christian/Greenbrier",
     "reason": "same-date duplicate of flowrestling:shiloh-christian-greenbrier:2027-01-08"
   },
+  "flowrestling:sierra-nevada-classic:2026-12-29:n16690783": {
+    "at": "2026-12-21T21:24:01+00:00",
+    "name": "Sierra Nevada Classic",
+    "reason": "same-date duplicate of flowrestling:sierra-nevada-classic:2026-12-29:n16214922"
+  },
   "flowrestling:sjaa-league-championships:2027-02-06:n16428870": {
     "at": "2026-12-21T17:44:51+00:00",
     "name": "SJAA League Championships",
@@ -4523,6 +4563,11 @@
     "at": "2026-12-21T17:43:11+00:00",
     "name": "Thompson Falls Mixer",
     "reason": "same-date duplicate of flowrestling:thompson-falls-mixer:2027-01-23"
+  },
+  "flowrestling:three-forks-duals:2027-01-02": {
+    "at": "2026-12-21T21:32:29+00:00",
+    "name": "Three Forks Duals",
+    "reason": "same-date duplicate of trackwrestling:three-forks-duals:2027-01-02"
   },
   "flowrestling:thurston-west-linn:2027-01-28:2UgwhH6te00WvRGX": {
     "at": "2026-10-26T15:45:24+00:00",
@@ -6039,6 +6084,11 @@
     "name": "2027 Madden Classic",
     "reason": "same-date duplicate of flowrestling:2027-madden-classic:2026-12-19"
   },
+  "trackwrestling:2027-north-star-s-annual-pip-tournament:2027-01-03": {
+    "at": "2026-12-21T21:24:08+00:00",
+    "name": "2027 North Star`s Annual (PIP) Tournament",
+    "reason": "same-date duplicate of pywrestling:walter-pip-jarosick-memorial-tournament:2027-01-03"
+  },
   "trackwrestling:2027-puma-classic:2027-01-23": {
     "at": "2026-10-05T16:04:07+00:00",
     "name": "2027 Puma Classic",
@@ -7223,6 +7273,11 @@
     "at": "2026-10-05T16:04:04+00:00",
     "name": "King & Queen Of The Castle",
     "reason": "same-date duplicate of flowrestling:king-queen-of-the-castle:2026-12-22"
+  },
+  "trackwrestling:kjk-classic-mercer-youth-n-o-g:2026-12-26": {
+    "at": "2026-12-21T21:24:07+00:00",
+    "name": "KJK Classic - Mercer Youth N-O-G",
+    "reason": "same-date duplicate of pywrestling:mercer-kjk-classic:2026-12-26"
   },
   "trackwrestling:knoxville-girls-hs-tournament:2026-12-14": {
     "at": "2026-12-14T16:50:57+00:00",
